@@ -65,7 +65,7 @@ button,input,select{font:inherit;color:inherit}
 .nav a:focus-visible{outline:3px solid #fff;outline-offset:-3px}
 </style>
 <header class="top">
-  <div class="brand"><b>La gestion de projet démystifiée</b><span>Projet EIA, du CAPEX à la réception</span><span class="acts"><button class="ver get" id="ichip" hidden>Installer</button><a class="ver" href="#mises-a-jour" id="chip">v1.2.1</a></span></div>
+  <div class="brand"><b>La gestion de projet démystifiée</b><span>Projet EIA, du CAPEX à la réception</span><span class="acts"><button class="ver get" id="ichip" hidden>Installer</button><a class="ver" href="#mises-a-jour" id="chip">v1.2.2</a></span></div>
   <nav class="nav" id="nav"></nav>
 </header>
 
@@ -254,6 +254,23 @@ summary{cursor:pointer;font-weight:600;min-height:36px;display:flex;align-items:
 @media(max-width:900px){.hl .o2{visibility:hidden}.pc{display:none}}
 @media(max-width:520px){.hl .o4{visibility:hidden}.hist,.hl{gap:2px}}
 .rng{width:100%;height:44px;accent-color:var(--em);margin:0 0 6px}
+.tr .b.n{background:var(--mut);opacity:.75}
+.mg2 small{display:block;color:var(--mut);font-size:14.5px;margin-top:2px}
+.wk3{font-size:17px;font-weight:800;margin:18px 0 0;padding:6px 12px;background:var(--emf);border-radius:8px}
+.story{margin:14px 0 4px;padding-left:22px;font-size:16.5px}
+.story li{margin:6px 0}
+.jl details{border:1.5px solid var(--ln);border-radius:12px;margin:8px 0;padding:0 14px}
+.jl details[open]{border-color:var(--em)}
+.jl details.hot[open]{border-color:var(--cr)}
+.jl summary{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:12px;padding:12px 0;min-height:44px;align-items:start}
+.jl summary .d{font-weight:800;white-space:nowrap}
+.jl details.hot summary .d{color:var(--cr)}
+.jl summary small{display:block;color:var(--mut);font-size:14.5px;font-weight:400;margin-top:2px}
+.jl dl{display:grid;grid-template-columns:10em minmax(0,1fr);gap:6px 14px;margin:0 0 14px}
+.jl dt{color:var(--mut);font-size:14.5px}
+.jl dd{margin:0}
+@media(max-width:520px){.jl summary{grid-template-columns:minmax(0,1fr);gap:2px}.jl dl{grid-template-columns:minmax(0,1fr);gap:2px}.jl dd{margin-bottom:8px}}
+tr.hotr td{background:var(--pk)}
 .chain{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:14px 0}
 .chain span{background:var(--emf);border-radius:10px;padding:8px 14px;font-weight:600}
 .chain i{font-style:normal;color:var(--mut);font-size:20px}
@@ -301,8 +318,9 @@ let P={seen:{},done:{},cur:{}};
 try{const s=JSON.parse(localStorage.getItem('gpd-v1')||'null');if(s)P=Object.assign(P,s)}catch(e){}
 const save=()=>{try{localStorage.setItem('gpd-v1',JSON.stringify(P))}catch(e){}};
 const main=$('#main');
-const APP={v:'1.2.1',d:'5 décembre 2026'};
+const APP={v:'1.2.2',d:'6 décembre 2026'};
 const LOG=[
+{v:'1.2.2',d:'6 décembre 2026',n:['Module 3 « Lire un planning » : les couleurs rouge et vert sont maintenant sur le dessin et expliquées.','« Le plus long » : trois situations commentées pas à pas (normal, retard des schémas, retard des variateurs), puis à toi de jouer.','« La marge » : calcul expliqué tâche par tâche, avec deux questions pour vérifier.','« Les jalons » et « L’arrêt au jour » : pour chaque date, ce que c’est, pourquoi ce jour-là, ce qu’on vérifie et quoi faire si c’est non.']},
 {v:'1.2.1',d:'5 décembre 2026',n:['Module 3 Planifier réécrit pour débutants : on apprend d’abord avec un repas à préparer, puis on passe au projet.','Nouvelles étapes : planifier à rebours, les tâches qui s’attendent, lire un planning en barres, le chemin le plus long, la marge.','Petit simulateur pour voir le chemin critique changer, et un lexique du planning dans la fiche récap.']},
 {v:'1.2.0',d:'5 décembre 2026',n:['Module 6 Suivre le réel : avancement physique, valeur acquise (SPI, CPI), prévision du coût et de la date de fin.','Module 7 Risques et modifications : registre chiffré, matrice de criticité, choix des actions, fiche de modification.','Module 2 : d’où vient la formule à 3 points (méthode PERT) et ses limites.']},
 {v:'1.1.3',d:'5 décembre 2026',n:['Installation sur PC réparée : l’appli a maintenant sa propre identité, Chrome et Edge ne la confondent plus avec l’Atelier conception BT.']},
@@ -429,7 +447,35 @@ const CUI3=[['Courses',30,90,1],['Préparer',90,120,1],['Cuisson',120,240,1],['D
 let S3={s:6,v:14};
 const DEP3=[['Les schémas électriques',1,'Sans schémas, le câbleur ne sait pas quoi relier à quoi.'],['Le matériel livré : automate, variateurs, appareillage',1,'On ne câble pas une armoire vide.'],['Le programme automate',0,'Le programme avance en parallèle. On en a besoin pour les essais, pas pour câbler.'],['La formation des opérateurs',0,'Elle vient tout à la fin, une fois la ligne en marche.']];
 function mg(rows,o){const W=o.to-o.from,pc=v=>(v-o.from)/W*100;
- return `<div class="gantt mg"><div class="gr gh"><div class="lb"></div><div class="tr">${o.ticks.map(([v,l])=>`<span class="ml" style="left:${pc(v)}%"><span class="l">${l}</span><span class="s">${l}</span></span>`).join('')}</div></div>`+rows.map(x=>`<div class="gr"><div class="lb" title="${x[0]}">${x[0]}</div><div class="tr">${o.band?`<div class="arr" style="left:${pc(o.band[0])}%;width:${pc(o.band[1])-pc(o.band[0])}%"></div>`:''}${x[4]!=null&&x[4]>x[2]?`<span class="f" style="left:${pc(x[2])}%;width:${pc(x[4])-pc(x[2])}%"></span>`:''}<span class="b ${x[3]?'c':''}" style="left:${pc(x[1])}%;width:${pc(x[2])-pc(x[1])}%"></span></div></div>`).join('')+`</div>`}
+ return `<div class="gantt mg"><div class="gr gh"><div class="lb"></div><div class="tr">${o.ticks.map(([v,l,sh])=>`<span class="ml" style="left:${pc(v)}%"><span class="l">${l}</span><span class="s">${sh!=null?sh:l}</span></span>`).join('')}</div></div>`+rows.map(x=>`<div class="gr"><div class="lb" title="${x[0]}">${x[0]}</div><div class="tr">${o.band?`<div class="arr" style="left:${pc(o.band[0])}%;width:${pc(o.band[1])-pc(o.band[0])}%"></div>`:''}${x[4]!=null&&x[4]>x[2]?`<span class="f" style="left:${pc(x[2])}%;width:${pc(x[4])-pc(x[2])}%"></span>`:''}<span class="b ${x[3]=='n'?'n':x[3]?'c':''}" style="left:${pc(x[1])}%;width:${pc(x[2])-pc(x[1])}%"></span></div></div>`).join('')+`</div>`}
+
+
+const SIT3=[['1. Normal',6,14,'<b>Situation normale.</b>Les schémas sont prêts bien avant les variateurs. Le câbleur attend les variateurs : ce sont eux qui fixent la date.','Situation 1 : tout se passe comme prévu'],['2. Retard des schémas',10,14,'<b>4 semaines de retard sur les schémas… et rien ne change !</b>On attendait de toute façon les variateurs jusqu’en semaine 14. Ce retard était « absorbé » : les schémas avaient de la marge.','Situation 2 : le projeteur prend 4 semaines de retard'],['3. Retard des variateurs',6,17,'<b>3 semaines de retard sur les variateurs : tout le projet prend 3 semaines.</b>Les variateurs sont sur le chemin le plus long, le <b>chemin critique</b> : le moindre retard sur eux retarde la fin.','Situation 3 : le fournisseur prend 3 semaines de retard'],['4. À toi',6,14,'','À toi : bouge les curseurs et lis ce qui se passe']];
+const Q3M=[
+ {q:'Le dessert prend finalement 1 h 30 au lieu de 45 minutes. Les invités mangent-ils en retard ?',o:[['Oui, de 45 minutes.',0,'Commencé à 18 h, il finit à 19 h 30 : encore avant 20 h. Il avait 1 h 15 de marge, il en a utilisé 45 minutes.'],['Non : il finit à 19 h 30, avant 20 h. Il reste même 30 minutes de marge.',1,'Une tâche avec de la marge peut prendre du retard tant qu’elle ne dépasse pas sa marge.']]},
+ {q:'Les courses prennent 20 minutes de plus. Que se passe-t-il ?',o:[['Rien, on rattrapera.',0,'Les courses ont une marge de 0 : la préparation commence 20 minutes plus tard, la cuisson aussi… et le rôti sort à 20 h 20.'],['Le repas est servi 20 minutes plus tard.',1,'Marge 0 = chemin critique : chaque minute de retard se retrouve à la fin.']]}
+];
+const JAL3=[
+ ['ven. 26 févr.','Variateurs commandés','La commande du matériel le plus long à livrer est passée.','Le relevé de l’existant se termine ce jour-là (semaine 8). On connaît alors les moteurs : on commande sans attendre l’analyse fonctionnelle. Avec 14 semaines de fabrication, livraison début juin.','Bon de commande envoyé, et date de livraison confirmée par écrit par le fournisseur.','Toi.',0,'Les variateurs sont sur le chemin critique : chaque semaine perdue ici est une semaine perdue sur tout le projet. On relance le jour même.'],
+ ['ven. 2 avr.','Spécifications gelées','On arrête de changer le besoin : l’analyse fonctionnelle est signée.','L’analyse fonctionnelle finit le 26 mars (semaine 12), plus une semaine de relecture. Les schémas et le programme démarrent le lundi 5 avril.','Le document est signé par la production et par toi, et il ne reste aucune question ouverte.','Toi et le responsable production.',0,'On ne lance pas les schémas sur des bases floues. Après ce jalon, chaque changement passe par une fiche de modification chiffrée (module 7).'],
+ ['ven. 16 juil.','FAT validée','Les armoires et le programme ont été testés ensemble chez l’intégrateur, avant de venir sur site.','Le câblage finit le 9 juillet (semaine 27), puis une semaine d’essais en atelier. FAT veut dire « essais chez le fabricant ».','Procès-verbal de FAT signé, et tous les défauts bloquants corrigés.','Toi, sur le rapport d’essais.',0,'On ne livre pas. Un défaut trouvé en atelier coûte des heures ; découvert pendant l’arrêt, il coûte des jours de production.'],
+ ['ven. 30 juil.','Go / no-go','La décision de lancer ou non les travaux pendant l’arrêt. « Go » : lundi on démonte l’ancien. « No-go » : on ne touche à rien.','C’est le dernier jour de travail avant l’arrêt, qui commence le lundi 2 août.','FAT validée, armoires livrées sur site, équipes réservées, plan de prévention signé.','Le directeur d’usine, sur ta recommandation.',1,'La ligne continue avec l’ancien automate et on cherche une autre fenêtre d’arrêt. Frustrant, mais bien moins grave qu’une ligne qui ne redémarre pas.'],
+ ['mer. 4 août','Point de non-retour','Le moment où l’on ne peut plus revenir en arrière rapidement : les câbles de la machine passent de l’ancienne armoire à la nouvelle.','3e jour de l’arrêt, une fois les nouvelles armoires posées et alimentées.','Nouvelles armoires posées et sous tension, tous les câbles de la machine repérés et étiquetés.','Toi, avec le chef de chantier de l’intégrateur.',1,'On ne bascule pas. Tant que les câbles ne sont pas basculés, on peut encore remettre l’ancienne installation en route.'],
+ ['ven. 20 août','Décision de redémarrage','On décide si la ligne produit le lundi suivant.','Dernier jour de l’arrêt.','Essais sur site réussis (SAT), marche avec produit validée par la qualité.','Le directeur d’usine, avec la production et la qualité.',0,'Le plan B prévu à l’avance : redémarrer avec des « réserves » (petits défauts listés, à corriger vite) et l’intégrateur en renfort sur site.'],
+ ['lun. 23 août','Reprise de la production','La ligne repart avec le nouvel automate.','Fin de l’arrêt négocié avec les clients.','Cadence et qualité normales dès la première équipe.','La production.',0,'L’intégrateur est d’astreinte sur site la première semaine : c’est prévu dans la commande.']
+];
+const ARR3=[
+ ['lun. 2','Consignations, plan de prévention signé','On coupe et on verrouille l’électricité, l’air comprimé, etc., pour travailler sans danger. On signe les règles de sécurité avec l’intégrateur.','Maintenance usine + intégrateur'],
+ ['lun. 2','Repérage des câbles','On étiquette chaque câble qui arrive dans l’ancienne armoire, pour le rebrancher au bon endroit.','Intégrateur'],
+ ['mar. 3','Pose des nouvelles armoires','Elles sont installées à côté des anciennes : l’ancien système reste en place, on peut encore revenir en arrière.','Intégrateur, 2 équipes'],
+ ['mer. 4','Basculement des câbles','On débranche les câbles de l’ancienne armoire et on les branche sur la nouvelle. C’est le point de non-retour.','Intégrateur',1],
+ ['jeu. 5 – ven. 6','Fin des raccordements, contrôle d’isolement','On mesure qu’aucun fil ne touche la terre ou un autre fil avant de mettre sous tension.','Intégrateur'],
+ ['lun. 9 – mer. 11','Essais point à point','Un par un, on actionne chaque capteur et chaque sortie, et on vérifie que l’automate voit la bonne chose. 350 vérifications, environ 10 minutes chacune.','2 binômes intégrateur + électricien usine'],
+ ['jeu. 12 – ven. 13','Mise en service à vide','On fait bouger la machine morceau par morceau, sans produit : convoyeurs, moteurs, vérins.','Automaticien intégrateur'],
+ ['lun. 16 – mar. 17','Marche à vide complète','Toute la ligne tourne ensemble, toujours sans produit. On règle les vitesses et les cadences.','Intégrateur + régleurs'],
+ ['mer. 18 – jeu. 19','Marche avec produit, SAT','On remplit de vrais flacons. Les essais sur site (SAT) vérifient que tout est conforme à l’analyse fonctionnelle.','Production, qualité, intégrateur'],
+ ['ven. 20','Décision de redémarrage','On décide si la ligne produit lundi, et on signe le procès-verbal avec la liste des petits défauts restants, les « réserves ».','Toi, production, intégrateur',1]
+];
 
 /* ---------- MODULE 4 DATA ---------- */
 const CAP=35;
@@ -674,45 +720,60 @@ const MODS=[
  }},
  {k:'En même temps',h:'Ce qui peut se faire en même temps',b:`
  <p>Pendant que le rôti cuit, tu n’attends pas les bras croisés : tu prépares le dessert et tu mets la table. Ces tâches ne dépendent pas de la cuisson : elles avancent <b>en parallèle</b>.</p>
- <div class="panel">${mg(CUI3.map(x=>[x[0],x[1],x[2],0]),{from:0,to:250,ticks:H3,band:[240,250]})}<p class="note" style="margin:8px 0 0">Bande rose : arrivée des invités.</p></div>
+ <div class="panel">${mg(CUI3.map(x=>[x[0],x[1],x[2],'n']),{from:0,to:250,ticks:H3,band:[240,250]})}<p class="note" style="margin:8px 0 0">Bande rose : arrivée des invités.</p></div>
  <h3 style="margin-top:18px">Dans ton projet</h3>
  <p>Pendant que le fournisseur fabrique les variateurs, le projeteur dessine les schémas et l’automaticien écrit le programme. Trois choses avancent en même temps.</p>
  <div class="key"><b>Un délai fournisseur est une tâche comme une autre.</b>Chez toi, personne ne travaille dessus… mais elle prend du temps : 14 semaines pour les variateurs. C’est souvent la tâche la plus longue du planning.</div>`},
  {k:'Lire un planning',h:'Lire un planning en barres',b:`
- <p>Le dessin de l’étape précédente s’appelle un <b>diagramme de Gantt</b>. C’est la forme de planning la plus utilisée. Il se lit en quatre points :</p>
+ <p>Ce dessin s’appelle un <b>diagramme de Gantt</b>. C’est la forme de planning la plus utilisée. Il se lit en cinq points :</p>
+ <div class="panel">${mg(CUI3.map(x=>[x[0],x[1],x[2],x[3]]),{from:0,to:250,ticks:H3,band:[240,250]})}<div class="legend"><span><i style="background:var(--cr)"></i>ne peut pas être retardée</span><span><i style="background:var(--em)"></i>peut glisser un peu</span><span><i style="background:var(--pk)"></i>arrivée des invités</span></div></div>
  <ul class="links">
- <li><b>Une ligne</b><span>= une tâche.</span></li>
- <li><b>De gauche à droite</b><span>= le temps qui passe. Ici les heures ; dans ton projet, les semaines.</span></li>
- <li><b>La longueur</b><span>= la durée. La cuisson (2 h) est quatre fois plus longue que la préparation (30 min).</span></li>
- <li><b>Les barres empilées</b><span>Deux barres au-dessus l’une de l’autre, au même moment = deux tâches faites en même temps.</span></li>
+ <li><b>1. Une ligne</b><span>= une tâche.</span></li>
+ <li><b>2. De gauche à droite</b><span>= le temps qui passe. Ici les heures ; dans ton projet, les semaines.</span></li>
+ <li><b>3. La longueur</b><span>= la durée. La cuisson (2 h) est quatre fois plus longue que la préparation (30 min).</span></li>
+ <li><b>4. Les barres l’une sous l’autre</b><span>Au même moment = deux tâches faites en même temps : le dessert pendant la cuisson.</span></li>
+ <li><b>5. La couleur</b><span><b>Rouge</b> : si elle prend du retard, le repas est en retard. <b>Vert</b> : elle peut prendre un peu de retard sans que personne ne le remarque.</span></li>
  </ul>
- <div class="panel">${mg(CUI3.map(x=>[x[0],x[1],x[2],0]),{from:0,to:250,ticks:H3,band:[240,250]})}</div>
- <div class="key"><b>Et les couleurs ?</b>On y arrive : en rouge, les tâches qu’on n’a pas le droit de retarder.</div>`},
+ <div class="key"><b>Pourquoi les courses en rouge et le dessert en vert ?</b>Les courses arrivent avant la préparation, qui arrive avant la cuisson, qui finit pile à 20 h : aucune minute de rab. Le dessert, lui, est prêt bien avant 20 h. Les deux étapes suivantes expliquent ça en détail.</div>`},
  {k:'Le plus long',h:'Le chemin le plus long fixe la date de fin',b:`
- <p>Pour câbler l’armoire, il faut deux choses : <b>les schémas</b> (dessinés par l’intégrateur) et <b>les variateurs</b> (fabriqués par le fournisseur). Les deux démarrent le même jour. Le câblage commence quand <b>les deux</b> sont là, donc quand <b>le plus long</b> des deux est fini.</p>
- <p>C’est comme un rendez-vous entre amis : le repas commence quand le dernier arrive.</p>
- <div class="ex"><h3>Joue avec les durées</h3>
- <div class="fld" style="grid-template-columns:minmax(0,1fr) auto"><label for="s3s">Schémas</label><b id="s3sv"></b></div><input type="range" id="s3s" min="2" max="18" step="1" class="rng" aria-label="Durée des schémas en semaines">
- <div class="fld" style="grid-template-columns:minmax(0,1fr) auto"><label for="s3v">Délai de livraison des variateurs</label><b id="s3vv"></b></div><input type="range" id="s3v" min="4" max="18" step="1" class="rng" aria-label="Délai des variateurs en semaines">
- <div class="panel" style="margin-top:8px"><div id="s3g"></div><p class="note" style="margin:8px 0 0">En semaines, à partir du gel des spécifications.</p></div>
- <div class="res" id="s3r"></div>
- <p class="note">Essaie : allonge les schémas jusqu’à 16 semaines. Puis raccourcis les variateurs à 8.</p></div>
- <div class="key"><b>La suite de tâches la plus longue s’appelle le chemin critique.</b>« Critique », parce que chaque semaine de retard sur elle est une semaine de retard sur tout le projet.</div>`,init:r=>{
-  const draw=()=>{const c0=Math.max(S3.s,S3.v),end=c0+4,W=Math.max(24,end+2),t=[];for(let v=0;v<=W-2;v+=4)t.push([v,String(v)]);
+ <p>Pour câbler l’armoire, le câbleur a besoin de <b>deux choses</b> :</p>
+ <ul class="links"><li><b>Les schémas</b><span>Dessinés par le projeteur de l’intégrateur. Prévu : <b>6 semaines</b>.</span></li><li><b>Les variateurs</b><span>Fabriqués et livrés par le fournisseur. Prévu : <b>14 semaines</b>.</span></li></ul>
+ <p>Les deux démarrent le même jour. Le câblage dure 4 semaines. <b>Question : quand le câblage sera-t-il fini ?</b></p>
+ <p>Regarde les trois situations dans l’ordre, puis essaie toi-même.</p>
+ <div class="ex">
+ <div class="steps" role="tablist" id="sit3">${SIT3.map((x,i)=>`<button class="st" data-s="${i}" role="tab">${x[0]}</button>`).join('')}</div>
+ <h3 id="sitT"></h3>
+ <div id="sitC" hidden><div class="fld" style="grid-template-columns:minmax(0,1fr) auto"><label for="s3s">Durée des schémas</label><b id="s3sv"></b></div><input type="range" id="s3s" min="2" max="18" step="1" class="rng" aria-label="Durée des schémas en semaines">
+ <div class="fld" style="grid-template-columns:minmax(0,1fr) auto"><label for="s3v">Délai de livraison des variateurs</label><b id="s3vv"></b></div><input type="range" id="s3v" min="4" max="18" step="1" class="rng" aria-label="Délai des variateurs en semaines"></div>
+ <div class="panel" style="margin-top:8px"><div id="s3g"></div><div class="legend"><span><i style="background:var(--cr)"></i>celui qu’on attend</span><span><i style="background:var(--em)"></i>celui qui est prêt avant</span><span><i style="background:var(--em);opacity:.3"></i>temps où il attend l’autre</span></div><p class="note" style="margin:6px 0 0">Les chiffres en haut sont les semaines, à partir du jour où tout démarre.</p></div>
+ <ol class="story" id="s3r"></ol>
+ <div class="key" id="s3k" hidden></div>
+ </div>`,init:r=>{
+  let cur=0;
+  const draw=()=>{const c0=Math.max(S3.s,S3.v),end=c0+4,W=Math.max(24,end+2),t=[];for(let v=0;v<=W-2;v+=2)t.push([v,String(v),v%4?'':String(v)]);
    $('#s3sv',r).textContent=S3.s+' semaines';$('#s3vv',r).textContent=S3.v+' semaines';
-   $('#s3g',r).innerHTML=mg([['Schémas',0,S3.s,S3.s>=S3.v,c0],['Délai variateurs',0,S3.v,S3.v>=S3.s,c0],['Câblage (4 sem.)',c0,end,1]],{from:0,to:W,ticks:t});
-   const lg=S3.v>S3.s?['les variateurs','Les schémas',S3.v-S3.s]:S3.s>S3.v?['les schémas','Les variateurs',S3.s-S3.v]:null;
-   $('#s3r',r).innerHTML=`<p><span class="big" style="font-size:clamp(24px,4vw,34px)">Câblage fini en semaine ${end}</span></p>`+(lg?`<p>Le plus long, ce sont <b>${lg[0]}</b> : ce sont eux qui fixent la date. ${lg[1]} ont <b>${lg[2]} semaine${lg[2]>1?'s':''} de marge</b> : ils peuvent prendre ce retard sans rien changer.</p>`:`<p>Les deux durent pareil : <b>les deux sont critiques</b>, aucun des deux ne peut prendre de retard.</p>`)};
-  [['s3s','s'],['s3v','v']].forEach(([id,k])=>{const e=$('#'+id,r);e.value=S3[k];e.oninput=()=>{S3[k]=+e.value;draw()}});
-  draw();
+   $('#s3g',r).innerHTML=mg([['Schémas',0,S3.s,S3.s>=S3.v,c0],['Variateurs',0,S3.v,S3.v>=S3.s,c0],['Câblage',c0,end,1]],{from:0,to:W,ticks:t});
+   const L=[`Les schémas sont prêts en <b>semaine ${S3.s}</b>${S3.s!=6?` (au lieu de 6)`:''}.`,`Les variateurs arrivent en <b>semaine ${S3.v}</b>${S3.v!=14?` (au lieu de 14)`:''}.`,`Le câbleur a besoin des deux : il commence en <b>semaine ${c0}</b>${S3.s>S3.v?', il attend les schémas.':S3.s<S3.v?', il attend les variateurs.':'.'}`,`Câblage fini en <b>semaine ${end}</b>. `+(end==18?((S3.s!=6||S3.v!=14)?'<b>Exactement comme prévu</b> : ce retard n’a rien changé.':'C’est le planning prévu.'):end>18?`<b class="ko">${end-18} semaine${end-18>1?'s':''} de retard sur tout le projet.</b>`:`<b class="ok">${18-end} semaine${18-end>1?'s':''} d’avance.</b>`)];
+   $('#s3r',r).innerHTML=L.map(x=>`<li>${x}</li>`).join('');
+   const k=$('#s3k',r),m=SIT3[cur][3];k.hidden=!m;if(m)k.innerHTML=m};
+  const pick=i=>{cur=i;$$('#sit3 .st',r).forEach((b,j)=>b.classList.toggle('on',j==i));$('#sitT',r).textContent=SIT3[i][4];$('#sitC',r).hidden=i!=3;
+   S3.s=SIT3[i][1];S3.v=SIT3[i][2];$('#s3s',r).value=S3.s;$('#s3v',r).value=S3.v;draw()};
+  $$('#sit3 .st',r).forEach(b=>b.onclick=()=>pick(+b.dataset.s));
+  [['s3s','s'],['s3v','v']].forEach(([id,k])=>{const e=$('#'+id,r);e.oninput=()=>{S3[k]=+e.value;draw()}});
+  pick(0);
  }},
- {k:'La marge',h:'La marge : le retard qu’on peut se permettre',b:`
- <div class="panel">${mg(CUI3,{from:0,to:250,ticks:H3,band:[240,250]})}<div class="legend"><span><i style="background:var(--cr)"></i>chemin critique : aucun retard permis</span><span><i style="background:var(--em)"></i>tâche avec de la marge</span><span><i style="background:var(--em);opacity:.3"></i>la marge</span></div></div>
- <p>Le dessert prend 45 minutes, et la cuisson dure 2 heures. S’il prend 30 minutes de plus, personne ne s’en rend compte : c’est sa <b>marge</b>.</p>
- <p>Si les courses prennent 30 minutes de plus, le rôti entre au four 30 minutes plus tard, et tes invités attendent 30 minutes. Les courses n’ont <b>aucune marge</b> : elles sont sur le chemin critique, en rouge.</p>
- <div class="key"><b>La règle d’or : ne t’épuise pas sur les tâches qui ont de la marge.</b>Surveille de très près celles qui n’en ont pas.</div>
+ {k:'La marge',h:'La marge : le retard qu’une tâche peut prendre sans conséquence',b:`
+ <div class="key"><b>En une phrase</b>La marge d’une tâche, c’est le temps qu’elle peut perdre <b>sans retarder la fin</b>.</div>
+ <p>Pour la calculer, on se pose deux questions :</p>
+ <ul class="links"><li><b>Question 1</b><span>À quelle heure la tâche sera-t-elle finie, si tout va bien ?</span></li><li><b>Question 2</b><span>À quelle heure doit-elle être finie <b>au plus tard</b>, pour que rien ne soit retardé ?</span></li></ul>
+ <div class="formula"><span>Marge = heure limite − heure de fin prévue</span></div>
+ <ul class="links mg2">${[['Courses','17 h 30','17 h 30','0','La préparation doit commencer à 17 h 30.'],['Préparer','18 h 00','18 h 00','0','Le rôti doit entrer au four à 18 h.'],['Cuisson','20 h 00','20 h 00','0','Les invités arrivent à 20 h.'],['Dessert','18 h 45','20 h 00','1 h 15','Il suffit qu’il soit prêt pour le repas.'],['Mettre la table','19 h 00','20 h 00','1 h 00','Idem : avant l’arrivée des invités.']].map(x=>`<li><b>${x[0]}</b><span>Finie à <b>${x[1]}</b>, au plus tard à <b>${x[2]}</b> → marge <b class="${x[3]=='0'?'ko':'ok'}">${x[3]}</b><small>${x[4]}</small></span></li>`).join('')}</ul>
+ <div class="panel">${mg(CUI3,{from:0,to:250,ticks:H3,band:[240,250]})}<div class="legend"><span><i style="background:var(--cr)"></i>marge 0 : chemin critique</span><span><i style="background:var(--em)"></i>tâche avec de la marge</span><span><i style="background:var(--em);opacity:.3"></i>la marge, dessinée</span></div></div>
+ <p>Sur le dessin, la marge est le <b>trait clair</b> après la barre : la place libre avant l’heure limite. Les tâches à <b>marge 0</b> n’ont pas de trait : elles sont en rouge, c’est le chemin critique.</p>
+ ${quiz('q3m',Q3M)}
  <h3 style="margin-top:18px">Dans ton projet</h3>
- <p>Les schémas ont 8 semaines de marge, les variateurs aucune. Relancer le projeteur tous les jours ne sert à rien. Relancer le fournisseur de variateurs chaque semaine, si.</p>`},
+ <ul class="links mg2"><li><b>Schémas</b><span>Prêts en <b>semaine 6</b>, nécessaires en <b>semaine 14</b> → marge <b class="ok">8 semaines</b><small>Le câbleur ne commence qu’à l’arrivée des variateurs.</small></span></li><li><b>Variateurs</b><span>Livrés en <b>semaine 14</b>, nécessaires en <b>semaine 14</b> → marge <b class="ko">0</b><small>Le câblage démarre dès leur arrivée.</small></span></li></ul>
+ <div class="key"><b>Ce que ça change pour toi, concrètement</b>Relancer le projeteur tous les jours ne sert à rien : il a 8 semaines de rab. Le fournisseur de variateurs, lui, n’en a aucune : tu l’appelles chaque semaine pour confirmer la date de livraison.</div>`,init:r=>quizInit(r,'q3m',Q3M,'m3')},
  {k:'Ton projet',h:'Ton projet en entier : ça passe ?',b:`
  <p>Même logique qu’en cuisine, avec les 13 tâches du projet. Pour lire le dessin :</p>
  <ul class="links"><li><b>Barre rouge</b><span>Chemin le plus long : aucune marge, aucun retard permis.</span></li><li><b>Barre verte</b><span>Tâche avec de la marge ; le trait clair qui la suit montre cette marge.</span></li><li><b>Bande rose</b><span>L’arrêt de la ligne, du 2 au 20 août : tout doit être fini avant.</span></li></ul>
@@ -744,20 +805,25 @@ const MODS=[
   $('#d3r',r).onclick=()=>{D3=Object.fromEntries(T3.map(t=>[t[0],t[2]]));draw()};
   draw();
  }},
- {k:'Les jalons',h:'Les jalons : des points de contrôle',b:`
- <p>Un jalon n’est pas une tâche : c’est une <b>date où l’on vérifie qu’une étape est franchie</b>. Comme le contrôle technique de la voiture, la réponse est oui ou non.</p>
- <p class="note">Les dates ci-dessous sont celles du planning qui tient l’arrêt.</p>
- <ul class="tl">
- ${[['ven. 26 févr.','Variateurs commandés','Sur la base du relevé, sans attendre l’analyse fonctionnelle. Les armoires suivent fin mars, sur nomenclature préliminaire.'],['ven. 2 avr.','Gel des spécifications','Analyse fonctionnelle signée. Toute modification après = fiche de modification chiffrée (module 7).'],['ven. 16 juil.','FAT validée','Armoires testées en atelier, programme compris. Sinon, pas de livraison.'],['ven. 30 juil.','Go / no-go arrêt','On démonte ou pas ? Critères : FAT validée, matériel sur site, équipes et plan de prévention prêts.',1],['mer. 4 août','Point de non-retour','Les câbles terrain sont basculés sur les nouvelles armoires : l’ancien système ne peut plus redémarrer vite.',1],['ven. 20 août','Décision de redémarrage','On produit lundi, avec ou sans réserves.'],['lun. 23 août','Reprise de production','']].map(x=>`<li class="${x[3]?'hot':''}"><span class="d">${x[0]}</span><div><b>${x[1]}</b>${x[2]?`<p>${x[2]}</p>`:''}</div></li>`).join('')}
- </ul>
- <div class="key"><b>Le jalon le plus important : le go / no-go du 30 juillet.</b>« Go » : on démonte l’ancienne installation. « No-go » : on ne touche à rien et la ligne continue avec l’ancien automate. Mieux vaut décaler le projet que rater le redémarrage de la ligne.</div>`},
+ {k:'Les jalons',h:'Les jalons : les dates où l’on vérifie',b:`
+ <p>Un <b>jalon</b>, c’est une date clé où l’on vérifie qu’une étape importante est <b>vraiment</b> terminée avant de passer à la suite. Il ne dure pas : c’est un instant, comme une ligne d’arrivée.</p>
+ <p>Pour chaque jalon, on décide <b>à l’avance</b> quatre choses : la date, ce qu’on vérifie, qui dit oui ou non, et quoi faire si c’est non.</p>
+ <div class="key"><b>D’où viennent ces dates ?</b>Du planning corrigé à l’étape « Ton projet » (variateurs commandés tôt, consultation resserrée). Chaque jalon tombe le <b>vendredi</b> de la semaine où l’étape doit être finie : c’est le dernier jour de la semaine de travail.</div>
+ <p class="note">Touche un jalon pour voir le détail.</p>
+ <div class="jl">${JAL3.map((x,i)=>`<details ${i==0?'open':''} class="${x[6]?'hot':''}"><summary><span class="d">${x[0]}</span><span><b>${x[1]}</b><small>${x[2]}</small></span></summary><dl><dt>Pourquoi ce jour-là</dt><dd>${x[3]}</dd><dt>On vérifie</dt><dd>${x[4]}</dd><dt>Qui dit oui</dt><dd>${x[5]}</dd><dt>Si c’est non</dt><dd>${x[7]}</dd></dl></details>`).join('')}</div>
+ <div class="key"><b>Le jalon le plus important : le go / no-go du 30 juillet.</b>Mieux vaut garder l’ancien automate quelques mois de plus que démonter une ligne qui ne redémarrera pas.</div>`},
  {k:'L’arrêt au jour',h:'Pendant l’arrêt : on planifie au jour',b:`
- <p>Pendant les 3 semaines d’arrêt, on ne planifie plus à la semaine mais <b>au jour</b>, avec le nom de qui fait quoi. Une journée perdue pendant l’arrêt, c’est une journée de production perdue.</p>
- <div class="tbl"><table class="stack"><thead><tr><th>Jours</th><th>Activité</th><th>Qui</th></tr></thead><tbody>
- ${[['lun. 2','Consignations, plan de prévention signé, repérage des câbles terrain','Maintenance usine + intégrateur'],['mar. 3','Pose des nouvelles armoires à côté des anciennes, tirage des câbles neufs','Intégrateur, 2 équipes'],['mer. 4','Basculement des câbles terrain : point de non-retour','Intégrateur'],['jeu. 5 – ven. 6','Fin des raccordements, contrôles d’isolement','Intégrateur'],['lun. 9 – mer. 11','Essais point à point, 350 E/S','2 binômes intégrateur + usine'],['jeu. 12 – ven. 13','Mise en service à vide par sous-ensemble, variateurs','Automaticien intégrateur'],['lun. 16 – mar. 17','Marche à vide complète, réglage des cadences','Intégrateur + régleurs'],['mer. 18 – jeu. 19','Marche avec produit, SAT','Production, qualité'],['ven. 20','Décision de redémarrage, PV de mise à disposition','Toi, production, intégrateur']].map(x=>`<tr><td data-l="Jours"><b style="white-space:nowrap">${x[0]}</b></td><td data-l="Activité">${x[1]}</td><td data-l="Qui">${x[2]}</td></tr>`).join('')}
- </tbody></table></div>
- <p class="note">Vérifie toujours les jours fériés : le 15 août 2027 tombe un dimanche, aucun jour perdu cette année.</p>
- <div class="key"><b>La 3e semaine est la réserve cachée de l’arrêt.</b>Si les essais point à point débordent, c’est elle qui absorbe. Ne la remplis jamais à 100 % au départ.</div>`},
+ <p>Pendant les 3 semaines d’arrêt, la ligne ne produit pas : chaque jour coûte cher. Alors on ne planifie plus à la semaine mais <b>au jour</b>, avec le nom de qui fait quoi.</p>
+ <p>Chaque semaine a un objectif simple :</p>
+ <div class="cards">
+ <div class="card"><h3>Semaine 1 · Brancher</h3><p>Du 2 au 6 août. On installe les nouvelles armoires et on y rebranche tous les câbles de la machine.</p></div>
+ <div class="card"><h3>Semaine 2 · Vérifier</h3><p>Du 9 au 13 août. On contrôle que chaque fil arrive au bon endroit, puis on fait bouger la machine sans produit.</p></div>
+ <div class="card"><h3>Semaine 3 · Produire</h3><p>Du 16 au 20 août. La ligne tourne avec du vrai produit, on valide et on décide du redémarrage.</p></div>
+ </div>
+ <h3 style="margin-top:18px">Le détail, jour par jour</h3>
+ ${[['Semaine 1 · Brancher',0,5],['Semaine 2 · Vérifier',5,7],['Semaine 3 · Produire',7,10]].map(([t,i,j])=>`<h4 class="wk3">${t}</h4><ul class="tl">${ARR3.slice(i,j).map(x=>`<li class="${x[4]?'hot':''}"><span class="d">${x[0]}</span><div><b>${x[1]}</b><p>${x[2]}</p><p><b>Qui :</b> ${x[3]}</p></div></li>`).join('')}</ul>`).join('')}
+ <div class="key"><b>Pourquoi la semaine 3 n’est-elle pas remplie à ras bord ?</b>Parce que c’est la réserve de l’arrêt. Si les vérifications de la semaine 2 débordent, c’est elle qui absorbe. On ne remplit jamais la dernière semaine à 100 % au départ.</div>
+ <p class="note">Vérifie toujours les jours fériés : le 15 août 2027 tombe un dimanche, aucun jour perdu cette année.</p>`},
  {k:'Fiche récap',h:'Fiche récap du module 3',b:fiche('f3','Module 3 · Planifier',[
   'Planifier = répondre à trois questions : quoi, combien de temps, dans quel ordre.',
   'On part de la date qui ne bouge pas (le début de l’arrêt) et on remonte le temps : c’est planifier à rebours.',

@@ -1,9 +1,10 @@
 {
-  "version": "1.2.1",
-  "date": "5 décembre 2026",
+  "version": "1.2.2",
+  "date": "6 décembre 2026",
   "notes": [
-    "Module 3 Planifier réécrit pour débutants : on apprend d’abord avec un repas à préparer, puis on passe au projet.",
-    "Nouvelles étapes : planifier à rebours, les tâches qui s’attendent, lire un planning en barres, le chemin le plus long, la marge.",
-    "Petit simulateur pour voir le chemin critique changer, et un lexique du planning dans la fiche récap."
+    "Module 3 « Lire un planning » : les couleurs rouge et vert sont maintenant sur le dessin et expliquées.",
+    "« Le plus long » : trois situations commentées pas à pas (normal, retard des schémas, retard des variateurs), puis à toi de jouer.",
+    "« La marge » : calcul expliqué tâche par tâche, avec deux questions pour vérifier.",
+    "« Les jalons » et « L’arrêt au jour » : pour chaque date, ce que c’est, pourquoi ce jour-là, ce qu’on vérifie et quoi faire si c’est non."
   ]
 }
