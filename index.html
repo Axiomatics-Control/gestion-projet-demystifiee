@@ -65,7 +65,7 @@ button,input,select{font:inherit;color:inherit}
 .nav a:focus-visible{outline:3px solid #fff;outline-offset:-3px}
 </style>
 <header class="top">
-  <div class="brand"><b>La gestion de projet démystifiée</b><span>Projet EIA, du CAPEX à la réception</span><span class="acts"><button class="ver get" id="ichip" hidden>Installer</button><a class="ver" href="#mises-a-jour" id="chip">v1.2.2</a></span></div>
+  <div class="brand"><b>La gestion de projet démystifiée</b><span>Projet EIA, du CAPEX à la réception</span><span class="acts"><button class="ver get" id="ichip" hidden>Installer</button><a class="ver" href="#mises-a-jour" id="chip">v1.2.3</a></span></div>
   <nav class="nav" id="nav"></nav>
 </header>
 
@@ -271,6 +271,21 @@ summary{cursor:pointer;font-weight:600;min-height:36px;display:flex;align-items:
 .jl dd{margin:0}
 @media(max-width:520px){.jl summary{grid-template-columns:minmax(0,1fr);gap:2px}.jl dl{grid-template-columns:minmax(0,1fr);gap:2px}.jl dd{margin-bottom:8px}}
 tr.hotr td{background:var(--pk)}
+.chn{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:10px 0;border-bottom:1px dashed var(--ln)}
+.chn .cl{font-weight:800;min-width:6.2em}
+.chn .ck{background:var(--emf);border-radius:8px;padding:5px 10px;white-space:nowrap}
+.chn i{font-style:normal;color:var(--mut)}
+.chn input{width:4.5em;min-height:40px;padding:4px 8px;border-radius:8px;border:1.5px solid var(--ln);background:var(--bg);font-size:16px;text-align:right}
+.cr2{font-size:14.5px;font-weight:600}
+.lanes{display:grid;gap:8px;margin-top:8px}
+.ln{display:grid;grid-template-columns:7.5em minmax(0,1fr);align-items:center;gap:8px}
+.ln .lbl{font-weight:700;font-size:14.5px;white-space:nowrap}
+.trk{position:relative;height:30px;background:repeating-linear-gradient(90deg,transparent 0 calc(100%/21 - 1px),var(--ln) calc(100%/21 - 1px) calc(100%/21));border-radius:4px}
+.trk .sg{position:absolute;top:3px;height:24px;background:var(--em);color:#fff;font-size:12.5px;font-weight:600;line-height:24px;padding:0 6px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;border-right:2px solid var(--bg);border-radius:4px}
+.trk .sg.c{background:var(--cr)}
+.trk .f{position:absolute;top:13px;height:4px;border-radius:2px;background:var(--em);opacity:.3}
+.trk .fin{position:absolute;top:-4px;bottom:-4px;width:3px;background:var(--ink)}
+@media(max-width:600px){.chn .cl{flex-basis:100%}.ln{grid-template-columns:minmax(0,1fr);gap:2px}}
 .chain{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:14px 0}
 .chain span{background:var(--emf);border-radius:10px;padding:8px 14px;font-weight:600}
 .chain i{font-style:normal;color:var(--mut);font-size:20px}
@@ -318,8 +333,9 @@ let P={seen:{},done:{},cur:{}};
 try{const s=JSON.parse(localStorage.getItem('gpd-v1')||'null');if(s)P=Object.assign(P,s)}catch(e){}
 const save=()=>{try{localStorage.setItem('gpd-v1',JSON.stringify(P))}catch(e){}};
 const main=$('#main');
-const APP={v:'1.2.2',d:'6 décembre 2026'};
+const APP={v:'1.2.3',d:'6 décembre 2026'};
 const LOG=[
+{v:'1.2.3',d:'6 décembre 2026',n:['Module 3 : nouvelle étape « Les chaînes ». Le chemin critique expliqué comme une course de relais, avec la méthode en 3 gestes : repérer les chaînes, additionner les durées, prendre la plus grosse somme.','Exercice : additionne toi-même les chaînes de la FAT, puis vois la course dessinée.','« Le chemin le plus long » remplacé partout par « la chaîne la plus longue », avec les additions écrites.']},
 {v:'1.2.2',d:'6 décembre 2026',n:['Module 3 « Lire un planning » : les couleurs rouge et vert sont maintenant sur le dessin et expliquées.','« Le plus long » : trois situations commentées pas à pas (normal, retard des schémas, retard des variateurs), puis à toi de jouer.','« La marge » : calcul expliqué tâche par tâche, avec deux questions pour vérifier.','« Les jalons » et « L’arrêt au jour » : pour chaque date, ce que c’est, pourquoi ce jour-là, ce qu’on vérifie et quoi faire si c’est non.']},
 {v:'1.2.1',d:'5 décembre 2026',n:['Module 3 Planifier réécrit pour débutants : on apprend d’abord avec un repas à préparer, puis on passe au projet.','Nouvelles étapes : planifier à rebours, les tâches qui s’attendent, lire un planning en barres, le chemin le plus long, la marge.','Petit simulateur pour voir le chemin critique changer, et un lexique du planning dans la fiche récap.']},
 {v:'1.2.0',d:'5 décembre 2026',n:['Module 6 Suivre le réel : avancement physique, valeur acquise (SPI, CPI), prévision du coût et de la date de fin.','Module 7 Risques et modifications : registre chiffré, matrice de criticité, choix des actions, fiche de modification.','Module 2 : d’où vient la formule à 3 points (méthode PERT) et ses limites.']},
@@ -450,7 +466,7 @@ function mg(rows,o){const W=o.to-o.from,pc=v=>(v-o.from)/W*100;
  return `<div class="gantt mg"><div class="gr gh"><div class="lb"></div><div class="tr">${o.ticks.map(([v,l,sh])=>`<span class="ml" style="left:${pc(v)}%"><span class="l">${l}</span><span class="s">${sh!=null?sh:l}</span></span>`).join('')}</div></div>`+rows.map(x=>`<div class="gr"><div class="lb" title="${x[0]}">${x[0]}</div><div class="tr">${o.band?`<div class="arr" style="left:${pc(o.band[0])}%;width:${pc(o.band[1])-pc(o.band[0])}%"></div>`:''}${x[4]!=null&&x[4]>x[2]?`<span class="f" style="left:${pc(x[2])}%;width:${pc(x[4])-pc(x[2])}%"></span>`:''}<span class="b ${x[3]=='n'?'n':x[3]?'c':''}" style="left:${pc(x[1])}%;width:${pc(x[2])-pc(x[1])}%"></span></div></div>`).join('')+`</div>`}
 
 
-const SIT3=[['1. Normal',6,14,'<b>Situation normale.</b>Les schémas sont prêts bien avant les variateurs. Le câbleur attend les variateurs : ce sont eux qui fixent la date.','Situation 1 : tout se passe comme prévu'],['2. Retard des schémas',10,14,'<b>4 semaines de retard sur les schémas… et rien ne change !</b>On attendait de toute façon les variateurs jusqu’en semaine 14. Ce retard était « absorbé » : les schémas avaient de la marge.','Situation 2 : le projeteur prend 4 semaines de retard'],['3. Retard des variateurs',6,17,'<b>3 semaines de retard sur les variateurs : tout le projet prend 3 semaines.</b>Les variateurs sont sur le chemin le plus long, le <b>chemin critique</b> : le moindre retard sur eux retarde la fin.','Situation 3 : le fournisseur prend 3 semaines de retard'],['4. À toi',6,14,'','À toi : bouge les curseurs et lis ce qui se passe']];
+const SIT3=[['1. Normal',6,14,'<b>Situation normale.</b>Chaîne des schémas : 6 + 4 = 10 semaines. Chaîne des variateurs : 14 + 4 = 18 semaines. La plus longue, celle des variateurs, fixe la date : câblage fini en semaine 18.','Situation 1 : tout se passe comme prévu'],['2. Retard des schémas',10,14,'<b>4 semaines de retard sur les schémas… et rien ne change !</b>La chaîne des schémas passe de 10 à 14 semaines : toujours plus courte que celle des variateurs (18). Ce retard est « absorbé » : les schémas avaient 8 semaines de marge.','Situation 2 : le projeteur prend 4 semaines de retard'],['3. Retard des variateurs',6,17,'<b>3 semaines de retard sur les variateurs : tout le projet prend 3 semaines.</b>La chaîne des variateurs (17 + 4 = 21 semaines) reste la plus longue : c’est le <b>chemin critique</b>. Chaque semaine de retard sur elle retarde la fin.','Situation 3 : le fournisseur prend 3 semaines de retard'],['4. À toi',6,14,'','À toi : bouge les curseurs et lis ce qui se passe']];
 const Q3M=[
  {q:'Le dessert prend finalement 1 h 30 au lieu de 45 minutes. Les invités mangent-ils en retard ?',o:[['Oui, de 45 minutes.',0,'Commencé à 18 h, il finit à 19 h 30 : encore avant 20 h. Il avait 1 h 15 de marge, il en a utilisé 45 minutes.'],['Non : il finit à 19 h 30, avant 20 h. Il reste même 30 minutes de marge.',1,'Une tâche avec de la marge peut prendre du retard tant qu’elle ne dépasse pas sa marge.']]},
  {q:'Les courses prennent 20 minutes de plus. Que se passe-t-il ?',o:[['Rien, on rattrapera.',0,'Les courses ont une marge de 0 : la préparation commence 20 minutes plus tard, la cuisson aussi… et le rôti sort à 20 h 20.'],['Le repas est servi 20 minutes plus tard.',1,'Marge 0 = chemin critique : chaque minute de retard se retrouve à la fin.']]}
@@ -476,6 +492,9 @@ const ARR3=[
  ['mer. 18 – jeu. 19','Marche avec produit, SAT','On remplit de vrais flacons. Les essais sur site (SAT) vérifient que tout est conforme à l’analyse fonctionnelle.','Production, qualité, intégrateur'],
  ['ven. 20','Décision de redémarrage','On décide si la ligne produit lundi, et on signe le procès-verbal avec la liste des petits défauts restants, les « réserves ».','Toi, production, intégrateur',1]
 ];
+
+
+const CH3=[['A',[['Schémas',6],['Câblage',4],['FAT',1]]],['B',[['Variateurs',14],['Câblage',4],['FAT',1]]],['C',[['Programme',10],['FAT',1]]]];
 
 /* ---------- MODULE 4 DATA ---------- */
 const CAP=35;
@@ -734,9 +753,33 @@ const MODS=[
  <li><b>4. Les barres l’une sous l’autre</b><span>Au même moment = deux tâches faites en même temps : le dessert pendant la cuisson.</span></li>
  <li><b>5. La couleur</b><span><b>Rouge</b> : si elle prend du retard, le repas est en retard. <b>Vert</b> : elle peut prendre un peu de retard sans que personne ne le remarque.</span></li>
  </ul>
- <div class="key"><b>Pourquoi les courses en rouge et le dessert en vert ?</b>Les courses arrivent avant la préparation, qui arrive avant la cuisson, qui finit pile à 20 h : aucune minute de rab. Le dessert, lui, est prêt bien avant 20 h. Les deux étapes suivantes expliquent ça en détail.</div>`},
- {k:'Le plus long',h:'Le chemin le plus long fixe la date de fin',b:`
- <p>Pour câbler l’armoire, le câbleur a besoin de <b>deux choses</b> :</p>
+ <div class="key"><b>Pourquoi les courses en rouge et le dessert en vert ?</b>Les courses arrivent avant la préparation, qui arrive avant la cuisson, qui finit pile à 20 h : aucune minute de rab. Le dessert, lui, est prêt bien avant 20 h. Les étapes suivantes expliquent ça en détail.</div>`},
+ {k:'Les chaînes',h:'Le chemin critique : comment on le mesure',b:`
+ <p><b>Imagine une course de relais.</b> Trois équipes partent en même temps. Dans chaque équipe, un coureur ne peut partir que quand le précédent lui passe le témoin. La course est finie quand <b>la dernière équipe</b> franchit la ligne.</p>
+ <p>Un projet, c’est pareil. Les équipes s’appellent des <b>chaînes</b> : des tâches qui se passent le relais, chacune attend la fin de la précédente. Le projet est fini quand la chaîne la plus lente est arrivée.</p>
+ <div class="key"><b>Le chemin critique, c’est la chaîne la plus longue.</b>Et pour la trouver, on ne devine pas : on additionne.</div>
+ <h3 style="margin-top:18px">La méthode en 3 gestes</h3>
+ <ul class="links">
+ <li><b>1. Repérer</b><span>Pars du début et suis les liens « B attend A » jusqu’à la fin. Chaque trajet possible est une chaîne.</span></li>
+ <li><b>2. Additionner</b><span>Pour chaque chaîne, additionne les durées de ses tâches.</span></li>
+ <li><b>3. Comparer</b><span>La plus grosse somme, c’est le chemin critique. Cette somme, c’est la durée minimum : impossible de finir plus tôt.</span></li>
+ </ul>
+ <div class="ex"><h3>À toi : quand la FAT peut-elle être finie ?</h3>
+ <p>La FAT (1 semaine d’essais en atelier) a besoin de l’armoire câblée et du programme. Le câblage (4 sem.) a besoin des schémas et des variateurs. Tout démarre le même jour. Additionne chaque chaîne :</p>
+ ${CH3.map((c,i)=>`<div class="chn"><span class="cl">Chaîne ${c[0]}</span>${c[1].map(t=>`<span class="ck">${t[0]} <b>${t[1]}</b></span>`).join('<i>→</i>')}<i>=</i><input type="number" id="ch${i}" min="0" max="60" step="1" aria-label="Total de la chaîne ${c[0]} en semaines"><span>sem.</span><span class="cr2" id="chr${i}"></span></div>`).join('')}
+ <p class="row" style="margin-top:12px"><button class="btn" id="chB">Vérifier</button><button class="btn alt" id="chS">Voir la réponse</button></p>
+ <div id="chV"></div></div>
+ <div class="key"><b>Pourquoi « critique » ?</b>Parce qu’une semaine de retard sur n’importe quelle tâche de cette chaîne fait perdre une semaine à tout le projet. Sur les autres chaînes, on a du rab : c’est la marge.</div>
+ <p class="note">Une même tâche peut faire partie de plusieurs chaînes : ici, le câblage est dans A et dans B. On la compte dans chacune.</p>`,init:r=>{
+  const tot=c=>c[1].reduce((a,t)=>a+t[1],0),mx=Math.max(...CH3.map(tot));
+  const lanes=()=>`<h3 style="margin-top:16px">La course, dessinée</h3><div class="lanes">${CH3.map(c=>{let x=0;const T=tot(c),cr=T==mx;return `<div class="ln"><span class="lbl">${c[0]} · ${T} sem.</span><div class="trk">${c[1].map(t=>{const h=`<span class="sg ${cr?'c':''}" style="left:${x/21*100}%;width:${t[1]/21*100}%" title="${t[0]} : ${t[1]} sem.">${t[1]>=3?t[0]:''}</span>`;x+=t[1];return h}).join('')}${T<mx?`<span class="f" style="left:${T/21*100}%;width:${(mx-T)/21*100}%"></span>`:''}<span class="fin" style="left:${mx/21*100}%"></span></div></div>`}).join('')}</div><p class="note">Trait vertical : la ligne d’arrivée, semaine ${mx}. Trait clair : l’avance des chaînes A et C, leur marge.</p>
+   <div class="key"><b>Réponse : la chaîne B, 19 semaines.</b>C’est le chemin critique : la FAT ne peut pas finir avant la semaine 19, même si les schémas et le programme vont vite. Les chaînes A et C font 11 semaines : elles ont 19 − 11 = <b>8 semaines de marge</b>.</div>`;
+  const check=show=>{let ok=0;CH3.forEach((c,i)=>{const e=$('#ch'+i,r),v=parseInt(e.value),T=tot(c),o=$('#chr'+i,r);if(show){e.value=T}const good=show||v===T;if(good)ok++;o.innerHTML=good?`<span class="ok">${T==mx?'la plus longue':'juste'}</span>`:`<span class="ko">non : ${c[1].map(t=>t[1]).join(' + ')} = ${T}</span>`});$('#chV',r).innerHTML=lanes();if(ok==CH3.length&&!show){P.done.m3=1;save()}};
+  $('#chB',r).onclick=()=>check(false);$('#chS',r).onclick=()=>check(true);
+ }},
+ {k:'Et si ça retarde ?',h:'Et si une tâche prend du retard ?',b:`
+ <p>Tu sais trouver la chaîne la plus longue. Regardons maintenant ce qui se passe <b>quand une tâche prend du retard</b>, selon qu’elle est sur cette chaîne ou pas.</p>
+ <p>On reprend un bout du projet. Pour câbler l’armoire, le câbleur a besoin de <b>deux choses</b> :</p>
  <ul class="links"><li><b>Les schémas</b><span>Dessinés par le projeteur de l’intégrateur. Prévu : <b>6 semaines</b>.</span></li><li><b>Les variateurs</b><span>Fabriqués et livrés par le fournisseur. Prévu : <b>14 semaines</b>.</span></li></ul>
  <p>Les deux démarrent le même jour. Le câblage dure 4 semaines. <b>Question : quand le câblage sera-t-il fini ?</b></p>
  <p>Regarde les trois situations dans l’ordre, puis essaie toi-même.</p>
@@ -776,7 +819,7 @@ const MODS=[
  <div class="key"><b>Ce que ça change pour toi, concrètement</b>Relancer le projeteur tous les jours ne sert à rien : il a 8 semaines de rab. Le fournisseur de variateurs, lui, n’en a aucune : tu l’appelles chaque semaine pour confirmer la date de livraison.</div>`,init:r=>quizInit(r,'q3m',Q3M,'m3')},
  {k:'Ton projet',h:'Ton projet en entier : ça passe ?',b:`
  <p>Même logique qu’en cuisine, avec les 13 tâches du projet. Pour lire le dessin :</p>
- <ul class="links"><li><b>Barre rouge</b><span>Chemin le plus long : aucune marge, aucun retard permis.</span></li><li><b>Barre verte</b><span>Tâche avec de la marge ; le trait clair qui la suit montre cette marge.</span></li><li><b>Bande rose</b><span>L’arrêt de la ligne, du 2 au 20 août : tout doit être fini avant.</span></li></ul>
+ <ul class="links"><li><b>Barre rouge</b><span>Sur la chaîne la plus longue, le chemin critique : aucune marge, aucun retard permis.</span></li><li><b>Barre verte</b><span>Tâche avec de la marge ; le trait clair qui la suit montre cette marge.</span></li><li><b>Bande rose</b><span>L’arrêt de la ligne, du 2 au 20 août : tout doit être fini avant.</span></li></ul>
  <p>Ici, on a tout commandé « sagement », après le <b>gel des spécifications</b> (la date après laquelle on ne change plus le besoin). Résultat : le matériel arrive trop tard.</p>
  <div id="ban"></div>
  <div class="panel"><div class="gantt" id="gt"></div>
@@ -830,7 +873,7 @@ const MODS=[
   'Un lien entre deux tâches veut presque toujours dire : B attend que A soit fini.',
   'Ce qui ne dépend pas l’un de l’autre se fait en même temps, en parallèle.',
   'Un délai fournisseur est une tâche : personne n’y travaille chez toi, mais elle prend du temps, souvent le plus.',
-  'Le chemin critique est la suite de tâches la plus longue : il fixe la date de fin. Une semaine de retard dessus = une semaine de retard sur tout.',
+  'Le chemin critique est la chaîne de tâches la plus longue. Pour le trouver : repérer chaque chaîne, additionner ses durées, prendre la plus grosse somme. Une semaine de retard dessus = une semaine de retard sur tout.',
   'La marge, c’est le retard qu’une tâche peut prendre sans décaler la fin. Surveille d’abord les tâches sans marge.',
   'Pour gagner du temps, agir sur le chemin critique : commander plus tôt, renforcer une équipe. Jamais supprimer les essais.',
   'Un jalon est un point de contrôle, oui ou non. Le plus important : le go / no-go avant l’arrêt.',
@@ -839,7 +882,8 @@ const MODS=[
   '<b>Lien ou dépendance</b> : une tâche qui doit attendre la fin d’une autre.',
   '<b>En parallèle</b> : des tâches faites en même temps, parce qu’elles ne dépendent pas l’une de l’autre.',
   '<b>Diagramme de Gantt</b> : le planning en barres. Une ligne par tâche, le temps de gauche à droite.',
-  '<b>Chemin critique</b> : la suite de tâches la plus longue ; elle fixe la date de fin.',
+  '<b>Chaîne</b> : des tâches qui se passent le relais ; chacune attend la fin de la précédente.',
+  '<b>Chemin critique</b> : la chaîne la plus longue, quand on additionne les durées de ses tâches ; elle fixe la date de fin.',
   '<b>Marge</b> : le retard qu’une tâche peut prendre sans décaler la fin du projet.',
   '<b>Jalon</b> : une date de contrôle, avec une réponse oui ou non.',
   '<b>Planifier à rebours</b> : partir de la date imposée et remonter le temps.',
