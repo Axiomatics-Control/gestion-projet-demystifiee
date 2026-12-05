@@ -60,7 +60,7 @@ button,input,select{font:inherit;color:inherit}
 .nav a:focus-visible{outline:3px solid #fff;outline-offset:-3px}
 </style>
 <header class="top">
-  <div class="brand"><b>La gestion de projet démystifiée</b><span>Projet EIA, du CAPEX à la réception</span><a class="ver" href="#mises-a-jour" id="chip">v1.1.0</a></div>
+  <div class="brand"><b>La gestion de projet démystifiée</b><span>Projet EIA, du CAPEX à la réception</span><a class="ver" href="#mises-a-jour" id="chip">v1.1.1</a></div>
   <nav class="nav" id="nav"></nav>
 </header>
 
@@ -276,12 +276,24 @@ let P={seen:{},done:{},cur:{}};
 try{const s=JSON.parse(localStorage.getItem('gpd-v1')||'null');if(s)P=Object.assign(P,s)}catch(e){}
 const save=()=>{try{localStorage.setItem('gpd-v1',JSON.stringify(P))}catch(e){}};
 const main=$('#main');
-const APP={v:'1.1.0',d:'5 décembre 2026'};
+const APP={v:'1.1.1',d:'5 décembre 2026'};
 const LOG=[
+{v:'1.1.1',d:'5 décembre 2026',n:['Bouton « Installer » corrigé : il installe l’appli quand le navigateur le permet, sinon il affiche la marche à suivre pour ton navigateur.']},
 {v:'1.1.0',d:'5 décembre 2026',n:['Module 4 Ressources : plan de charge, simulateur de lissage, matrice RACI.','Module 5 Budget CAPEX : budget en trois couches, suivi engagé / facturé / payé, courbe en S.','Deux nouveaux exercices corrigés et deux fiches récap.']},
 {v:'1.0.0',d:'5 décembre 2026',n:['Première version : modules 1 à 3 (découper, estimer, planifier).','Calculateur d’estimation, simulateur de chemin critique, exercices corrigés, fiches récap.','Application installable, utilisable hors ligne, avec mises à jour comme sur l’App Store.']}
 ];
 const URL_APP='https://axiomatics-control.github.io/gestion-projet-demystifiee/';
+const UA=navigator.userAgent;
+const BR=/Claude\//.test(UA)?'claude':/Edg\//.test(UA)?'edge':/Firefox\//.test(UA)?'firefox':(/iPhone|iPad|iPod/.test(UA)||(navigator.platform=='MacIntel'&&navigator.maxTouchPoints>1))?'ios':/Android/.test(UA)?'android':/Chrome\//.test(UA)?'chrome':/Safari\//.test(UA)?'safari':'autre';
+const HELP={
+ claude:'Tu es dans le navigateur intégré de l’app Claude : il ne peut pas installer d’applications. Ouvre l’adresse dans Edge ou Chrome, puis reviens sur cette page.',
+ edge:'Dans Edge : menu ··· en haut à droite → Applications → « Installer ce site en tant qu’application ». Tu peux aussi cliquer sur l’icône d’installation à droite de la barre d’adresse.',
+ chrome:'Dans Chrome : icône d’installation (un écran avec une flèche) à droite de la barre d’adresse. Sinon, menu ⋮ → « Caster, enregistrer et partager » → « Installer la page en tant qu’application ».',
+ firefox:'Firefox ne sait pas installer ce type d’application sur ordinateur. Ouvre l’adresse dans Edge ou Chrome.',
+ ios:'Dans Safari : bouton Partager (le carré avec une flèche) → « Sur l’écran d’accueil » → Ajouter.',
+ android:'Dans Chrome : menu ⋮ → « Installer l’application » ou « Ajouter à l’écran d’accueil ».',
+ safari:'Dans Safari sur Mac : menu Fichier → « Ajouter au Dock ».',
+ autre:'Ouvre l’adresse dans Edge ou Chrome sur ordinateur, ou dans Safari sur iPhone et iPad.'};
 
 /* ---------- MODULE 1 DATA ---------- */
 const WBS=[
@@ -827,7 +839,7 @@ function paint(){
  const M={preview:'Aperçu : les mises à jour fonctionnent dans l’application installée depuis son adresse.',checking:'Recherche de mise à jour…',uptodate:`Ton application est à jour (vérifié à ${h}).`,available:`Version ${U.remote?U.remote.version:''} disponible.`,offline:'Pas de connexion : vérification impossible pour l’instant. L’application fonctionne hors ligne.'};
  st.textContent=M[U.state]||'';st.className=U.state=='available'?'ko':U.state=='uptodate'?'ok':'';
  const g=$('#vgo');if(g)g.hidden=U.state!='available';
- const ins=$('#vins');if(ins)ins.hidden=!U.inst;
+ const ins=$('#vins');if(ins)ins.hidden=!HOSTED||installed();
  txt($('#vinst'),installed()?'L’application est installée sur cet appareil.':HOSTED?'Elle n’est pas encore installée sur cet appareil.':'Adresse de l’application : '+URL_APP);
 }
 async function check(){
@@ -869,13 +881,16 @@ function vpage(){
   <p class="note" style="margin:0">L’application vérifie toute seule à chaque ouverture. Quand une nouvelle version est publiée, un bandeau propose de l’installer, avec la liste des nouveautés. Ta progression est conservée.</p>
  </div><div class="panel"><h3>Installer l’application</h3><p id="vinst" class="note"></p>
   <ul class="links"><li><b>iPhone, iPad</b><span>Ouvre l’adresse dans Safari → bouton Partager → « Sur l’écran d’accueil ».</span></li><li><b>PC, Mac</b><span>Edge ou Chrome → icône « Installer » dans la barre d’adresse, ou menu → Applications → Installer.</span></li><li><b>Android</b><span>Chrome → menu → « Installer l’application ».</span></li></ul>
-  <p class="row" style="margin:0"><button class="btn" id="vins" hidden>Installer maintenant</button></p>
+  <p class="row" style="margin:0"><button class="btn" id="vins" hidden>Installer sur cet appareil</button></p><div class="key" id="vhelp" hidden></div>
  </div></div>
  <h2 style="margin-top:30px">Historique des versions</h2>
  <ul class="tl">${LOG.map(x=>`<li><span class="d">${x.v}</span><div><b>${x.d}</b>${x.n.map(n=>`<p>${n}</p>`).join('')}</div></li>`).join('')}</ul>`;
  $('#vchk').onclick=()=>{check().then(()=>{if(U.state=='available'&&U.remote)banner(U.remote,true)})};
  $('#vgo').onclick=apply;
- $('#vins').onclick=async()=>{if(!U.inst)return;U.inst.prompt();try{await U.inst.userChoice}catch(e){}U.inst=null;paint()};
+ $('#vins').onclick=async()=>{const h=$('#vhelp');
+  if(U.inst){const ev=U.inst;U.inst=null;try{await ev.prompt();const c=await ev.userChoice;h.hidden=false;h.innerHTML=c&&c.outcome=='accepted'?'<b>Installation lancée.</b>L’application s’ouvre dans sa propre fenêtre. Tu la retrouveras dans le menu Démarrer (ou le Launchpad sur Mac).':'<b>Installation annulée.</b>'+HELP[BR];paint();return}catch(e){}}
+  h.hidden=false;h.innerHTML='<b>Comment installer depuis ce navigateur</b>'+HELP[BR]+(['claude','firefox','autre'].includes(BR)?'<span class="row" style="margin-top:10px"><button class="btn alt" id="vcopy">Copier l’adresse</button><span class="note" id="vcm"></span></span>':'');
+  const cp=$('#vcopy');if(cp)cp.onclick=()=>{try{navigator.clipboard.writeText(URL_APP).then(()=>txt($('#vcm'),'Adresse copiée : colle-la dans Edge ou Chrome.'),()=>txt($('#vcm'),URL_APP))}catch(e){txt($('#vcm'),URL_APP)}}};
  paint();
 }
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();U.inst=e;paint()});

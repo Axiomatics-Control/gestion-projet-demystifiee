@@ -1,9 +1,7 @@
 {
-  "version": "1.1.0",
+  "version": "1.1.1",
   "date": "5 décembre 2026",
   "notes": [
-    "Module 4 Ressources : plan de charge, simulateur de lissage, matrice RACI.",
-    "Module 5 Budget CAPEX : budget en trois couches, suivi engagé / facturé / payé, courbe en S.",
-    "Deux nouveaux exercices corrigés et deux fiches récap."
+    "Bouton « Installer » corrigé : il installe l’appli quand le navigateur le permet, sinon il affiche la marche à suivre pour ton navigateur."
   ]
 }
