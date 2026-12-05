@@ -1,7 +1,9 @@
 {
-  "version": "1.1.3",
+  "version": "1.2.0",
   "date": "5 décembre 2026",
   "notes": [
-    "Installation sur PC réparée : l’appli a maintenant sa propre identité, Chrome et Edge ne la confondent plus avec l’Atelier conception BT."
+    "Module 6 Suivre le réel : avancement physique, valeur acquise (SPI, CPI), prévision du coût et de la date de fin.",
+    "Module 7 Risques et modifications : registre chiffré, matrice de criticité, choix des actions, fiche de modification.",
+    "Module 2 : d’où vient la formule à 3 points (méthode PERT) et ses limites."
   ]
 }

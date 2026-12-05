@@ -65,7 +65,7 @@ button,input,select{font:inherit;color:inherit}
 .nav a:focus-visible{outline:3px solid #fff;outline-offset:-3px}
 </style>
 <header class="top">
-  <div class="brand"><b>La gestion de projet démystifiée</b><span>Projet EIA, du CAPEX à la réception</span><span class="acts"><button class="ver get" id="ichip" hidden>Installer</button><a class="ver" href="#mises-a-jour" id="chip">v1.1.3</a></span></div>
+  <div class="brand"><b>La gestion de projet démystifiée</b><span>Projet EIA, du CAPEX à la réception</span><span class="acts"><button class="ver get" id="ichip" hidden>Installer</button><a class="ver" href="#mises-a-jour" id="chip">v1.2.0</a></span></div>
   <nav class="nav" id="nav"></nav>
 </header>
 
@@ -254,6 +254,21 @@ summary{cursor:pointer;font-weight:600;min-height:36px;display:flex;align-items:
 @media(max-width:900px){.hl .o2{visibility:hidden}.pc{display:none}}
 @media(max-width:520px){.hl .o4{visibility:hidden}.hist,.hl{gap:2px}}
 .rng{width:100%;height:44px;accent-color:var(--em);margin:0 0 6px}
+/* modules 6 et 7 */
+.fig.ev{min-height:300px}
+.mx{display:grid;grid-template-columns:auto repeat(3,minmax(0,1fr));gap:4px;margin-top:8px}
+.mh2{font-size:13px;color:var(--mut);text-align:center;align-self:end;padding:2px}
+.mh2.mv{align-self:center;text-align:right;padding-right:6px}
+.mc2{min-height:64px;border-radius:8px;padding:6px;display:flex;flex-wrap:wrap;gap:4px;align-content:flex-start}
+.mc2.z0{background:var(--emf)}.mc2.z1{background:var(--pk)}.mc2.z2{background:color-mix(in srgb,var(--cr) 35%,var(--bg))}
+.mc2 b{font-size:13px;background:var(--bg);border:1px solid var(--ln);border-radius:12px;padding:1px 8px}
+.lv small b{font-weight:700}
+.fm{border:1.5px solid var(--ink);border-radius:12px;overflow:hidden;margin:14px 0;max-width:720px}
+.fmh{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;background:var(--ink);color:var(--bg);padding:10px 14px}
+.fm dl{display:grid;grid-template-columns:9em minmax(0,1fr);margin:0}
+.fm dt,.fm dd{margin:0;padding:8px 14px;border-top:1px solid var(--ln)}
+.fm dt{color:var(--mut);font-size:14.5px}
+@media(max-width:480px){.fm dl{grid-template-columns:minmax(0,1fr)}.fm dd{border-top:0;padding-top:0}}
 /* module 5 */
 .fig{position:relative;min-height:340px}
 .fig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
@@ -281,8 +296,9 @@ let P={seen:{},done:{},cur:{}};
 try{const s=JSON.parse(localStorage.getItem('gpd-v1')||'null');if(s)P=Object.assign(P,s)}catch(e){}
 const save=()=>{try{localStorage.setItem('gpd-v1',JSON.stringify(P))}catch(e){}};
 const main=$('#main');
-const APP={v:'1.1.3',d:'5 décembre 2026'};
+const APP={v:'1.2.0',d:'5 décembre 2026'};
 const LOG=[
+{v:'1.2.0',d:'5 décembre 2026',n:['Module 6 Suivre le réel : avancement physique, valeur acquise (SPI, CPI), prévision du coût et de la date de fin.','Module 7 Risques et modifications : registre chiffré, matrice de criticité, choix des actions, fiche de modification.','Module 2 : d’où vient la formule à 3 points (méthode PERT) et ses limites.']},
 {v:'1.1.3',d:'5 décembre 2026',n:['Installation sur PC réparée : l’appli a maintenant sa propre identité, Chrome et Edge ne la confondent plus avec l’Atelier conception BT.']},
 {v:'1.1.2',d:'5 décembre 2026',n:['Installation : bouton « Installer » en haut de l’écran ; il ouvre directement la fenêtre d’installation d’Edge ou de Chrome.','Depuis le navigateur de l’app Claude : bouton « Ouvrir dans Edge » pour installer en un clic.']},
 {v:'1.1.1',d:'5 décembre 2026',n:['Bouton « Installer » corrigé : il installe l’appli quand le navigateur le permet, sinon il affiche la marche à suivre pour ton navigateur.']},
@@ -435,6 +451,45 @@ const Q5=[
  {q:'La production demande d’ajouter un contrôle vision sur l’étiqueteuse : devis 18 k€. Tu l’acceptes dans le CAPEX ?',o:[['Oui : il reste 248 k€ à facturer.',0,'Raisonner sur le facturé fait croire à une marge qui n’existe pas : presque tout est déjà engagé.'],['Oui, en la prenant sur la provision pour risques.',0,'La provision couvre des risques identifiés (retard, découvertes à la dépose, prolongation d’arrêt). La vider avant l’arrêt, c’est aborder la phase la plus risquée sans filet.'],['Pas sans arbitrage : c’est un changement de périmètre. Je la présente avec son impact (réserve 22 → 4 k€) et je propose un report après l’arrêt ou un budget complémentaire.',1,'Une demande nouvelle n’est ni un aléa ni un risque. Elle se décide au comité, chiffres en main, pas dans ton bureau.']]}
 ];
 
+
+/* ---------- MODULE 6 DATA ---------- */
+const L6=[['2.1 · 2.5','Relevé, sauvegarde',6,100,100,7.5,'Tout ou rien'],['2.2','Analyse fonctionnelle',6,100,100,7,'50 % au démarrage, 100 % à la signature'],['2.3','Schémas électriques',17,100,85,18,'Folios visés ÷ folios prévus'],['2.4','Programme automate',24,80,50,15,'Fonctions testées en simulation ÷ 28'],['2.4','IHM',10,80,40,5,'Vues validées ÷ 20'],['4.1','Câblage armoires',16,0,0,0,'E/S câblées et contrôlées ÷ 350'],['4.2','FAT',5,0,0,0,'Tout ou rien']];
+let A6=L6.map(r=>({p:r[4],c:r[5]}));
+function ev6(){
+ const R=L6.map((r,i)=>({c:r[0],n:r[1],bac:r[2],pl:r[3],p:A6[i].p,cr:A6[i].c,m:r[6],vp:r[2]*r[3]/100,va:r[2]*A6[i].p/100}));
+ const s=k=>R.reduce((a,x)=>a+x[k],0);
+ const BAC=s('bac'),VP=s('vp'),VA=s('va'),CR=s('cr');
+ const SPI=VP?VA/VP:1,CPI=CR?VA/CR:1;
+ return {R,BAC,VP,VA,CR,SPI,CPI,E1:CR+(BAC-VA),E2:CPI?BAC/CPI:BAC,E3:(CPI*SPI)?CR+(BAC-VA)/(CPI*SPI):BAC};
+}
+const lvl=x=>x>=.95?['ok','Dans les clous']:x>=.85?['','Vigilance']:['ko','Alerte'];
+const Q6=[
+ {q:'L’intégrateur : « on a consommé 52 k€ sur 84, on est à 62 %, comme prévu ». Que réponds-tu ?',o:[['D’accord : 62 % consommé, 62 % d’avancement.',0,'Le budget consommé n’est pas l’avancement : c’est justement l’erreur que la valeur acquise évite.'],['Non : la valeur acquise est de 42,5 k€, soit 51 % du travail. On est en retard (SPI 0,76) et au-dessus des coûts prévus (CPI 0,81).',1,'On mesure le travail fait, au prix prévu, et on le compare à ce qui devait être fait et à ce que ça a coûté.'],['On ne peut rien dire avant la FAT.',0,'Attendre la FAT, c’est découvrir le retard quand il n’y a plus de marge pour le rattraper.']]},
+ {q:'Le programme automate : 50 % fait en 8 semaines, sur 10 prévues (S14 à S23). À ce rythme, quand finit-il ?',o:[['En S23, comme prévu : l’automaticien va accélérer.',0,'Rien ne l’indique : planifie sur le rythme mesuré, pas sur l’espoir.'],['En S27 : ça reste dans la marge de 4 semaines.',0,'Il reste 50 % au rythme de 6,25 % par semaine : 8 semaines, pas 4.'],['En S29 : 2 semaines au-delà de la marge. La FAT glisse en S30 et la livraison déborde d’une semaine sur l’arrêt.',1,'C’est le vrai message à porter au comité, avec un plan : renfort sur l’IHM, clause de personnel clé, ou périmètre décalé après la FAT.']]},
+ {q:'Le CPI de l’intégrateur est à 0,81 et ta commande est au forfait. Quel est le vrai risque pour toi ?',o:[['Aucun : au forfait, son dépassement ne te coûte rien.',0,'Pas directement… mais un intégrateur qui perd de l’argent cherche à compenser.'],['Qu’il te facture 19 % de plus.',0,'Au forfait, il ne peut pas : c’est pour ça qu’il cherchera des avenants.'],['Qu’il compense : avenants, équipe réduite, essais écourtés. Tu provoques un point avec son chef de projet et sa direction, avant que ça se voie sur le chantier.',1,'Le CPI d’un fournisseur au forfait est un indicateur de santé. Il annonce les problèmes deux mois avant qu’ils arrivent.']]}
+];
+
+/* ---------- MODULE 7 DATA ---------- */
+const R7=[
+ ['R1','Variateurs livrés en retard','Délai annoncé 14 semaines, tension sur les composants',30,20,10,12,2,'Commande anticipée, relance hebdo, location de dépannage réservée'],
+ ['R2','Découvertes à la dépose','Câbles et borniers non conformes aux plans',50,25,30,15,4,'Relevé approfondi et sondages de câbles avant l’arrêt'],
+ ['R3','Arrêt prolongé de 2 jours','Essais plus longs que prévu',25,30,10,30,3,'FAT complète avec simulation du process'],
+ ['R4','Fonctions cachées dans l’ancien programme','15 ans de modifications non documentées',40,15,15,10,0,'Sauvegarde et analyse de l’existant (lot 2.5, déjà budgété)'],
+ ['R5','Automaticien de l’intégrateur indisponible','Engagé chez un autre client',30,10,10,10,0,'Clause de personnel clé dans la commande'],
+ ['R6','Validation tardive de l’analyse fonctionnelle','Production peu disponible',40,8,15,8,0.5,'Atelier de validation planifié avec la production'],
+ ['R7','Équipes usine en congés pendant l’arrêt','Arrêt en plein mois d’août',20,12,5,12,0,'Réservation écrite des équipes dès mars'],
+ ['R8','Redémarrage bloqué par la qualité','Essais documentés incomplets',15,20,5,20,1,'Protocole d’essais validé par la qualité avant l’arrêt'],
+ ['R9','Panne d’un vieux capteur pendant les essais','Capteurs d’origine, 15 ans',30,3,5,3,8,'Remplacer préventivement tous les capteurs']
+];
+let ACT7=R7.map(()=>false);
+const X7=r=>r[3]*r[4]/100, Y7=r=>r[5]*r[6]/100;
+const OPT7=R7.reduce((a,r)=>a+Math.min(X7(r),Y7(r)+r[7]),0);
+const pl=p=>p>=40?2:p>=20?1:0, il=i=>i>=20?2:i>=10?1:0;
+const Q7=[
+ {q:'En réunion de chantier, la production demande d’ajouter un comptage de bouchons sur l’IHM. L’intégrateur : « pas de souci, c’est rapide ». Que fais-tu ?',o:[['Tu dis oui : c’est rapide et la production sera contente.',0,'Dix demandes « rapides » font 3 semaines et un avenant à la fin. Et personne ne saura plus qui a décidé quoi.'],['Fiche de modification : chiffrage écrit (heures, délai), impact sur la FAT, décision par le responsable du périmètre. Pas de travaux avant l’ordre écrit.',1,'Si c’est vraiment rapide, la fiche le sera aussi. Et elle te protège le jour où l’intégrateur présente sa facture d’avenants.'],['Tu refuses : les spécifications sont gelées.',0,'Le gel ne veut pas dire « tout refuser » : il veut dire « tout décider en connaissant le prix ».']]},
+ {q:'Le risque R1 se réalise : les variateurs auront 3 semaines de retard. Sur quel budget payes-tu la location de variateurs de dépannage ?',o:[['Sur les aléas.',0,'Les aléas couvrent l’imprécision des estimations, pas les risques identifiés.'],['Sur la provision pour risques : c’est exactement pour R1 qu’elle a été constituée.',1,'Et tu mets à jour le registre : R1 passe de « risque » à « réalisé », avec son coût réel.'],['Sur un avenant de l’intégrateur.',0,'Le retard vient du fournisseur de variateurs, pas de l’intégrateur : il n’a pas à le payer.']]}
+];
+
 /* ---------- RENDER HELPERS ---------- */
 const months=W=>{let h='';for(let m=0;m<12;m++){const w=(new Date(2027,m,1)-D0)/864e5/7;if(w>=0&&w<W-1){const d=new Date(2027,m,1);h+=`<span class="ml" style="left:${w/W*100}%"><span class="l">${d.toLocaleDateString('fr-FR',{month:'short'})}</span><span class="s">${d.toLocaleDateString('fr-FR',{month:'narrow'})}</span></span>`}}return h};
 const arr=W=>`<div class="arr" style="left:${30/W*100}%;width:${3/W*100}%"></div>`;
@@ -555,6 +610,7 @@ const MODS=[
  <p>Pour une durée incertaine, demande trois valeurs au lieu d’une : optimiste (O), probable (M), pessimiste (P). Puis :</p>
  <div class="formula"><span>E = (O + 4M + P) / 6</span><span>σ = (P − O) / 6</span></div>
  <p><b>Exemple, essais point à point :</b> O = 3 j, M = 4 j, P = 8 j. E = (3 + 16 + 8) / 6 = <b>4,5 j</b>, σ ≈ 0,8 j.</p>
+ <details><summary>D’où vient cette formule ?</summary><p>De la méthode PERT, créée en 1958 par l’US Navy avec Booz Allen Hamilton et Lockheed pour planifier le programme de missiles Polaris : des milliers de tâches jamais faites auparavant, impossibles à estimer avec une seule valeur. Ses auteurs ont supposé que la durée d’une tâche suit une loi « bêta » (un minimum, un maximum, un pic, souvent penchée vers le retard) et en ont tiré une approximation simple : le probable compte 4 fois, et l’écart entre l’optimiste et le pessimiste couvre environ 6 écarts-types.</p><p class="note">Limites : le 4 et le 6 sont des conventions, pas des lois physiques. Additionner les E le long du chemin critique sous-estime la durée quand plusieurs chemins se rejoignent : on utilise alors des simulations de Monte-Carlo.</p></details>
  <div class="key"><b>Le probable n’est pas la bonne valeur à planifier.</b>Le pessimiste tire la moyenne vers le haut. Sur un lot critique de l’arrêt, planifie E + σ ≈ 5,3 j : tu as alors environ 8 chances sur 10 de tenir.</div>
  <div class="ex"><h3>À toi</h3><p>Mise en service des variateurs : O = 2 j, M = 3 j, P = 7 j. Calcule E.</p>
  <div class="row"><label for="pe">E =</label><input type="number" id="pe" step="0.1"><span>jours</span><button class="btn" id="peB">Vérifier</button></div><div class="res" id="peR"></div></div>`,init:r=>{
@@ -794,8 +850,139 @@ const MODS=[
   'Courbe en S : l’engagé précède le facturé de plusieurs mois ; le payé donne la prévision de trésorerie.',
   'Négocier l’échéancier de facturation : payer l’intégrateur aux jalons franchis (FAT, mise en service, réception).'])}
 ]},
-{id:'m6',n:6,t:'Suivre le réel',sub:'Reste à faire, valeur acquise',goal:['Mesurer l’avancement physique sans se fier aux « 90 % »','Calculer la valeur acquise : CPI, SPI, écarts de coût et de délai','Prévoir le coût et la date de fin à partir du réel'],tool:'Calculateur de valeur acquise'},
-{id:'m7',n:7,t:'Risques et modifications',sub:'Registre, provisions, avenants',goal:['Tenir un registre de risques chiffré (probabilité × impact)','Dimensionner la provision pour risques du CAPEX','Gérer le gel des specs, les fiches de modification et les avenants'],tool:'Registre de risques du cas'},
+{id:'m6',n:6,t:'Suivre le réel',sub:'Avancement, valeur acquise',ready:1,steps:[
+ {k:'Le cas',h:'Fin mai 2027 : « on est dans les clous »',b:`
+ <p>Point mensuel avec l’intégrateur. Son chef de projet est serein : <b>« On a consommé 52 k€ sur les 84 k€ d’études et d’atelier. On est à 62 %, comme prévu. »</b></p>
+ <p>Toi, tu as une sensation de retard : les schémas ne sont toujours pas visés, et l’IHM que tu as vue la semaine dernière comptait 8 vues sur 20.</p>
+ <div class="facts"><div><b>84 k€</b><span>budget études + atelier</span></div><div><b>52,5 k€</b><span>déjà dépensés</span></div><div><b>S21</b><span>fin mai</span></div><div><b>?</b><span>travail vraiment fait</span></div></div>
+ <div class="key"><b>« 62 % » de quoi ?</b>Du temps écoulé, du budget consommé ou du travail fait ? Ce sont trois chiffres différents. La valeur acquise sert à les séparer.</div>`},
+ {k:'Mesurer',h:'Mesurer l’avancement physique, pas l’impression',b:`
+ <p>L’avancement ne se demande pas, il se compte. Choisis la règle <b>avant</b> de démarrer chaque lot :</p>
+ <ul class="links">
+ <li><b>Tout ou rien</b><span>0 % tant que ce n’est pas fini, 100 % ensuite. Pour les tâches courtes : relevé, FAT.</span></li>
+ <li><b>50 / 50</b><span>50 % au démarrage, 100 % à la fin. Pour les tâches de 2 à 4 semaines : analyse fonctionnelle.</span></li>
+ <li><b>Unités produites</b><span>Pour les lots longs : folios visés ÷ folios prévus, fonctions testées en simulation ÷ fonctions prévues, vues IHM validées, E/S câblées et contrôlées.</span></li>
+ </ul>
+ <div class="key"><b>Exemple : le programme automate.</b>L’automaticien dit « 80 % ». Mais 14 fonctions sur 28 seulement passent les tests en simulation : l’avancement est de 50 %. Les 30 % d’écart, ce sont les essais et la mise au point, toujours sous-estimés.</div>`},
+ {k:'VP, VA, CR',h:'Trois chiffres qui disent la vérité',b:`
+ <ul class="links">
+ <li><b>VP · valeur planifiée</b><span>Ce qui devait être fait à date, au prix prévu. Ici <b>56,2 k€</b>.</span></li>
+ <li><b>VA · valeur acquise</b><span>Ce qui est réellement fait, au prix prévu. Ici <b>42,5 k€</b>.</span></li>
+ <li><b>CR · coût réel</b><span>Ce que ce travail a réellement coûté. Ici <b>52,5 k€</b>.</span></li>
+ </ul>
+ <div class="formula"><span>SPI = VA ÷ VP</span><span>CPI = VA ÷ CR</span></div>
+ <p><b>SPI</b> (délai) : 42,5 ÷ 56,2 = <b>0,76</b>. Tu as produit les trois quarts de ce que tu avais prévu.<br><b>CPI</b> (coût) : 42,5 ÷ 52,5 = <b>0,81</b>. Chaque euro dépensé produit 81 centimes de travail prévu.</p>
+ <div class="key"><b>Au-dessus de 0,95 : dans les clous. De 0,85 à 0,95 : vigilance. En dessous de 0,85 : alerte.</b>Le « 62 % » de l’intégrateur, c’est CR ÷ budget : il mesure ce qui a été dépensé, pas ce qui a été fait.</div>`},
+ {k:'Tableau de bord',h:'La valeur acquise, lot par lot',b:`
+ <p>Modifie l’avancement réel ou le coût réel d’un lot : les indices et la prévision de fin se recalculent.</p>
+ <div class="two"><div class="panel"><div class="fig ev" id="q6"><svg role="img" aria-label="Position du projet selon le délai (SPI) et le coût (CPI)"></svg></div></div>
+ <div class="panel" id="k6"></div></div>
+ <div class="tbl"><table class="stack"><thead><tr><th>Lot</th><th>Mesure</th><th class="n">Budget</th><th class="n">Prévu</th><th class="n">Réel %</th><th class="n">Coût réel</th><th class="n">VP</th><th class="n">VA</th></tr></thead><tbody id="t6"></tbody></table></div>
+ <p class="row"><button class="btn alt" id="r6">Revenir aux valeurs du cas</button><span class="note">Montants en k€. Situation d’exemple à fin mai.</span></p>`,init:r=>{
+  const s=$('#q6 svg',r);
+  const quad=e=>{const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;const m=34,lo=.5,hi=1.5,x=v=>m+(Math.min(hi,Math.max(lo,v))-lo)/(hi-lo)*(W-2*m),y=v=>H-m-(Math.min(hi,Math.max(lo,v))-lo)/(hi-lo)*(H-2*m);
+   const nar=W<420;let g=`<rect x="${m}" y="${y(1)}" width="${x(1)-m}" height="${H-m-y(1)}" fill="var(--pk)"/><rect x="${x(1)}" y="${m}" width="${W-m-x(1)}" height="${y(1)-m}" fill="var(--emf)"/>`;
+   g+=`<line x1="${m}" x2="${W-m}" y1="${y(1)}" y2="${y(1)}" stroke="var(--ln)" stroke-width="1.5"/><line x1="${x(1)}" x2="${x(1)}" y1="${m}" y2="${H-m}" stroke="var(--ln)" stroke-width="1.5"/>`;
+   g+=`<text x="${W-m-4}" y="${m+16}" text-anchor="end" font-size="13" fill="var(--mut)">${nar?'avance, économie':'En avance, sous le budget'}</text><text x="${m+4}" y="${H-m-8}" font-size="13" fill="var(--mut)">${nar?'retard, surcoût':'En retard, au-dessus du budget'}</text>`;
+   g+=`<text x="${W/2}" y="${H-8}" text-anchor="middle" font-size="13" fill="var(--mut)">SPI délai →</text><text x="12" y="${H/2}" font-size="13" fill="var(--mut)" transform="rotate(-90 12 ${H/2})" text-anchor="middle">CPI coût →</text>`;
+   const px=x(e.SPI),py=y(e.CPI);g+=`<circle cx="${px}" cy="${py}" r="9" fill="var(--cr)" stroke="var(--bg)" stroke-width="3"/><text x="${px+(px>W/2?-14:14)}" y="${py-12}" text-anchor="${px>W/2?'end':'start'}" font-size="14" font-weight="700" fill="var(--ink)">Projet</text>`;
+   s.innerHTML=g};
+  const draw=()=>{const e=ev6(),a=lvl(e.SPI),b=lvl(e.CPI);quad(e);
+   $('#k6',r).innerHTML=`<div class="row" style="gap:28px"><div><span class="note">SPI délai</span><div class="big ${a[0]}">${nf(e.SPI,2)}</div><span class="note">${a[1]}</span></div><div><span class="note">CPI coût</span><div class="big ${b[0]}">${nf(e.CPI,2)}</div><span class="note">${b[1]}</span></div></div>
+   <div class="hb" style="margin-top:14px"><span>VP prévu</span><span class="t"><i style="width:${e.VP/e.BAC*100}%"></i></span><span class="v">${kf(e.VP)}</span></div>
+   <div class="hb"><span>VA fait</span><span class="t"><i class="me" style="width:${e.VA/e.BAC*100}%"></i></span><span class="v">${kf(e.VA)}</span></div>
+   <div class="hb"><span>CR dépensé</span><span class="t"><i style="width:${Math.min(100,e.CR/e.BAC*100)}%;background:var(--cr)"></i></span><span class="v">${kf(e.CR)}</span></div>
+   <h3 style="margin-top:14px">Coût final prévu (budget ${kf(e.BAC)})</h3>
+   <div class="hb"><span>Optimiste</span><span class="t"><i style="width:${Math.min(100,e.E1/130*100)}%"></i></span><span class="v">${kf(e.E1)}</span></div>
+   <div class="hb"><span><b>Tendance</b></span><span class="t"><i class="me" style="width:${Math.min(100,e.E2/130*100)}%"></i></span><span class="v"><b>${kf(e.E2)}</b></span></div>
+   <div class="hb"><span>Pessimiste</span><span class="t"><i style="width:${Math.min(100,e.E3/130*100)}%;background:var(--cr)"></i></span><span class="v">${kf(e.E3)}</span></div>`;
+   $('#t6',r).innerHTML=e.R.map((x,i)=>`<tr><td data-l="Lot">${x.c} · ${x.n}</td><td data-l="Mesure"><span class="note">${x.m}</span></td><td class="n" data-l="Budget">${nf(x.bac,1)}</td><td class="n" data-l="Prévu">${x.pl} %</td><td class="n" data-l="Réel %"><input class="dur" type="number" min="0" max="100" step="5" data-i="${i}" data-k="p" value="${x.p}" aria-label="Avancement réel ${x.n}"></td><td class="n" data-l="Coût réel"><input class="dur" type="number" min="0" step="0.5" data-i="${i}" data-k="c" value="${x.cr}" aria-label="Coût réel ${x.n}"></td><td class="n" data-l="VP">${nf(x.vp,1)}</td><td class="n" data-l="VA"><b>${nf(x.va,1)}</b></td></tr>`).join('')+`<tr><td><b>Total</b></td><td></td><td class="n"><b>${nf(e.BAC,1)}</b></td><td></td><td></td><td class="n"><b>${nf(e.CR,1)}</b></td><td class="n"><b>${nf(e.VP,1)}</b></td><td class="n"><b>${nf(e.VA,1)}</b></td></tr>`;
+   $$('#t6 input',r).forEach(i=>i.onchange=()=>{let v=parseFloat(i.value);if(!isFinite(v)||v<0)v=0;if(i.dataset.k=='p')v=Math.min(100,v);A6[+i.dataset.i][i.dataset.k]=v;draw()})};
+  $('#r6',r).onclick=()=>{A6=L6.map(x=>({p:x[4],c:x[5]}));draw()};
+  const ro=new ResizeObserver(()=>quad(ev6()));ro.observe(s);draw();
+ }},
+ {k:'Prévoir la fin',h:'Prévoir le coût et la date de fin',b:`
+ <ul class="links">
+ <li><b>Optimiste</b><span>CR + (budget − VA) = <b>94 k€</b>. Le reste se passera comme prévu. C’est rarement vrai.</span></li>
+ <li><b>Tendance</b><span>Budget ÷ CPI = <b>104 k€</b>. On continue au même rythme. C’est le chiffre à annoncer.</span></li>
+ <li><b>Pessimiste</b><span>CR + (budget − VA) ÷ (CPI × SPI) = <b>120 k€</b>. Le retard fait aussi déraper les coûts.</span></li>
+ </ul>
+ <div class="key"><b>Ne compte pas sur un rattrapage spontané.</b>Les études menées sur des centaines de contrats de défense américains montrent qu’une fois un projet engagé à 20 %, l’indice de coût cumulé ne s’améliore presque plus.</div>
+ <h3 style="margin-top:18px">Et la date ?</h3>
+ <p>Pour le délai, le SPI global ne suffit pas : il remonte mécaniquement vers 1 en fin de projet. Recalcule plutôt la fin des lots critiques <b>au rythme mesuré</b>, puis reporte-la dans le planning du module 3.</p>
+ <p><b>Programme automate :</b> 50 % fait en 8 semaines, soit 6,25 % par semaine. Il reste 50 % : encore 8 semaines. Fin en <b>S29</b> au lieu de S23.</p>`},
+ {k:'Exercice',h:'Trois questions de point mensuel',b:quiz('q6',Q6),init:r=>quizInit(r,'q6',Q6,'m6')},
+ {k:'Fiche récap',h:'Fiche récap du module 6',b:fiche('f6','Module 6 · Suivre le réel',[
+  'Le budget consommé n’est pas l’avancement. On mesure le travail fait, pas l’argent dépensé ni le temps passé.',
+  'Avancement physique par règle objective, choisie avant de démarrer : tout ou rien, 50 / 50, ou unités produites (folios visés, fonctions testées, E/S contrôlées). Jamais « à l’œil ».',
+  'VP = ce qui devait être fait ; VA = ce qui est fait, au prix prévu ; CR = ce que ça a coûté.',
+  'SPI = VA ÷ VP (délai), CPI = VA ÷ CR (coût). Au-dessus de 0,95 : dans les clous ; de 0,85 à 0,95 : vigilance ; en dessous de 0,85 : alerte.',
+  'Coût final : CR + (budget − VA) en optimiste ; budget ÷ CPI en tendance ; CR + (budget − VA) ÷ (CPI × SPI) en pessimiste. Annoncer la tendance.',
+  'Un indice de coût cumulé s’améliore rarement une fois le projet bien engagé : ne pas compter sur un rattrapage spontané.',
+  'Pour le délai, recalculer la fin des lots critiques au rythme mesuré et la reporter dans le planning.',
+  'Au forfait, le dépassement de l’intégrateur n’est pas ta perte, mais c’est un signal : avenants, équipe réduite, essais écourtés. Anticipe.'])}
+]},
+{id:'m7',n:7,t:'Risques et modifications',sub:'Registre, provision, changements',ready:1,steps:[
+ {k:'Le cas',h:'Février 2027 : « quels sont les risques ? »',b:`
+ <p>Réunion de lancement. Le directeur d’usine te demande les risques du projet. Tu pourrais lister trente inquiétudes. Elles ne serviraient à rien.</p>
+ <p>Ce qui sert : <b>un registre de huit à dix risques chiffrés</b>, chacun avec un propriétaire et une action. C’est lui qui justifie la provision de 40 k€ du budget (module 5).</p>
+ <div class="key"><b>Un risque n’est pas une inquiétude.</b>Une inquiétude se discute. Un risque se décrit, se chiffre, se traite et se suit.</div>`},
+ {k:'Bien l’écrire',h:'Cause, événement, conséquence',b:`
+ <p>Un risque bien écrit tient en une phrase, en trois morceaux :</p>
+ <div class="formula"><span>Parce que… (cause)</span><span>il peut arriver que… (événement)</span><span>ce qui… (conséquence)</span></div>
+ <ul class="links">
+ <li><b>Mal écrit</b><span>« Retard matériel ».</span></li>
+ <li><b>Bien écrit</b><span>Parce que le fournisseur annonce 14 semaines avec une tension sur les composants, les variateurs peuvent arriver après le 16 juillet, ce qui repousse la FAT et menace le démarrage de l’arrêt.</span></li>
+ </ul>
+ <div class="key"><b>La cause dit quoi faire.</b>« Retard matériel » ne mène à aucune action. « Tension sur les composants » mène à : commander plus tôt, relancer chaque semaine, réserver une location de dépannage.</div>`},
+ {k:'Évaluer',h:'Chiffrer et choisir une réponse',b:`
+ <div class="formula"><span>Exposition = probabilité × impact</span></div>
+ <p><b>Exemple R2, découvertes à la dépose :</b> 50 % × 25 k€ = <b>12,5 k€</b>. Ce n’est pas ce que coûtera le risque : c’est ce qu’il « pèse » en moyenne. Il coûtera 0 ou 25 k€.</p>
+ <ul class="links">
+ <li><b>Éviter</b><span>Supprimer la cause : changer de solution, de fournisseur, de date.</span></li>
+ <li><b>Réduire</b><span>Baisser la probabilité ou l’impact : relevé approfondi, FAT complète, commande anticipée.</span></li>
+ <li><b>Transférer</b><span>Le faire porter par un autre : pénalités de retard dans la commande, assurance, forfait.</span></li>
+ <li><b>Accepter</b><span>Ne rien faire, mais le provisionner et le surveiller. C’est une vraie stratégie quand l’action coûte plus cher que le risque.</span></li>
+ </ul>
+ <div class="key"><b>La provision mutualise.</b>Additionner les expositions donne la provision : les risques qui n’arrivent pas paient ceux qui arrivent.</div>`},
+ {k:'Registre',h:'Le registre des risques du projet',b:`
+ <p>Neuf risques chiffrés. Active une action pour la lancer : la probabilité ou l’impact baisse, mais l’action a un coût.</p>
+ <div class="two"><div class="panel"><h3>Matrice de criticité</h3><div class="mx" id="m7"></div><p class="note" style="margin:8px 0 0">Lignes : probabilité. Colonnes : impact.</p></div>
+ <div class="panel" id="s7"></div></div>
+ <div class="ex"><h3>Objectif</h3><p>Choisis les actions qui <b>minimisent le coût total du risque</b> : exposition restante + coût des actions lancées.</p><div class="lv" id="l7"></div><div class="res" id="o7"></div></div>`,init:r=>{
+  const draw=()=>{const cur=R7.map((x,i)=>ACT7[i]?[x[5],x[6]]:[x[3],x[4]]);
+   const ex=R7.reduce((a,x,i)=>a+(ACT7[i]?Y7(x):X7(x)),0),ac=R7.reduce((a,x,i)=>a+(ACT7[i]?x[7]:0),0),tot=ex+ac,brut=R7.reduce((a,x)=>a+X7(x),0);
+   $('#m7',r).innerHTML=`<span></span>${['faible','moyen','fort'].map(t=>`<span class="mh2">${t}</span>`).join('')}`+[2,1,0].map(p=>`<span class="mh2 mv">${['faible','moyenne','forte'][p]}</span>`+[0,1,2].map(c=>{const sc=p+c,ids=R7.filter((x,i)=>pl(cur[i][0])==p&&il(cur[i][1])==c).map(x=>`<b>${x[0]}</b>`).join('');return `<div class="mc2 z${sc>=3?2:sc==2?1:0}">${ids}</div>`}).join('')).join('');
+   $('#s7',r).innerHTML=`<span class="note">Coût total du risque</span><div class="big ${tot-OPT7<.05?'ok':''}">${kf(tot)}</div><div class="note">exposition ${kf(ex)} + actions ${kf(ac)}</div>
+   <div class="hb" style="margin-top:14px"><span>Sans action</span><span class="t"><i style="width:${brut/45*100}%;background:var(--cr)"></i></span><span class="v">${kf(brut)}</span></div>
+   <div class="hb"><span>Tes choix</span><span class="t"><i class="me" style="width:${Math.min(100,tot/45*100)}%"></i></span><span class="v">${kf(tot)}</span></div>
+   <div class="hb"><span>Provision</span><span class="t"><i style="width:${40/45*100}%"></i></span><span class="v">${kf(40)}</span></div>
+   <p class="note" style="margin:8px 0 0">La provision de 40 k€ couvre l’exposition sans action ; avec les bonnes actions, il reste une marge pour les risques pas encore identifiés.</p>`;
+   const opt=Math.abs(tot-OPT7)<.05;let m='';
+   if(opt){m=`<p class="ok">Choix optimal : ${kf(tot)}, soit ${kf(brut-tot)} de moins que sans action.</p><p>Tu as laissé R9 en « accepter » : remplacer tous les capteurs coûterait 8 k€ pour éviter un risque qui pèse 0,9 k€. Ne rien faire est parfois la bonne décision, à condition de l’écrire.</p>`;P.done.m7=1;save()}
+   else if(ACT7[8])m=`<p>R9 : 8 k€ d’action pour un risque qui pèse 0,9 k€. Est-ce que ça vaut le coup ?</p>`;
+   else m=`<p>Pas encore optimal (le minimum possible est ${kf(OPT7)}). Pour chaque risque, compare : exposition avant, et exposition après + coût de l’action.</p>`;
+   $('#o7',r).innerHTML=m};
+  $('#l7',r).innerHTML=R7.map((x,i)=>`<label for="a7${i}"><input type="checkbox" id="a7${i}"><span><b>${x[0]} · ${x[1]}</b><small>${x[2]}. Exposition ${nf(x[3])} % × ${nf(x[4])} k€ = <b>${kf(X7(x))}</b></small><small>Action : ${x[8]} (${kf(x[7])}) → ${nf(x[5])} % × ${nf(x[6])} k€ = ${kf(Y7(x))}</small></span></label>`).join('');
+  R7.forEach((x,i)=>{const c=$('#a7'+i,r);c.checked=ACT7[i];c.onchange=()=>{ACT7[i]=c.checked;draw()}});
+  draw();
+ }},
+ {k:'Modifications',h:'Après le gel : la fiche de modification',b:`
+ <p>Après le gel des spécifications, toute demande passe par une fiche. Elle est courte, mais rien ne se fait sans elle. Exemple avec la demande du module 5 :</p>
+ <div class="fm"><div class="fmh"><b>Fiche de modification FM-007</b><span>30 juin 2027</span></div>
+ <dl>${[['Demandeur','Responsable production'],['Objet','Ajout d’un contrôle vision sur l’étiqueteuse'],['Raison','Réclamations clients sur des étiquettes décalées'],['Impact coût','+18 k€ (devis intégrateur n° 2027-114)'],['Impact délai','+1 semaine sur la FAT : la marge passe de 1 semaine à 0'],['Impact risque','Nouveau réglage à qualifier pendant l’arrêt'],['Décision','Reportée après l’arrêt, budget à demander en septembre'],['Visa','Directeur d’usine (A dans la RACI)']].map(x=>`<dt>${x[0]}</dt><dd>${x[1]}</dd>`).join('')}</dl></div>
+ <div class="key"><b>Pas de travaux sans ordre écrit.</b>La plupart des dépassements ne viennent pas de grosses erreurs, mais de petites modifications acceptées oralement en réunion, et retrouvées six mois plus tard sur une facture d’avenants.</div>
+ ${quiz('q7',Q7)}`,init:r=>quizInit(r,'q7',Q7,'m7')},
+ {k:'Fiche récap',h:'Fiche récap du module 7',b:fiche('f7','Module 7 · Risques et modifications',[
+  'Un risque s’écrit « cause → événement → conséquence ». « Retard matériel » n’est pas un risque, c’est une inquiétude.',
+  'Exposition = probabilité × impact. La somme des expositions justifie la provision pour risques.',
+  'Chaque risque a un propriétaire et une réponse : éviter, réduire, transférer ou accepter.',
+  'Une action vaut le coup si l’exposition avant est supérieure à l’exposition après + le coût de l’action. Accepter est une vraie stratégie, à condition de l’écrire.',
+  'La provision mutualise : les risques qui n’arrivent pas paient ceux qui arrivent. Elle ne finance jamais une demande nouvelle.',
+  'Revoir le registre à chaque comité : nouveaux risques, risques clos, probabilités mises à jour, coûts réels des risques réalisés.',
+  'Après le gel des spécifications, toute demande passe par une fiche de modification : impact coût, délai, risque, puis décision écrite par le bon A.',
+  'Pas de travaux sans ordre écrit : les dépassements naissent surtout des petites modifications acceptées oralement.'])}
+]},
 {id:'m8',n:8,t:'Piloter et clôturer',sub:'Reporting, réception',goal:['Animer une réunion de suivi utile en 30 minutes','Faire un rapport de comité de pilotage en une page','Conduire FAT, SAT, réserves, PV de réception et retour d’expérience'],tool:'Modèle de rapport une page'}
 ];
 
