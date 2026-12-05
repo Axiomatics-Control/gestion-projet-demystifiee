@@ -3,7 +3,7 @@
   "short_name": "Gestion projet",
   "description": "Formation pratique à la gestion de projet d'ingénierie EIA : WBS, estimation, planning, ressources, budget CAPEX.",
   "lang": "fr",
-  "id": "./",
+  "id": "/gestion-projet-demystifiee/",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
