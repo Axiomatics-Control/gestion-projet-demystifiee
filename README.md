@@ -37,8 +37,8 @@ Le script met à jour `index.html` (version + historique), `sw.js` (cache) et `v
 | 1. Découper le projet (WBS) | disponible |
 | 2. Estimer | disponible |
 | 3. Planifier | disponible |
-| 4. Ressources | à venir |
-| 5. Budget CAPEX | à venir |
+| 4. Ressources | disponible |
+| 5. Budget CAPEX | disponible |
 | 6. Suivre le réel | à venir |
 | 7. Risques et modifications | à venir |
 | 8. Piloter et clôturer | à venir |

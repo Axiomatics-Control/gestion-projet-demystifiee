@@ -60,7 +60,7 @@ button,input,select{font:inherit;color:inherit}
 .nav a:focus-visible{outline:3px solid #fff;outline-offset:-3px}
 </style>
 <header class="top">
-  <div class="brand"><b>La gestion de projet démystifiée</b><span>Projet EIA, du CAPEX à la réception</span><a class="ver" href="#mises-a-jour" id="chip">v1.0.0</a></div>
+  <div class="brand"><b>La gestion de projet démystifiée</b><span>Projet EIA, du CAPEX à la réception</span><a class="ver" href="#mises-a-jour" id="chip">v1.1.0</a></div>
   <nav class="nav" id="nav"></nav>
 </header>
 
@@ -234,6 +234,31 @@ summary{cursor:pointer;font-weight:600;min-height:36px;display:flex;align-items:
 .appid img{border-radius:14px;flex:none}
 .appid b{font-size:19px;display:block;line-height:1.2}
 </style>
+<style>
+/* module 4 : plan de charge */
+.hw{position:relative;height:240px;border-bottom:1.5px solid var(--ln)}
+.hw .cap{position:absolute;left:0;right:0;border-top:2px solid var(--cr);z-index:1;pointer-events:none}
+.hist{display:grid;grid-template-columns:repeat(24,minmax(0,1fr));gap:3px;height:100%;align-items:end}
+.col{height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:stretch}
+.stk{display:flex;flex-direction:column-reverse;border-radius:3px 3px 0 0;overflow:hidden;min-height:0}
+.stk i{display:block;min-height:0}
+.col.over .stk{box-shadow:0 0 0 2px var(--cr)}
+.pc{font-size:12.5px;color:var(--cr);text-align:center;line-height:1.3;white-space:nowrap}
+.hl{display:grid;grid-template-columns:repeat(24,minmax(0,1fr));gap:3px;margin-top:4px;font-size:12.5px;color:var(--mut);text-align:center}
+.hl span{white-space:nowrap;overflow:visible}
+@media(max-width:900px){.hl .o2{visibility:hidden}.pc{display:none}}
+@media(max-width:520px){.hl .o4{visibility:hidden}.hist,.hl{gap:2px}}
+.rng{width:100%;height:44px;accent-color:var(--em);margin:0 0 6px}
+/* module 5 */
+.fig{position:relative;min-height:340px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.fig text{paint-order:stroke;stroke:var(--card);stroke-width:4px}
+.lay{display:flex;height:54px;border-radius:10px;overflow:hidden;margin:6px 0 14px;gap:2px}
+table.raci td.c,table.raci th.c{text-align:center;width:13%}
+table.raci td.a{font-weight:800;color:var(--cr)}
+fieldset.qz{border:0;padding:0;margin:0 0 16px;min-width:0}
+fieldset.qz legend{font-weight:700;padding:0;margin-bottom:6px}
+</style>
 <main class="wrap" id="main" aria-live="polite"></main>
 <div class="upd" id="upd" hidden role="status"><img src="icons/icon-192.png" alt=""><div><b id="updT">Mise à jour disponible</b><span class="s" id="updS"></span><ul id="updN"></ul></div><div class="bt"><button class="btn alt" id="updL">Plus tard</button><button class="btn" id="updG">Mettre à jour</button></div></div>
 <div class="wn" id="wn" hidden role="dialog" aria-modal="true" aria-labelledby="wnT"><div class="c"><img src="icons/icon-192.png" alt="" width="64" height="64"><h2 id="wnT">Quoi de neuf</h2><p class="note" id="wnV"></p><ul id="wnN"></ul><button class="btn" id="wnOk">Continuer</button></div></div>
@@ -251,8 +276,9 @@ let P={seen:{},done:{},cur:{}};
 try{const s=JSON.parse(localStorage.getItem('gpd-v1')||'null');if(s)P=Object.assign(P,s)}catch(e){}
 const save=()=>{try{localStorage.setItem('gpd-v1',JSON.stringify(P))}catch(e){}};
 const main=$('#main');
-const APP={v:'1.0.0',d:'5 décembre 2026'};
+const APP={v:'1.1.0',d:'5 décembre 2026'};
 const LOG=[
+{v:'1.1.0',d:'5 décembre 2026',n:['Module 4 Ressources : plan de charge, simulateur de lissage, matrice RACI.','Module 5 Budget CAPEX : budget en trois couches, suivi engagé / facturé / payé, courbe en S.','Deux nouveaux exercices corrigés et deux fiches récap.']},
 {v:'1.0.0',d:'5 décembre 2026',n:['Première version : modules 1 à 3 (découper, estimer, planifier).','Calculateur d’estimation, simulateur de chemin critique, exercices corrigés, fiches récap.','Application installable, utilisable hors ligne, avec mises à jour comme sur l’App Store.']}
 ];
 const URL_APP='https://axiomatics-control.github.io/gestion-projet-demystifiee/';
@@ -348,6 +374,47 @@ function cpm(){
  [...t].reverse().forEach(x=>{const s=t.filter(y=>y.p.includes(x.id));x.lf=s.length?Math.min(...s.map(y=>y.ls)):end;x.ls=x.lf-x.d;x.fl=x.ls-x.es});
  return {t,end};
 }
+
+
+/* ---------- QUIZ HELPER ---------- */
+const quiz=(id,Q)=>`<div class="ex" id="${id}">${Q.map((q,i)=>`<fieldset class="qz"><legend>${q.q}</legend>${q.o.map((o,j)=>`<label class="chk" for="${id}-${i}-${j}"><input type="radio" name="${id}-${i}" id="${id}-${i}-${j}" value="${j}"><span>${o[0]}</span></label>`).join('')}<p class="fb" id="${id}-f${i}" hidden></p></fieldset>`).join('')}<p class="row"><button class="btn" data-qz="${id}">Vérifier</button></p><div class="res" id="${id}-r"></div></div>`;
+function quizInit(r,id,Q,mid){$(`[data-qz="${id}"]`,r).onclick=()=>{let ok=0;Q.forEach((q,i)=>{const s=$(`input[name="${id}-${i}"]:checked`,r),f=$(`#${id}-f${i}`,r);f.hidden=false;if(!s){f.className='fb neutral';f.textContent='Choisis une réponse.';return}const o=q.o[+s.value];f.className='fb '+(o[1]?'good':'bad');f.innerHTML=`<b>${o[1]?'Exact.':'Non.'}</b> ${o[2]}`;if(o[1])ok++});$(`#${id}-r`,r).innerHTML=`<span class="${ok==Q.length?'ok':'ko'}">${ok} sur ${Q.length}.</span>`;if(ok==Q.length){P.done[mid]=1;save()}}}
+const kf=x=>Number(x).toLocaleString('fr-FR',{maximumFractionDigits:1})+' k€';
+
+/* ---------- MODULE 4 DATA ---------- */
+const CAP=35;
+let S4={d:10,ihm2:false,cle:false};
+const SEG4=[['sav','Sauvegarde, analyse existant','var(--mut)'],['af','Analyse fonctionnelle','color-mix(in srgb,var(--em) 45%,var(--bg))'],['prog','Programme + IHM','var(--em)'],['fat','FAT','var(--ink)'],['autre','Autre client','var(--cr)']];
+function charge(){
+ const W=[];for(let w=7;w<=30;w++)W.push({w,sav:0,af:0,prog:0,fat:0,autre:0});
+ const at=w=>W[w-7];
+ [7,8].forEach(w=>at(w).sav=17.5);
+ [9,10,11,12].forEach(w=>at(w).af=17.5);
+ const ph=280+(S4.ihm2?0:120);
+ for(let w=14;w<14+S4.d&&w<=30;w++)at(w).prog=ph/S4.d;
+ at(28).fat+=32;
+ if(!S4.cle)[17,18,19,20].forEach(w=>at(w).autre=14);
+ W.forEach(x=>x.t=x.sav+x.af+x.prog+x.fat+x.autre);
+ return W;
+}
+const RACI=[['Analyse fonctionnelle','A','R','C','C','C','I'],['Schémas électriques','A','R','','C','',''],['Programme + IHM','A','R','C','C','',''],['FAT','A','R','C','C','I',''],['Plan de prévention','R','C','I','C','','A'],['Go / no-go arrêt','R','C','C','C','C','A'],['PV de réception','R','C','C','C','C','A']];
+const Q4=[
+ {q:'Le go / no-go de l’arrêt : qui est A, celui qui tranche ?',o:[['Toi, le chef de projet',0,'Tu prépares le dossier et tu recommandes : tu es R. Arrêter ou non une production engage toute l’usine.'],['Le directeur d’usine',1,'Tu prépares et tu recommandes (R) ; arrêter ou relancer une production engage l’usine, c’est la direction qui tranche (A).'],['L’intégrateur',0,'Il est consulté (C) sur l’état de préparation, mais il ne décide pas d’arrêter ta production.']]},
+ {q:'Les schémas électriques : qui est R et qui est A ?',o:[['L’intégrateur est R, toi A',1,'L’intégrateur produit, l’usine valide par son visa. C’est le critère de fin du lot 2.3 (module 1).'],['Toi R, l’intégrateur A',0,'C’est l’intégrateur qui dessine : tu ne vas pas réaliser ses schémas à sa place.'],['L’intégrateur est R et A',0,'Si l’intégrateur valide son propre travail, personne ne le contrôle côté usine.']]}
+];
+
+/* ---------- MODULE 5 DATA ---------- */
+const BUD={capex:420,base:331,alea:27,prov:40};
+const B5=[['2·4·5','Main-d’œuvre intégrateur',141,141,63.5,0],['—','Avenants intégrateur',0,11,0,6],['3.1','Matériel automatisme',38,39.5,39.5,0],['3.2','Variateurs',26,27,27,0],['3.3','Armoires, appareillage',48,45,30,3],['5.1','Pose : câbles, chemins, supports',32,8,4,29],['3.4','Pièces de rechange',8,0,0,8],['1.3','Sécurité, consignations',4,1,1,3],['6.2','Formation',6,0,0,6],['1.4','Heures internes usine',18,4,4,16],['1.1','AMO, essais qualité',10,5,3,5]];
+let RAE=B5.map(r=>r[5]);
+const MOIS5=['janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.','oct.','nov.'];
+const ENG5=[0,168,216,257,268,281.5,318,345,355,357.5,357.5];
+const FAC5=[0,28.2,30.2,32.2,101.5,172,258.3,311.5,338.5,357.6,357.6];
+const PAY5=[0,0,28.2,30.2,32.2,101.5,172,258.3,311.5,338.5,357.6];
+const Q5=[
+ {q:'Le directeur financier : « Combien as-tu dépensé ? » Que réponds-tu ?',o:[['172 k€ : c’est ce qui est facturé.',0,'Le facturé a des mois de retard sur la réalité : tu passes sous silence 110 k€ déjà commandés.'],['102 k€ : c’est ce qui est payé.',0,'C’est la vision trésorerie, utile pour le cash, pas pour piloter un budget.'],['282 k€ engagés, et 358 k€ prévus à la fin du projet.',1,'L’engagé dit ce qui est acté, l’atterrissage dit où tu finiras. Ce sont les deux chiffres qu’un directeur financier attend.']]},
+ {q:'La production demande d’ajouter un contrôle vision sur l’étiqueteuse : devis 18 k€. Tu l’acceptes dans le CAPEX ?',o:[['Oui : il reste 248 k€ à facturer.',0,'Raisonner sur le facturé fait croire à une marge qui n’existe pas : presque tout est déjà engagé.'],['Oui, en la prenant sur la provision pour risques.',0,'La provision couvre des risques identifiés (retard, découvertes à la dépose, prolongation d’arrêt). La vider avant l’arrêt, c’est aborder la phase la plus risquée sans filet.'],['Pas sans arbitrage : c’est un changement de périmètre. Je la présente avec son impact (réserve 22 → 4 k€) et je propose un report après l’arrêt ou un budget complémentaire.',1,'Une demande nouvelle n’est ni un aléa ni un risque. Elle se décide au comité, chiffres en main, pas dans ton bureau.']]}
+];
 
 /* ---------- RENDER HELPERS ---------- */
 const months=W=>{let h='';for(let m=0;m<12;m++){const w=(new Date(2027,m,1)-D0)/864e5/7;if(w>=0&&w<W-1){const d=new Date(2027,m,1);h+=`<span class="ml" style="left:${w/W*100}%"><span class="l">${d.toLocaleDateString('fr-FR',{month:'short'})}</span><span class="s">${d.toLocaleDateString('fr-FR',{month:'narrow'})}</span></span>`}}return h};
@@ -571,8 +638,143 @@ const MODS=[
   'Jalons clés : commandes long délai, gel des spécifications, FAT, go / no-go, point de non-retour, redémarrage.',
   'L’arrêt se planifie au jour, avec les noms, en gardant de la réserve en fin d’arrêt.'])}
 ]},
-{id:'m4',n:4,t:'Ressources',sub:'Plan de charge, qui fait quoi',goal:['Construire un plan de charge par personne et par semaine à partir de la WBS','Repérer et lisser une surcharge sans décaler le chemin critique','Répartir les rôles avec une matrice RACI (qui fait, qui décide, qui est consulté)'],tool:'Histogramme de charge interactif sur le cas'},
-{id:'m5',n:5,t:'Budget CAPEX',sub:'Construire et suivre le budget',goal:['Construire le budget : base estimée, aléas, provision pour risques','Suivre engagé, réceptionné, facturé, payé, par code de lot','Tracer la courbe en S et prévoir les décaissements'],tool:'Tableau de suivi CAPEX du projet L3'},
+{id:'m4',n:4,t:'Ressources',sub:'Plan de charge, qui fait quoi',ready:1,steps:[
+ {k:'Le cas',h:'Avril 2027 : l’équipe de l’intégrateur suffit-elle ?',b:`
+ <p>Les spécifications sont gelées. L’intégrateur t’annonce son équipe : un projeteur pour les schémas, <b>un automaticien</b> pour le programme et l’IHM, deux câbleurs. Détail glissé en fin de réunion : l’automaticien est aussi en mission chez un autre client, <b>2 jours par semaine en mai</b>.</p>
+ <div class="facts"><div><b>400 h</b><span>programme + IHM</span></div><div><b>10 sem.</b><span>prévues au planning</span></div><div><b>35 h</b><span>productives par semaine</span></div><div><b>2 j / sem.</b><span>ailleurs en mai</span></div></div>
+ <div class="key"><b>Un planning dit quand. Un plan de charge dit si les gens peuvent le faire.</b>Un planning sans plan de charge est une liste de souhaits. C’est souvent là que se cache le retard que personne n’a vu venir.</div>`},
+ {k:'Effort et durée',h:'Effort, durée, disponibilité : la formule de base',b:`
+ <div class="formula"><span>Charge par semaine = effort ÷ durée</span><span>Durée mini = effort ÷ (capacité × disponibilité)</span></div>
+ <p><b>Exemple :</b> programme + IHM = 400 h sur 10 semaines, soit <b>40 h par semaine</b> pour une capacité de 35 h : 114 %. En mai, il faut ajouter les 14 h de l’autre client : 54 h, soit <b>154 %</b>.</p>
+ <ul class="links"><li><b>Moins de 85 %</b><span>Confortable : les imprévus s’absorbent.</span></li><li><b>85 à 100 %</b><span>Plein : le moindre imprévu crée du retard.</span></li><li><b>Plus de 100 %</b><span>Le planning ne sera pas tenu. La seule question est : de combien ?</span></li></ul>
+ <div class="key"><b>Lis la charge semaine par semaine, jamais en moyenne.</b>Sur l’ensemble du projet, cet automaticien est à environ 70 % en moyenne… et à 154 % en mai.</div>`},
+ {k:'Simulateur',h:'Lisse la charge de l’automaticien',b:`
+ <p>Plan de charge de l’automaticien de l’intégrateur, semaine par semaine. La ligne rose est sa capacité : 35 h.</p>
+ <div id="b4"></div>
+ <div class="panel"><div class="hw" id="h4"></div><div class="hl" id="l4"></div>
+ <div class="legend">${SEG4.map(s=>`<span><i style="background:${s[2]}"></i>${s[1]}</span>`).join('')}<span><i style="background:var(--cr);height:2px"></i>capacité 35 h</span></div></div>
+ <div class="ex"><h3>Objectif</h3><p>Aucune semaine au-dessus de 100 %, et garder <b>au moins 1 semaine de marge</b> sur le lot programme (il en avait 4 au module 3).</p>
+ <div class="fld" style="grid-template-columns:minmax(0,1fr) auto"><label for="d4">Durée du lot programme + IHM</label><b id="d4v" style="white-space:nowrap"></b></div>
+ <input type="range" id="d4" min="8" max="16" step="1" class="rng" aria-label="Durée du lot programme + IHM en semaines">
+ <div class="lv">
+ <label for="i4"><input type="checkbox" id="i4"><span><b>Confier l’IHM à un 2e automaticien</b><small>120 h retirées. Prix : une personne de plus à coordonner, programme et IHM à tester ensemble.</small></span></label>
+ <label for="c4"><input type="checkbox" id="c4"><span><b>Clause de personnel clé dans la commande</b><small>L’automaticien est affecté à 100 % à ton projet pendant le lot. Prix : à négocier avant la commande, pas après.</small></span></label>
+ </div><div class="res" id="r4"></div></div>`,init:r=>{
+  const draw=()=>{const W=charge(),mx=Math.max(58,...W.map(x=>x.t))*1.1,pk=Math.max(...W.map(x=>x.t)),pc=Math.round(pk/CAP*100),mg=4-(S4.d-10);
+   const over=W.filter(x=>x.t>CAP+.01).map(x=>x.w);
+   $('#d4v',r).textContent=S4.d+' semaines';
+   $('#b4',r).innerHTML=`<div class="banner ${pc>100||mg<1?'late':'fine'}"><span class="big">Pic ${pc} %</span><span>${over.length?`Surcharge en S${over[0]}${over.length>1?' à S'+over[over.length-1]:''}`:'Aucune semaine en surcharge'} · marge du lot programme : <b>${mg} sem.</b></span></div>`;
+   $('#h4',r).innerHTML=`<div class="cap" style="bottom:${CAP/mx*100}%"></div><div class="hist">${W.map(x=>`<div class="col ${x.t>CAP+.01?'over':''}" title="S${x.w} : ${nf(x.t,1)} h">${x.t>CAP+.01?`<b class="pc">${Math.round(x.t/CAP*100)}</b>`:''}<div class="stk" style="height:${x.t/mx*100}%">${SEG4.map(([k,,c])=>x[k]?`<i style="flex:${x[k]};background:${c}"></i>`:'').join('')}</div></div>`).join('')}</div>`;
+   $('#l4',r).innerHTML=W.map(x=>`<span class="${x.w%2?'o2':''} ${x.w%4?'o4':''}">S${x.w}</span>`).join('');
+   let m='';
+   if(mg<0)m=`<p class="ko">Le lot programme dépasse sa marge : il devient critique et repousse la FAT de ${-mg} semaine${mg<-1?'s':''}. Tu as déplacé le problème sur l’arrêt.</p>`;
+   else if(pc<=100&&mg>=1){m=`<p class="ok">Objectif atteint : pic à ${pc} %, ${mg} semaine${mg>1?'s':''} de marge.</p><p>${S4.cle?'La clause de personnel clé règle la cause (l’autre client) au lieu de soigner le symptôme. ':''}${S4.ihm2?'Répartir l’IHM marche, à condition de planifier les essais communs. ':''}${S4.d>10?`Étaler a coûté ${S4.d-10} semaine${S4.d>11?'s':''} de marge : vérifie toujours le chemin critique après un lissage.`:''}</p>`;P.done.m4=1;save()}
+   else if(mg==0)m=`<p>Plus aucune marge sur le programme : le moindre aléa repousse la FAT. Cherche un autre levier.</p>`;
+   else m=`<p>Encore ${over.length} semaine${over.length>1?'s':''} en surcharge. Regarde ce qui empile : le programme seul, ou l’autre client par-dessus ?</p>`;
+   $('#r4',r).innerHTML=m};
+  const d=$('#d4',r);d.value=S4.d;d.oninput=()=>{S4.d=+d.value;draw()};
+  [['i4','ihm2'],['c4','cle']].forEach(([id,k])=>{const c=$('#'+id,r);c.checked=S4[k];c.onchange=()=>{S4[k]=c.checked;draw()}});
+  draw();
+ }},
+ {k:'Leviers',h:'Les leviers de lissage, du moins cher au plus cher',b:`
+ <ul class="links">
+ <li><b>Étaler dans la marge</b><span>Gratuit tant que la tâche n’est pas critique. Mais chaque semaine prise consomme la marge calculée au module 3.</span></li>
+ <li><b>Sécuriser la disponibilité</b><span>Clause de personnel clé dans la commande : nom de la personne, taux d’affectation, remplacement soumis à ton accord.</span></li>
+ <li><b>Répartir le travail</b><span>Une 2e personne sur un lot séparable (IHM, schémas de puissance). Coût caché : la coordination et les interfaces à tester.</span></li>
+ <li><b>Décaler le non-critique</b><span>La documentation, les vues IHM secondaires peuvent glisser après la FAT.</span></li>
+ <li><b>Heures sup</b><span>Tenable 2 semaines, pas 10. Au-delà, la qualité baisse et les erreurs arrivent… pendant l’arrêt.</span></li>
+ </ul>
+ <div class="key"><b>Fais le même exercice pour tes équipes usine.</b>Électriciens, régleurs, qualité : en août, une bonne partie est en congés. Réserve-les dès le printemps, par écrit, avec les dates de l’arrêt.</div>`},
+ {k:'RACI',h:'Qui fait quoi : la matrice RACI',b:`
+ <p><b>R</b> réalise · <b>A</b> approuve et tranche, un seul par ligne · <b>C</b> consulté avant · <b>I</b> informé après.</p>
+ <div class="tbl"><table class="raci"><thead><tr><th>Livrable ou décision</th>${['Toi','Intégrateur','Production','Maintenance','Qualité','Direction usine'].map(h=>`<th class="c">${h}</th>`).join('')}</tr></thead><tbody>
+ ${RACI.map(r=>`<tr><td>${r[0]}</td>${r.slice(1).map(v=>`<td class="c ${v=='A'?'a':''}">${v}</td>`).join('')}</tr>`).join('')}
+ </tbody></table></div>
+ <div class="key"><b>Une ligne sans A : personne ne décide. Une ligne avec deux A : personne ne décide non plus.</b>Fais valider la RACI au lancement, avant le premier désaccord.</div>
+ ${quiz('q4',Q4)}`,init:r=>quizInit(r,'q4',Q4,'m4')},
+ {k:'Fiche récap',h:'Fiche récap du module 4',b:fiche('f4','Module 4 · Ressources',[
+  'Un planning dit quand ; un plan de charge dit si les gens peuvent le faire.',
+  'Charge par semaine = effort ÷ durée. Durée mini = effort ÷ (capacité × disponibilité).',
+  'Lire la charge semaine par semaine, jamais en moyenne. Moins de 85 % : confortable ; 85 à 100 % : plein ; plus de 100 % : planning non tenu.',
+  'Compter les engagements extérieurs des personnes : autres projets, autres clients, congés.',
+  'Leviers, dans l’ordre : étaler dans la marge, sécuriser la disponibilité (clause de personnel clé), répartir sur une 2e personne, décaler le non-critique. Heures sup seulement sur une pointe courte.',
+  'Étaler consomme la marge : vérifier le chemin critique après chaque lissage.',
+  'RACI : R réalise, A tranche (un seul par ligne), C consulté avant, I informé après.',
+  'Le go / no-go appartient à la direction ; le chef de projet prépare et recommande.',
+  'Réserver par écrit, dès le printemps, les équipes usine nécessaires pendant l’arrêt.'])}
+]},
+{id:'m5',n:5,t:'Budget CAPEX',sub:'Construire et suivre le budget',ready:1,steps:[
+ {k:'Le cas',h:'Fin juin 2027 : « combien as-tu dépensé ? »',b:`
+ <p>Comité de pilotage, un mois avant l’arrêt. Le directeur financier pose trois questions : <b>combien as-tu dépensé ? Combien vas-tu dépenser au total ? Et quand l’argent va-t-il sortir ?</b></p>
+ <div class="facts"><div><b>420 k€</b><span>CAPEX accordé</span></div><div><b>282 k€</b><span>engagés (commandés)</span></div><div><b>172 k€</b><span>facturés</span></div><div><b>102 k€</b><span>payés</span></div></div>
+ <p>Trois questions, trois chiffres différents. Les confondre est la première erreur sur un CAPEX.</p>
+ <div class="key"><b>Un CAPEX ne se pilote pas avec les factures.</b>Quand la facture arrive, la dépense est actée depuis des mois : c’est la commande qui engage l’argent.</div>`},
+ {k:'Construire',h:'Construire le budget en trois couches',b:`
+ <div class="lay">${[['Base estimée',BUD.base,'var(--em)'],['Aléas',BUD.alea,'color-mix(in srgb,var(--em) 45%,var(--bg))'],['Provision risques',BUD.prov,'var(--cr)'],['Non affecté',BUD.capex-BUD.base-BUD.alea-BUD.prov,'var(--pk)']].map(([n,v,c])=>`<div style="flex:${v};background:${c}" title="${n} : ${v} k€"></div>`).join('')}</div>
+ <ul class="links">
+ <li><b>Base · 331 k€</b><span>La somme des lots de la WBS, estimés au module 2 puis consolidés par les offres et les devis.</span></li>
+ <li><b>Aléas · 27 k€</b><span>Environ 8 % de la base : l’imprécision des estimations, les quantités qui bougent, les petits oublis. Ils seront consommés, c’est normal.</span></li>
+ <li><b>Provision · 40 k€</b><span>Des risques identifiés et chiffrés (module 7) : retard variateurs, découvertes à la dépose, prolongation de l’arrêt. Elle ne sert qu’à eux.</span></li>
+ <li><b>Non affecté · 22 k€</b><span>Ce qui reste du CAPEX accordé. Ne l’annonce pas comme une économie avant la réception.</span></li>
+ </ul>
+ <details><summary>Détail de la base par lot (331 k€)</summary><div class="tbl"><table><thead><tr><th>Code</th><th>Poste</th><th class="n">Budget</th></tr></thead><tbody>${B5.filter(x=>x[2]).map(x=>`<tr><td>${x[0]}</td><td>${x[1]}</td><td class="n">${kf(x[2])}</td></tr>`).join('')}</tbody></table></div></details>`},
+ {k:'Engagé, facturé, payé',h:'Quatre moments pour chaque euro',b:`
+ <p>Exemple : la commande des variateurs, 27 k€.</p>
+ <ul class="tl">${[['ven. 26 févr.','Engagé','Commande passée : 27 k€ sont réservés. Le budget disponible baisse dès ce jour.',1],['fin mai','Réceptionné','Variateurs livrés et contrôlés : le service est fait.'],['ven. 4 juin','Facturé','La facture arrive en comptabilité, avec le code de lot 3.2.'],['fin juil.','Payé','Paiement à 45 jours fin de mois : l’argent sort de la trésorerie.']].map(x=>`<li class="${x[3]?'hot':''}"><span class="d">${x[0]}</span><div><b>${x[1]}</b><p>${x[2]}</p></div></li>`).join('')}</ul>
+ <div class="formula"><span>Atterrissage = engagé + reste à engager</span></div>
+ <div class="key"><b>L’atterrissage dit si le budget tient.</b>Le reste à engager, c’est ce qu’il te reste à commander : c’est lui qui dit si tu peux encore accepter une modification.</div>`},
+ {k:'Tableau de suivi',h:'Le tableau de suivi CAPEX, fin juin',b:`
+ <p>Situation à fin juin. La colonne « Reste à engager » est ta prévision, ligne par ligne : modifie-la et regarde l’atterrissage bouger.</p>
+ <div class="two"><div class="panel"><span class="note">Atterrissage prévu</span><div class="big" id="t5"></div><div class="note" id="t5s"></div><div id="g5" style="margin-top:14px"></div></div>
+ <div class="panel" id="w5"></div></div>
+ <div class="tbl"><table class="stack"><thead><tr><th>Code</th><th>Poste</th><th class="n">Budget</th><th class="n">Engagé</th><th class="n">Facturé</th><th class="n">Reste à engager</th><th class="n">Atterrissage</th><th class="n">Écart</th></tr></thead><tbody id="tb5"></tbody></table></div>
+ <p class="row"><button class="btn alt" id="r5">Revenir aux valeurs du cas</button><span class="note">Montants en k€. Situation d’exemple.</span></p>`,init:r=>{
+  const draw=()=>{const L=B5.map((x,i)=>({c:x[0],n:x[1],b:x[2],e:x[3],f:x[4],ra:RAE[i],at:x[3]+RAE[i]}));
+   const at=L.reduce((a,x)=>a+x.at,0),eg=L.reduce((a,x)=>a+x.e,0),fc=L.reduce((a,x)=>a+x.f,0),ec=at-BUD.base,res=BUD.capex-at-BUD.prov,au=Math.max(0,ec)/BUD.alea*100;
+   $('#t5',r).textContent=kf(at);$('#t5s',r).textContent=`soit ${ec>=0?'+':''}${kf(ec)} par rapport à la base de 331 k€`;
+   const bar=(n,v,mx,cl)=>`<div class="hb"><span>${n}</span><span class="t"><i class="${cl||''}" style="width:${Math.min(100,Math.max(0,v/mx*100))}%"></i></span><span class="v">${kf(v)}</span></div>`;
+   $('#g5',r).innerHTML=bar('Engagé',eg,BUD.capex)+bar('Facturé',fc,BUD.capex)+bar('Atterrissage',at,BUD.capex,'me')+`<p class="note" style="margin:6px 0 0">Barres rapportées au CAPEX de 420 k€.</p>`;
+   $('#w5',r).innerHTML=`<h3>Aléas et réserve</h3><div class="hb"><span>Aléas</span><span class="t"><i style="width:${Math.min(100,au)}%;background:${au>75?'var(--cr)':'var(--em)'}"></i></span><span class="v">${nf(Math.min(999,au))} %</span></div><p style="margin:8px 0">${au>100?`<span class="ko">Aléas dépassés de ${kf(ec-BUD.alea)}.</span> Il faut puiser dans la réserve non affectée, ou réduire le périmètre.`:au>75?`<span class="ko">${nf(au)} % des aléas consommés… avant l’arrêt,</span> la phase la plus risquée. C’est une alerte à porter au comité.`:'Consommation des aléas sous contrôle.'}</p><p style="margin:0">Provision risques intacte : <b>${kf(BUD.prov)}</b>. Réserve non affectée : <b class="${res<10?'ko':''}">${kf(res)}</b>.</p>`;
+   $('#tb5',r).innerHTML=L.map((x,i)=>`<tr><td data-l="Code">${x.c}</td><td data-l="Poste">${x.n}</td><td class="n" data-l="Budget">${nf(x.b,1)}</td><td class="n" data-l="Engagé">${nf(x.e,1)}</td><td class="n" data-l="Facturé">${nf(x.f,1)}</td><td class="n" data-l="Reste à engager"><input class="dur" type="number" min="0" step="0.5" data-i="${i}" value="${x.ra}" aria-label="Reste à engager ${x.n}"></td><td class="n" data-l="Atterrissage"><b>${nf(x.at,1)}</b></td><td class="n ${x.at-x.b>0.05?'ko':''}" data-l="Écart">${x.at-x.b>0?'+':''}${nf(x.at-x.b,1)}</td></tr>`).join('')+`<tr><td></td><td><b>Total</b></td><td class="n"><b>${nf(BUD.base,1)}</b></td><td class="n"><b>${nf(eg,1)}</b></td><td class="n"><b>${nf(fc,1)}</b></td><td class="n"><b>${nf(RAE.reduce((a,b)=>a+b,0),1)}</b></td><td class="n"><b>${nf(at,1)}</b></td><td class="n"><b>${ec>0?'+':''}${nf(ec,1)}</b></td></tr>`;
+   $$('#tb5 input',r).forEach(i=>i.onchange=()=>{const v=parseFloat(i.value);RAE[+i.dataset.i]=isFinite(v)&&v>=0?v:0;draw()})};
+  $('#r5',r).onclick=()=>{RAE=B5.map(x=>x[5]);draw()};
+  draw();
+ }},
+ {k:'Courbe en S',h:'La courbe en S : engagé, facturé, payé dans le temps',b:`
+ <div class="panel"><div class="fig" id="s5"><svg role="img" aria-label="Courbes cumulées engagé, facturé et payé de janvier à novembre 2027"></svg></div></div>
+ <ul class="links">
+ <li><b>Engagé</b><span>Il bondit en février et mars : ce sont les commandes long délai du module 3.</span></li>
+ <li><b>Facturé</b><span>Il suit les livraisons et l’échéancier de l’intégrateur : 20 % à la commande, 25 % aux études, 30 % à la FAT, 15 % à la mise en service, 10 % à la réception.</span></li>
+ <li><b>Payé</b><span>Un mois de retard sur le facturé : c’est la prévision de trésorerie que le directeur financier attend, mois par mois.</span></li>
+ </ul>
+ <div class="key"><b>Fin juin, 67 % du budget est engagé, 41 % seulement est facturé.</b>Qui ne regarde que les factures croit avoir de la marge. Et négocie l’échéancier : on paie l’intégrateur aux jalons franchis, pas au calendrier.</div>`,init:r=>{
+  const s=$('#s5 svg',r);
+  const draw=()=>{const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;const nar=W<520,ml=nar?36:44,mr=nar?66:96,mt=14,mb=28,iw=W-ml-mr,ih=H-mt-mb,Y=440;
+   const x=i=>ml+i/(MOIS5.length-1)*iw,y=v=>mt+ih-v/Y*ih;
+   const line=(d,c,w,dash)=>`<polyline fill="none" stroke="${c}" stroke-width="${w}" ${dash?'stroke-dasharray="5 4"':''} stroke-linejoin="round" points="${d.map((v,i)=>x(i).toFixed(1)+','+y(v).toFixed(1)).join(' ')}"/>`;
+   let g='';[0,100,200,300,400].forEach(v=>{g+=`<line x1="${ml}" x2="${ml+iw}" y1="${y(v)}" y2="${y(v)}" stroke="var(--ln)"/><text x="${ml-6}" y="${y(v)+4}" text-anchor="end" font-size="12.5" fill="var(--mut)">${v}</text>`});
+   MOIS5.forEach((m,i)=>{if(nar&&i%2)return;g+=`<text x="${x(i)}" y="${H-8}" text-anchor="middle" font-size="12.5" fill="var(--mut)">${nar?m.slice(0,1).toUpperCase():m}</text>`});
+   g+=`<line x1="${ml}" x2="${ml+iw}" y1="${y(420)}" y2="${y(420)}" stroke="var(--ink)" stroke-dasharray="2 4"/><text x="${ml+iw+6}" y="${y(420)+4}" font-size="13" fill="var(--ink)">CAPEX 420</text>`;
+   g+=`<line x1="${x(5)}" x2="${x(5)}" y1="${mt}" y2="${mt+ih}" stroke="var(--cr)" stroke-width="1.5"/><text x="${x(5)+5}" y="${mt+ih-6}" font-size="12.5" fill="var(--cr)">fin juin</text>`;
+   g+=line(PAY5,'var(--mut)',2.5,1)+line(FAC5,'var(--ink)',2.5)+line(ENG5,'var(--em)',4);
+   const lab=(d,t,c,dy)=>`<text x="${ml+iw+6}" y="${y(d[d.length-1])+dy}" font-size="13" font-weight="600" fill="${c}">${t}</text>`;
+   g+=lab(ENG5,'Engagé','var(--em)',-12)+lab(FAC5,'Facturé','var(--ink)',4)+lab(PAY5,'Payé','var(--mut)',20);
+   [[ENG5,'var(--em)'],[FAC5,'var(--ink)'],[PAY5,'var(--mut)']].forEach(([d,c])=>{g+=`<circle cx="${x(5)}" cy="${y(d[5])}" r="4" fill="${c}"/>`});
+   s.innerHTML=g};
+  const ro=new ResizeObserver(draw);ro.observe(s);draw();
+ }},
+ {k:'Exercice',h:'Deux questions de comité de pilotage',b:quiz('q5',Q5),init:r=>quizInit(r,'q5',Q5,'m5')},
+ {k:'Fiche récap',h:'Fiche récap du module 5',b:fiche('f5','Module 5 · Budget CAPEX',[
+  'Trois chiffres à ne jamais confondre : engagé (commandé), facturé, payé.',
+  'Atterrissage = engagé + reste à engager. C’est le chiffre qui dit si le budget tient.',
+  'Budget = base estimée + aléas (environ 5 à 10 %) + provision pour risques identifiés. Le reste n’est pas une économie avant la réception.',
+  'Chaque commande et chaque facture porte un code de lot de la WBS : c’est ce qui rend le suivi possible.',
+  'Suivre la consommation des aléas : aléas épuisés avant la phase la plus risquée = alerte au comité.',
+  'La provision pour risques ne finance que les risques identifiés, jamais une demande nouvelle.',
+  'Toute demande hors périmètre passe en arbitrage, avec son impact sur la réserve restante.',
+  'Courbe en S : l’engagé précède le facturé de plusieurs mois ; le payé donne la prévision de trésorerie.',
+  'Négocier l’échéancier de facturation : payer l’intégrateur aux jalons franchis (FAT, mise en service, réception).'])}
+]},
 {id:'m6',n:6,t:'Suivre le réel',sub:'Reste à faire, valeur acquise',goal:['Mesurer l’avancement physique sans se fier aux « 90 % »','Calculer la valeur acquise : CPI, SPI, écarts de coût et de délai','Prévoir le coût et la date de fin à partir du réel'],tool:'Calculateur de valeur acquise'},
 {id:'m7',n:7,t:'Risques et modifications',sub:'Registre, provisions, avenants',goal:['Tenir un registre de risques chiffré (probabilité × impact)','Dimensionner la provision pour risques du CAPEX','Gérer le gel des specs, les fiches de modification et les avenants'],tool:'Registre de risques du cas'},
 {id:'m8',n:8,t:'Piloter et clôturer',sub:'Reporting, réception',goal:['Animer une réunion de suivi utile en 30 minutes','Faire un rapport de comité de pilotage en une page','Conduire FAT, SAT, réserves, PV de réception et retour d’expérience'],tool:'Modèle de rapport une page'}

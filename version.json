@@ -1,9 +1,9 @@
 {
-  "version": "1.0.0",
+  "version": "1.1.0",
   "date": "5 décembre 2026",
   "notes": [
-    "Première version : modules 1 à 3 (découper, estimer, planifier).",
-    "Calculateur d’estimation, simulateur de chemin critique, exercices corrigés, fiches récap.",
-    "Application installable, utilisable hors ligne, avec mises à jour comme sur l’App Store."
+    "Module 4 Ressources : plan de charge, simulateur de lissage, matrice RACI.",
+    "Module 5 Budget CAPEX : budget en trois couches, suivi engagé / facturé / payé, courbe en S.",
+    "Deux nouveaux exercices corrigés et deux fiches récap."
   ]
 }
