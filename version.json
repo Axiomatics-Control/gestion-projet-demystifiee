@@ -1,9 +1,9 @@
 {
-  "version": "1.2.0",
+  "version": "1.2.1",
   "date": "5 décembre 2026",
   "notes": [
-    "Module 6 Suivre le réel : avancement physique, valeur acquise (SPI, CPI), prévision du coût et de la date de fin.",
-    "Module 7 Risques et modifications : registre chiffré, matrice de criticité, choix des actions, fiche de modification.",
-    "Module 2 : d’où vient la formule à 3 points (méthode PERT) et ses limites."
+    "Module 3 Planifier réécrit pour débutants : on apprend d’abord avec un repas à préparer, puis on passe au projet.",
+    "Nouvelles étapes : planifier à rebours, les tâches qui s’attendent, lire un planning en barres, le chemin le plus long, la marge.",
+    "Petit simulateur pour voir le chemin critique changer, et un lexique du planning dans la fiche récap."
   ]
 }
