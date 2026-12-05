@@ -1,0 +1,47 @@
+# La gestion de projet démystifiée
+
+Formation pratique à la gestion de projet d'ingénierie EIA, sur un projet suivi de bout en bout
+(retrofit d'une ligne de conditionnement, CAPEX 420 k€, arrêt de 3 semaines).
+Chaque module : le cas, la méthode, un outil, un exercice corrigé, une fiche récap.
+
+**Application :** https://axiomatics-control.github.io/gestion-projet-demystifiee/
+
+## Installer
+
+- **iPhone, iPad** : ouvrir l'adresse dans Safari → bouton Partager → « Sur l'écran d'accueil ».
+- **PC Windows, Mac** : ouvrir l'adresse dans Edge ou Chrome → icône « Installer » dans la barre d'adresse.
+- **Android** : Chrome → menu → « Installer l'application ».
+
+Une fois installée, l'application fonctionne hors ligne.
+
+## Mises à jour (façon App Store)
+
+À chaque ouverture, l'application compare sa version à `version.json`. Si une version plus récente
+est publiée, un bandeau « Mise à jour disponible » affiche les nouveautés et un bouton
+« Mettre à jour ». Après la mise à jour, un écran « Quoi de neuf » s'affiche une fois.
+La progression dans les modules est conservée. Page « Mises à jour » : bouton de version en haut à droite.
+
+### Publier une nouvelle version
+
+```
+python outils/publier.py 1.1.0 "Modules 4 et 5 : ressources et budget CAPEX."
+git commit -am "Version 1.1.0" && git push
+```
+
+Le script met à jour `index.html` (version + historique), `sw.js` (cache) et `version.json`.
+
+## Contenu
+
+| Module | État |
+|---|---|
+| 1. Découper le projet (WBS) | disponible |
+| 2. Estimer | disponible |
+| 3. Planifier | disponible |
+| 4. Ressources | à venir |
+| 5. Budget CAPEX | à venir |
+| 6. Suivre le réel | à venir |
+| 7. Risques et modifications | à venir |
+| 8. Piloter et clôturer | à venir |
+
+Ratios et taux horaires : ordres de grandeur pédagogiques, à recaler sur son propre historique.
+Police Schibsted Grotesk sous licence SIL OFL (`fonts/OFL.txt`).

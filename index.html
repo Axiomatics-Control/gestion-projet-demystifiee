@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gestion de projet démystifiée</title>
+<meta name="description" content="Formation pratique à la gestion de projet d'ingénierie EIA : WBS, estimation, planning, ressources, budget CAPEX.">
+<meta name="theme-color" content="#00a86b">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Gestion projet">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="preload" href="fonts/schibsted-400.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Schibsted Grotesk";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/schibsted-400.woff2) format("woff2")}
+@font-face{font-family:"Schibsted Grotesk";font-style:normal;font-weight:500;font-display:swap;src:url(fonts/schibsted-500.woff2) format("woff2")}
+@font-face{font-family:"Schibsted Grotesk";font-style:normal;font-weight:600;font-display:swap;src:url(fonts/schibsted-600.woff2) format("woff2")}
+@font-face{font-family:"Schibsted Grotesk";font-style:normal;font-weight:800;font-display:swap;src:url(fonts/schibsted-800.woff2) format("woff2")}
+</style>
+<style>
+/* VOICE everyday learning, with the finish of an engineering office document
+   IDEA the wall planning of a site office: lots, bars, critical path, the shutdown window in pink
+   PICTURE home: the case planning strip Jan–Sep 2027 with the arrêt band; modules: the live tool large
+   COLOUR white ground, emerald #00a86b, pale pink #ffd6e0 fields, black ink, critical #d81b60; night #04140d
+   TYPE Schibsted Grotesk 800 for titles, Schibsted Grotesk 400/600 for text
+   LAYOUT top bar + module chips; one content column up to 1100px; two columns for tools, stacked under 700px */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#04140d);--ink:light-dark(#0b0f0d,#e8f3ee);--mut:light-dark(#4d5954,#a3b6ad);--em:light-dark(#00a86b,#2fd08f);--emf:light-dark(#e2f6ed,#0b2a1d);--pk:light-dark(#ffd6e0,#3d1627);--cr:light-dark(#d81b60,#ff5c93);--ln:light-dark(#dde4e0,#1e362b);--card:light-dark(#f5f8f6,#0a1e15)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16.5px/1.55 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:800;letter-spacing:-.02em;line-height:1.08;margin:0}
+h1{font-size:clamp(30px,4.6vw,46px);text-wrap:balance}
+h2{font-size:clamp(22px,2.8vw,28px);margin-bottom:14px;text-wrap:balance}
+h3{font-size:18px;margin-bottom:6px}
+p{margin:0 0 12px;max-width:70ch}
+button,input,select{font:inherit;color:inherit}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--em);color:#fff;padding:max(14px,env(safe-area-inset-top)) max(4vw,16px,env(safe-area-inset-right)) 0 max(4vw,16px,env(safe-area-inset-left))}
+.top .ver{margin-left:auto;color:#fff;font-size:13.5px;font-weight:600;text-decoration:none;border:1.5px solid rgba(255,255,255,.65);border-radius:20px;padding:5px 11px;white-space:nowrap}
+.top .ver.up{background:var(--cr);border-color:var(--cr)}
+.top .ver:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.top .brand{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;padding-bottom:12px}
+.top .brand b{font-weight:800;font-size:20px;letter-spacing:-.01em}
+.top .brand span{opacity:.9;font-size:14.5px}
+.nav{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+.nav a{flex:none;color:#fff;text-decoration:none;padding:10px 14px;border-radius:10px 10px 0 0;font-weight:600;font-size:15px;white-space:nowrap;opacity:.88}
+.nav a:hover{opacity:1;background:rgba(255,255,255,.14)}
+.nav a.on{background:var(--bg);color:var(--ink);opacity:1}
+.nav a.soon{opacity:.6}
+.nav a:focus-visible{outline:3px solid #fff;outline-offset:-3px}
+</style>
+<header class="top">
+  <div class="brand"><b>La gestion de projet démystifiée</b><span>Projet EIA, du CAPEX à la réception</span><a class="ver" href="#mises-a-jour" id="chip">v1.0.0</a></div>
+  <nav class="nav" id="nav"></nav>
+</header>
+
+<style>
+.wrap{max-width:1100px;margin:0 auto;padding:clamp(22px,3.5vw,44px) max(4vw,16px) 64px}
+.lead{font-size:18px;color:var(--mut);max-width:62ch}
+.key{background:var(--pk);border-radius:12px;padding:14px 16px;margin:16px 0;max-width:76ch}
+.key b:first-child{display:block;margin-bottom:2px}
+.note{font-size:14px;color:var(--mut)}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:10px;margin:16px 0}
+.facts div{background:var(--emf);border-radius:12px;padding:12px 14px}
+.facts b{display:block;font-size:clamp(22px,3vw,28px);font-weight:800;letter-spacing:-.02em;white-space:nowrap}
+.facts span{font-size:14px;color:var(--mut)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:12px;margin:14px 0}
+.card{background:var(--card);border:1px solid var(--ln);border-radius:14px;padding:16px}
+.card p{margin:0;font-size:15.5px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 18px;border-radius:10px;border:0;background:var(--ink);color:var(--bg);font-weight:600;cursor:pointer;text-decoration:none}
+.btn.alt{background:transparent;color:var(--ink);border:1.5px solid var(--ln)}
+.btn:hover{filter:brightness(1.12)}
+.btn:focus-visible,.st:focus-visible,input:focus-visible,.pick:focus-visible{outline:3px solid var(--cr);outline-offset:2px}
+.btn[disabled]{opacity:.35;cursor:default}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--ln);vertical-align:top}
+th{font-weight:600;color:var(--mut);font-size:13.5px}
+td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.tbl{overflow-x:auto;margin:10px 0 14px}
+@media(max-width:600px){table{font-size:13.5px}th,td{padding:6px 5px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--ln)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:2px 0;text-align:right}.stack td::before{content:attr(data-l);color:var(--mut);text-align:left}}
+</style>
+
+<style>
+/* home */
+.hero{display:grid;gap:18px}
+.strip{background:var(--card);border:1px solid var(--ln);border-radius:16px;padding:18px 18px 14px}
+.strip h3{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px}
+.strip h3 span{font-weight:500;font-size:14px;color:var(--mut)}
+.mods{display:grid;grid-template-columns:repeat(auto-fit,minmax(14em,1fr));gap:12px;margin-top:22px}
+@media(max-width:600px){.mods{grid-template-columns:repeat(2,minmax(0,1fr))}.mc{padding:13px}}
+.mc{display:block;text-decoration:none;color:inherit;background:var(--bg);border:1.5px solid var(--ln);border-radius:14px;padding:16px;position:relative}
+.mc:hover{border-color:var(--em)}
+.mc .no{font-weight:800;font-size:30px;color:var(--em);line-height:1}
+.mc h3{margin:8px 0 4px}
+.mc p{font-size:14.5px;color:var(--mut);margin:0}
+.mc .bar{height:6px;border-radius:3px;background:var(--emf);margin-top:12px;overflow:hidden}
+.mc .bar i{display:block;height:100%;background:var(--em)}
+.mc.soon{background:var(--card)}
+.mc.soon .no{color:var(--mut)}
+.tag{display:inline-block;font-size:12.5px;font-weight:600;padding:2px 8px;border-radius:20px;background:var(--pk);margin-top:10px}
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:8px;margin-top:22px}
+.how div{border-top:3px solid var(--em);padding-top:8px;font-size:14.5px}
+.how b{display:block}
+</style>
+
+<style>
+/* gantt */
+.gantt{font-size:13.5px}
+.gr{display:grid;grid-template-columns:var(--lab,15.5em) minmax(0,1fr);align-items:center;min-height:30px}
+.gr .lb{padding-right:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gr .lb b{color:var(--mut);font-weight:600;margin-right:6px}
+.tr{position:relative;height:30px;border-bottom:1px dashed var(--ln)}
+.tr .arr{position:absolute;top:0;bottom:0;background:var(--pk)}
+.tr .dl{position:absolute;top:0;bottom:0;width:2px;background:var(--cr)}
+.tr .b{position:absolute;top:7px;height:16px;border-radius:4px;background:var(--em)}
+.tr .b.c{background:var(--cr)}
+.tr .b.z{background:transparent;border:2px dashed var(--cr)}
+.tr .f{position:absolute;top:13px;height:4px;border-radius:2px;background:var(--em);opacity:.3}
+.gh .tr{border:0;height:26px}
+.ml{position:absolute;top:4px;font-size:12.5px;color:var(--mut);padding-left:3px;border-left:1px solid var(--ln);white-space:nowrap}
+.ml .s{display:none}
+.arrl{position:absolute;top:3px;font-size:12px;font-weight:600;color:var(--cr);white-space:nowrap}
+@media(max-width:600px){.gantt{--lab:8.5em}.ml .l{display:none}.ml .s{display:inline}.gr .lb b{display:none}}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--mut);margin-top:8px}
+.legend i{display:inline-block;width:14px;height:10px;border-radius:2px;margin-right:6px;vertical-align:middle}
+</style>
+
+<style>
+/* module view */
+.mh{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:10px;margin-bottom:16px}
+.mh .pos{font-size:14px;color:var(--mut);white-space:nowrap}
+.steps{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin-bottom:22px;scrollbar-width:thin}
+.st{flex:none;min-height:40px;padding:8px 13px;border-radius:20px;border:1.5px solid var(--ln);background:var(--bg);cursor:pointer;font-size:14.5px;font-weight:500;white-space:nowrap}
+.st.vu{border-color:var(--em)}
+.st.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.step{animation:in .25s ease-out}
+@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.pager{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:30px;padding-top:18px;border-top:1px solid var(--ln)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:22px;align-items:start}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--card);border:1px solid var(--ln);border-radius:14px;padding:16px}
+.fld{display:grid;grid-template-columns:minmax(0,1fr) 6.5em;gap:8px;align-items:center;margin:6px 0}
+.fld label{font-size:14.5px}
+.fld input{width:100%;min-height:42px;padding:6px 10px;border-radius:8px;border:1.5px solid var(--ln);background:var(--bg);font-size:16px;text-align:right}
+details{margin:10px 0}
+summary{cursor:pointer;font-weight:600;min-height:36px;display:flex;align-items:center}
+.big{font-weight:800;font-size:clamp(34px,5.5vw,52px);letter-spacing:-.03em;line-height:1;white-space:nowrap}
+.hb{display:grid;grid-template-columns:7.5em minmax(0,1fr) 5.2em;gap:8px;align-items:center;margin:7px 0;font-size:14.5px}
+.hb .t{height:14px;background:var(--emf);border-radius:3px;overflow:hidden}
+.hb .t i{display:block;height:100%;background:var(--em);border-radius:3px}
+.hb .t i.me{background:var(--ink)}
+.hb .v{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.chk{display:flex;gap:12px;align-items:flex-start;padding:11px 12px;border:1.5px solid var(--ln);border-radius:10px;margin:7px 0;cursor:pointer}
+.chk input{width:20px;height:20px;margin:2px 0 0;flex:none;accent-color:var(--em)}
+.fb{font-size:14.5px;margin:-2px 0 10px 14px;padding:8px 12px;border-left:3px solid var(--ln)}
+.fb.good{border-color:var(--em)}
+.fb.miss{border-color:var(--cr)}
+.fb.bad{border-color:var(--cr)}
+.fb.neutral{color:var(--mut)}
+.res{margin-top:14px;font-size:16px}
+.ok{color:var(--em);font-weight:700}
+.ko{color:var(--cr);font-weight:700}
+.wbs{display:grid;grid-template-columns:repeat(auto-fit,minmax(14em,1fr));gap:10px;margin:12px 0}
+.wb{border:1.5px solid var(--ln);border-radius:12px;overflow:hidden}
+.wb h3{background:var(--em);color:#fff;font-size:15.5px;padding:9px 12px;margin:0}
+.wb ul{list-style:none;margin:0;padding:6px 0}
+.wb li{padding:5px 12px;font-size:14.5px;display:flex;gap:8px}
+.wb li b{color:var(--mut);font-weight:600;min-width:2.2em}
+.wb li.new{background:var(--pk)}
+.flow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:14px;align-items:center;margin:14px 0}
+.flow .src{background:var(--ink);color:var(--bg);border-radius:14px;padding:18px}
+.flow .src b{font-size:22px;display:block}
+.flow .dst{display:grid;gap:8px}
+.flow .dst div{border:1.5px solid var(--ln);border-left:6px solid var(--em);border-radius:10px;padding:10px 14px}
+.flow .dst strong{white-space:nowrap}
+@media(max-width:600px){.flow{grid-template-columns:minmax(0,1fr)}}
+.pick tr{cursor:pointer}
+.pick tr.sel td{background:var(--pk)}
+.formula{font-weight:800;font-size:clamp(20px,3vw,26px);background:var(--emf);border-radius:12px;padding:14px 16px;margin:12px 0;display:flex;flex-wrap:wrap;gap:8px 28px}
+.lv{display:grid;grid-template-columns:repeat(auto-fit,minmax(17em,1fr));gap:8px;margin:12px 0}
+.lv label{display:flex;gap:10px;align-items:flex-start;border:1.5px solid var(--ln);border-radius:10px;padding:10px 12px;cursor:pointer;font-size:14.5px}
+.lv label:has(input:checked){border-color:var(--em);background:var(--emf)}
+.lv label.trap:has(input:checked){border-color:var(--cr);background:var(--pk)}
+.lv input{width:20px;height:20px;margin:1px 0 0;flex:none;accent-color:var(--em)}
+.lv small{display:block;color:var(--mut);font-size:13.5px;margin-top:2px}
+.banner{border-radius:14px;padding:16px 18px;margin:10px 0 14px;display:flex;flex-wrap:wrap;gap:6px 24px;align-items:baseline}
+.banner.late{background:var(--pk)}
+.banner.fine{background:var(--emf)}
+.banner .big{font-size:clamp(28px,4.4vw,40px)}
+.dur{width:4.5em;min-height:36px;padding:4px 8px;border-radius:8px;border:1.5px solid var(--ln);background:var(--bg);font-size:16px;text-align:right}
+.tl{list-style:none;padding:0;margin:14px 0}
+.tl li{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:14px;padding:12px 0;border-bottom:1px solid var(--ln)}
+.tl .d{font-weight:800;font-size:19px;letter-spacing:-.01em;white-space:nowrap}
+.tl li.hot .d{color:var(--cr)}
+.tl p{margin:2px 0 0;font-size:15px;color:var(--mut)}
+@media(max-width:480px){.tl li{grid-template-columns:minmax(0,1fr);gap:2px}}
+.fiche{background:var(--bg);border:1.5px solid var(--ink);border-radius:14px;padding:20px 22px;max-width:78ch}
+.fiche h3{font-size:20px;margin-bottom:10px}
+.fiche ul{margin:0;padding-left:20px}
+.fiche li{margin:6px 0}
+.links{list-style:none;padding:0;margin:10px 0}
+.links li{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:12px;padding:10px 0;border-bottom:1px solid var(--ln)}
+.links b{white-space:nowrap}
+@media(max-width:480px){.links li{grid-template-columns:minmax(0,1fr);gap:2px}}
+.ex{border:2px solid var(--em);border-radius:14px;padding:16px;margin:16px 0}
+.ex input[type=number]{width:6em;min-height:42px;padding:6px 10px;border-radius:8px;border:1.5px solid var(--ln);background:var(--bg);font-size:16px;text-align:right}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+</style>
+
+<style>
+.upd{position:fixed;left:50%;transform:translateX(-50%);bottom:max(14px,env(safe-area-inset-bottom));width:min(620px,calc(100% - 24px));background:var(--bg);border:1.5px solid var(--ln);border-radius:16px;box-shadow:0 12px 32px rgba(0,0,0,.2);padding:14px;display:grid;grid-template-columns:52px minmax(0,1fr);gap:12px;z-index:20}
+.upd[hidden],.wn[hidden]{display:none}
+.upd img{width:52px;height:52px;border-radius:12px}
+.upd b{display:block;font-size:17px}
+.upd .s{font-size:14px;color:var(--mut)}
+.upd ul{margin:6px 0 0;padding-left:18px;font-size:14.5px}
+.upd .bt{grid-column:1/-1;display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+.wn{position:fixed;inset:0;background:rgba(4,20,13,.55);display:grid;place-items:center;padding:16px;z-index:30}
+.wn .c{background:var(--bg);border-radius:18px;padding:22px;width:min(520px,100%);max-height:90vh;overflow:auto}
+.wn img{border-radius:14px;display:block;margin-bottom:12px}
+.wn ul{padding-left:20px;margin:8px 0 18px}
+.wn li{margin:5px 0}
+.appid{display:flex;gap:14px;align-items:center}
+.appid img{border-radius:14px;flex:none}
+.appid b{font-size:19px;display:block;line-height:1.2}
+</style>
+<main class="wrap" id="main" aria-live="polite"></main>
+<div class="upd" id="upd" hidden role="status"><img src="icons/icon-192.png" alt=""><div><b id="updT">Mise à jour disponible</b><span class="s" id="updS"></span><ul id="updN"></ul></div><div class="bt"><button class="btn alt" id="updL">Plus tard</button><button class="btn" id="updG">Mettre à jour</button></div></div>
+<div class="wn" id="wn" hidden role="dialog" aria-modal="true" aria-labelledby="wnT"><div class="c"><img src="icons/icon-192.png" alt="" width="64" height="64"><h2 id="wnT">Quoi de neuf</h2><p class="note" id="wnV"></p><ul id="wnN"></ul><button class="btn" id="wnOk">Continuer</button></div></div>
+
+<script>
+{
+const D0=new Date(2027,0,4);
+const fri=t=>new Date(2027,0,4+7*(t-1)+4);
+const fd=(d,o)=>d.toLocaleDateString('fr-FR',o||{weekday:'short',day:'numeric',month:'short'});
+const nf=(x,k=0)=>Number(x).toLocaleString('fr-FR',{maximumFractionDigits:k,minimumFractionDigits:k});
+const ke=x=>nf(x/1000)+' k€';
+const $=(s,r=document)=>r.querySelector(s);
+const $$=(s,r=document)=>[...r.querySelectorAll(s)];
+let P={seen:{},done:{},cur:{}};
+try{const s=JSON.parse(localStorage.getItem('gpd-v1')||'null');if(s)P=Object.assign(P,s)}catch(e){}
+const save=()=>{try{localStorage.setItem('gpd-v1',JSON.stringify(P))}catch(e){}};
+const main=$('#main');
+const APP={v:'1.0.0',d:'5 décembre 2026'};
+const LOG=[
+{v:'1.0.0',d:'5 décembre 2026',n:['Première version : modules 1 à 3 (découper, estimer, planifier).','Calculateur d’estimation, simulateur de chemin critique, exercices corrigés, fiches récap.','Application installable, utilisable hors ligne, avec mises à jour comme sur l’App Store.']}
+];
+const URL_APP='https://axiomatics-control.github.io/gestion-projet-demystifiee/';
+
+/* ---------- MODULE 1 DATA ---------- */
+const WBS=[
+ ['1','Gestion de projet',[['1.1','Pilotage, réunions, reporting'],['1.2','Consultation et choix de l’intégrateur'],['1.3','Plan de prévention, consignations',1],['1.4','Heures des équipes usine',1]]],
+ ['2','Études',[['2.1','Relevé de l’existant sur site'],['2.2','Analyse fonctionnelle'],['2.3','Schémas électriques (Eplan)'],['2.4','Programme automate + IHM'],['2.5','Sauvegarde et analyse du programme existant',1]]],
+ ['3','Approvisionnement',[['3.1','Matériel automatisme (CPU, cartes E/S)'],['3.2','Variateurs'],['3.3','Armoires et appareillage'],['3.4','Pièces de rechange',1]]],
+ ['4','Réalisation atelier',[['4.1','Câblage des armoires'],['4.2','FAT : essais en atelier']]],
+ ['5','Intervention pendant l’arrêt',[['5.1','Dépose, pose, raccordement'],['5.2','Essais point à point'],['5.3','Mise en service + SAT'],['5.4','Plan de retour arrière',1],['5.5','Marche avec produit, montée en cadence',1]]],
+ ['6','Clôture',[['6.1','DOE, PV de réception'],['6.2','Formation opérateurs et maintenance',1]]]
+];
+const wbsHtml=full=>`<div class="wbs">${WBS.map(([c,t,l])=>`<div class="wb"><h3>${c}. ${t}</h3><ul>${l.filter(x=>full||!x[2]).map(x=>`<li class="${full&&x[2]?'new':''}"><b>${x[0]}</b><span>${x[1]}</span></li>`).join('')}</ul></div>`).join('')}</div>`;
+const GAPS=[
+ ['Sauvegarde et analyse du programme S7-300 existant',1,'Sans ça, l’intégrateur réécrit à partir de l’analyse fonctionnelle et oublie ce que personne n’a documenté en 15 ans : une tempo ajoutée, un forçage, une sécurité posée après un incident. Tu le découvres pendant l’arrêt.'],
+ ['Réunions hebdomadaires de suivi',0,'Ce n’est pas un trou : c’est une activité, déjà comprise dans 1.1 Pilotage. Une WBS liste des livrables, pas des réunions.'],
+ ['Plan de retour arrière si la ligne ne redémarre pas',1,'Le 20 août à 17 h, ton directeur demandera : « et si ça ne repart pas lundi ? ». Ancienne armoire conservée, point de non-retour défini, décision datée : sans lot, personne n’en est chargé.'],
+ ['Plan de prévention et consignations',1,'Obligatoire dès qu’une entreprise extérieure intervient dans ton usine (Code du travail, art. R4512-2 et suivants), écrit dès 400 h sur 12 mois ou pour des travaux dangereux. Il demande une inspection commune préalable : ça se prépare des semaines avant.'],
+ ['Câblage des armoires',0,'Déjà présent : c’est le lot 4.1.'],
+ ['Pièces de rechange (stock initial)',1,'Le jour où une carte E/S lâche en production, elle doit être en magasin. Si elle n’est pas dans le CAPEX, elle tombe sur le budget maintenance, qui ne l’a pas prévue.'],
+ ['Choix du logiciel de planning',0,'Un outil, pas un livrable du projet. Ça se décide en dix minutes, ça ne se budgète pas.'],
+ ['Formation des opérateurs et de la maintenance',1,'Nouvelle IHM, nouveaux diagnostics : sans formation, la première panne de nuit dure 4 h au lieu de 20 min.'],
+ ['Marche avec produit et montée en cadence',1,'Une ligne qui tourne à vide n’est pas une ligne qui produit. Il faut des jours avec produit, opérateurs et qualité, souvent avec des essais documentés avant de libérer la production.'],
+ ['Commande des variateurs',0,'Déjà présent : c’est le lot 3.2.'],
+ ['Heures des équipes usine (maintenance, production, qualité)',1,'Tes électriciens, régleurs et qualiticiens travaillent pour le projet pendant l’arrêt. S’ils ne sont pas dans la WBS, ils ne sont pas réservés… et sont en congés en août.']
+];
+
+/* ---------- MODULE 2 DATA ---------- */
+const R2={es:350,fol:45,vues:20,vv:6,tE:85,tA:55,tS:90,rel:40,sav:0.1,af:0.2,sch:4.5,prg:0.8,ihm:6,cab:0.7,cabv:8,fat:64,pose:0.4,posev:6,pap:10,mes:160,gp:10};
+let V2=Object.assign({},R2);
+const Q2=[['es','Nombre d’E/S'],['fol','Folios de schéma'],['vues','Vues IHM'],['vv','Variateurs']];
+const T2=[['tE','Études (€/h)'],['tA','Câblage atelier (€/h)'],['tS','Site (€/h)']];
+const RT2=[['rel','Relevé (h, forfait)'],['sav','Sauvegarde (h/E/S)'],['af','Analyse fonct. (h/E/S)'],['sch','Schémas (h/folio)'],['prg','Programme (h/E/S)'],['ihm','IHM (h/vue)'],['cab','Câblage (h/E/S)'],['cabv','Câblage (h/variateur)'],['fat','FAT (h, forfait)'],['pose','Raccordement (h/E/S)'],['posev','Raccordement (h/var.)'],['pap','Point à point (min/E/S)'],['mes','MES + SAT (h, forfait)'],['gp','Gestion de projet (%)']];
+function est(v){
+ const L=[
+  ['2.1','Relevé de l’existant','Études','forfait',v.rel,v.tE],
+  ['2.5','Sauvegarde, analyse programme','Études',`${v.es} E/S × ${nf(v.sav,2)} h`,v.es*v.sav,v.tE],
+  ['2.2','Analyse fonctionnelle','Études',`${v.es} E/S × ${nf(v.af,2)} h`,v.es*v.af,v.tE],
+  ['2.3','Schémas électriques','Études',`${v.fol} folios × ${nf(v.sch,1)} h`,v.fol*v.sch,v.tE],
+  ['2.4','Programme automate','Études',`${v.es} E/S × ${nf(v.prg,2)} h`,v.es*v.prg,v.tE],
+  ['2.4','IHM','Études',`${v.vues} vues × ${nf(v.ihm,1)} h`,v.vues*v.ihm,v.tE],
+  ['4.1','Câblage des armoires','Atelier',`${v.es} × ${nf(v.cab,2)} h + ${v.vv} × ${nf(v.cabv,1)} h`,v.es*v.cab+v.vv*v.cabv,v.tA],
+  ['4.2','FAT','Atelier','forfait',v.fat,v.tE],
+  ['5.1','Dépose, pose, raccordement','Site',`${v.es} × ${nf(v.pose,2)} h + ${v.vv} × ${nf(v.posev,1)} h`,v.es*v.pose+v.vv*v.posev,v.tS],
+  ['5.2','Essais point à point','Site',`${v.es} × ${nf(v.pap)} min × 2 pers.`,v.es*v.pap/60*2,v.tS],
+  ['5.3','Mise en service + SAT','Site','forfait',v.mes,v.tS]
+ ];
+ const hb=L.reduce((a,x)=>a+x[4],0);
+ L.push(['1.1','Gestion de projet intégrateur','Pilotage',`${nf(v.gp)} % des heures`,hb*v.gp/100,v.tE]);
+ return L.map(x=>({c:x[0],n:x[1],ph:x[2],f:x[3],h:x[4],e:x[4]*x[5]}));
+}
+const OFF=[['Offre A',112000],['Offre B',143000],['Offre C',171000]];
+const OFFA=[['Relevé de l’existant',0,40,1,'Ils comptent travailler sur tes plans. Sur une ligne de 15 ans, ils ne sont jamais à jour : chaque découverte en cours d’études deviendra un avenant.'],['Sauvegarde, analyse programme',0,35,1,'Personne n’analysera l’ancien programme. Les fonctions non documentées seront découvertes pendant l’arrêt.'],['Analyse fonctionnelle',70,70,0,''],['Schémas électriques',190,203,0,''],['Programme automate',140,280,1,'0,4 h par E/S : la moitié du ratio habituel. Soit ils ont une bibliothèque qui fait tout (demande à la voir), soit c’est un prix d’appel.'],['IHM',110,120,0,''],['Câblage des armoires',300,293,0,''],['FAT',0,64,1,'Pas d’essais en atelier : tous les défauts arriveront pendant tes 3 semaines d’arrêt.'],['Site (pose, essais, MES)',440,453,0,''],['Gestion de projet',95,156,1,'6 % des heures : chef de projet sous-dimensionné, comptes rendus absents, interlocuteur injoignable.']];
+
+/* ---------- MODULE 3 DATA ---------- */
+const T3=[
+ ['A','Lancement, cadrage',2,[]],
+ ['B','Consultation intégrateurs',6,['A']],
+ ['C','Relevé + sauvegarde existant',2,['B']],
+ ['D','Analyse fonctionnelle',4,['C']],
+ ['E','Validation AF, gel des specs',1,['D']],
+ ['F','Schémas électriques',6,['E']],
+ ['G','Programme automate + IHM',10,['E']],
+ ['H','Délai matériel automatisme',10,['E']],
+ ['I','Délai variateurs',14,['E']],
+ ['J','Délai armoires + appareillage',8,['F']],
+ ['K','Câblage armoires',4,['F','H','I','J']],
+ ['L','FAT (essais atelier)',1,['G','K']],
+ ['M','Livraison, préparation site',1,['L']]
+];
+let D3=Object.fromEntries(T3.map(t=>[t[0],t[2]]));
+const LEV=[
+ ['l1','Commander les variateurs dès la fin du relevé','Sur la base des moteurs existants. Risque : une puissance change à l’analyse fonctionnelle.',0],
+ ['l2','Commander armoires et appareillage sur nomenclature préliminaire','Risque : quelques écarts à reprendre, compte 5 à 10 % d’appareillage en plus.',0],
+ ['l3','Consultation restreinte à 3 intégrateurs pré-qualifiés','4 semaines au lieu de 6. Prix : moins de concurrence.',0],
+ ['l4','Câblage en double équipe','2 semaines au lieu de 4. Prix : environ +10 % sur le câblage.',0],
+ ['l5','Commander l’automatisme dès la fin du relevé','CPU et cartes sur la base du relevé. Risque : nombre de cartes à ajuster.',0],
+ ['l6','Supprimer la FAT','Gagne une semaine… et déplace tous les défauts dans l’arrêt.',1]
+];
+let L3={};
+function cpm(){
+ const t=T3.map(([id,n,d,p])=>({id,n,d:D3[id],p:[...p]}));
+ const g=id=>t.find(x=>x.id==id);
+ if(L3.l1)g('I').p=['C'];
+ if(L3.l2)g('J').p=['D'];
+ if(L3.l5)g('H').p=['C'];
+ if(L3.l3)g('B').d=Math.max(1,g('B').d-2);
+ if(L3.l4)g('K').d=Math.ceil(g('K').d/2);
+ if(L3.l6)g('L').d=0;
+ t.forEach(x=>{x.es=Math.max(0,...x.p.map(q=>g(q).ef));x.ef=x.es+x.d});
+ const end=Math.max(...t.map(x=>x.ef));
+ [...t].reverse().forEach(x=>{const s=t.filter(y=>y.p.includes(x.id));x.lf=s.length?Math.min(...s.map(y=>y.ls)):end;x.ls=x.lf-x.d;x.fl=x.ls-x.es});
+ return {t,end};
+}
+
+/* ---------- RENDER HELPERS ---------- */
+const months=W=>{let h='';for(let m=0;m<12;m++){const w=(new Date(2027,m,1)-D0)/864e5/7;if(w>=0&&w<W-1){const d=new Date(2027,m,1);h+=`<span class="ml" style="left:${w/W*100}%"><span class="l">${d.toLocaleDateString('fr-FR',{month:'short'})}</span><span class="s">${d.toLocaleDateString('fr-FR',{month:'narrow'})}</span></span>`}}return h};
+const arr=W=>`<div class="arr" style="left:${30/W*100}%;width:${3/W*100}%"></div>`;
+function fiche(id,title,items){return `<div class="fiche" id="${id}"><h3>${title}</h3><ul>${items.map(i=>`<li>${i}</li>`).join('')}</ul></div><p class="row" style="margin-top:12px"><button class="btn" data-copy="${id}">Copier la fiche</button><span class="note" id="${id}-m"></span></p>`}
+
+/* ---------- MODULES ---------- */
+const MODS=[
+{id:'m1',n:1,t:'Découper le projet',sub:'La WBS, base de tout',ready:1,steps:[
+ {k:'Le cas',h:'Lundi 4 janvier 2027, ton projet démarre',b:`
+ <p>Le directeur technique te confie la modernisation de la <b>ligne de conditionnement L3</b> d’une usine cosmétique : remplissage, bouchage, étiquetage, encaissage. L’automate S7-300 a 15 ans, les pièces deviennent introuvables. Tu es chef de projet côté usine.</p>
+ <div class="facts"><div><b>420 k€</b><span>CAPEX accordé</span></div><div><b>350 E/S</b><span>S7-300 vers S7-1500</span></div><div><b>6 + 2</b><span>variateurs, armoires</span></div><div><b>2 → 20 août</b><span>arrêt de production</span></div></div>
+ <p>Le réflexe du débutant : ouvrir MS Project et aligner des tâches. Le réflexe du chef de projet : <b>faire la liste structurée de tout ce que le projet doit produire</b>. C’est la WBS (Work Breakdown Structure), l’organigramme des tâches.</p>
+ <div class="key"><b>Pourquoi d’abord ?</b>Le planning, le plan de charge et le budget se construisent tous à partir de cette liste. Un lot oublié n’est ni planifié, ni budgété, ni confié à quelqu’un. Il ressortira plus tard, sous forme de dépassement.</div>`},
+ {k:'3 règles',h:'Trois règles, pas plus',b:`
+ <div class="cards">
+ <div class="card"><h3>Découper par livrable</h3><p>On liste ce qu’on obtient (un dossier de schémas, une armoire testée), pas des métiers ni des personnes. « Équipe automatisme » n’est pas un lot. « Programme automate testé » en est un.</p></div>
+ <div class="card"><h3>S’arrêter au bon niveau</h3><p>Un lot est assez fin quand on peut l’estimer, qu’il a un seul responsable et qu’on sait dire objectivement s’il est fini. Repère : entre 1 jour et 2 semaines de travail.</p></div>
+ <div class="card"><h3>Un code = une imputation</h3><p>Chaque lot reçoit un code (2.3, 5.1…). Chaque commande, facture ou heure pointée y sera rattachée. C’est ce qui rendra le suivi du CAPEX possible (module 5).</p></div>
+ </div>
+ <p class="note">La numérotation n’est pas un ordre chronologique. L’ordre, c’est le planning (module 3).</p>`},
+ {k:'Version 1',h:'La WBS du projet, version 1',b:`${wbsHtml(0)}
+ <p>Elle a l’air complète. Elle ne l’est pas : il manque des lots qui, sur un vrai retrofit, font déraper le budget ou l’arrêt. À toi de les trouver à l’étape suivante.</p>`},
+ {k:'Exercice',h:'Trouve les trous',b:`
+ <p>Coche les lots qui manquent vraiment dans la version 1. Attention, il y a des fausses pistes.</p>
+ <div id="gaps"></div>
+ <p class="row"><button class="btn" id="gapBtn">Corriger</button><button class="btn alt" id="gapRst">Recommencer</button></p>
+ <div class="res" id="gapRes"></div>`,init:r=>{
+  const box=$('#gaps',r);
+  box.innerHTML=GAPS.map((g,i)=>`<label class="chk" for="g${i}"><input type="checkbox" id="g${i}"><span>${g[0]}</span></label><p class="fb" id="gf${i}" hidden></p>`).join('');
+  $('#gapBtn',r).onclick=()=>{let f=0,w=0;GAPS.forEach((g,i)=>{const c=$('#g'+i,r).checked,e=$('#gf'+i,r);e.hidden=false;e.className='fb '+(g[1]?(c?'good':'miss'):(c?'bad':'neutral'));e.innerHTML=`<b>${g[1]?(c?'Bien vu.':'Il manquait.'):(c?'Fausse piste.':'Bien laissé.')}</b> ${g[2]}`;if(g[1]&&c)f++;if(!g[1]&&c)w++});
+   $('#gapRes',r).innerHTML=`<span class="${f==7&&!w?'ok':'ko'}">${f} sur 7 trouvés${w?`, ${w} fausse${w>1?'s':''} piste${w>1?'s':''}`:''}.</span> ${f==7&&!w?'Parfait : tu raisonnes déjà comme sur le terrain.':'Lis les explications : chaque oubli est un dépassement classique.'}`;P.done.m1=1;save()};
+  $('#gapRst',r).onclick=()=>{$$('input',box).forEach(x=>x.checked=false);$$('.fb',box).forEach(x=>x.hidden=true);$('#gapRes',r).innerHTML=''};
+ }},
+ {k:'WBS corrigée',h:'La WBS complète : 22 lots',b:`
+ <p>En rose, les 7 lots ajoutés. C’est cette version qui sert de base aux modules suivants.</p>${wbsHtml(1)}
+ <div class="key"><b>Le plus dangereux s’il manque : 5.4, le plan de retour arrière.</b>C’est le seul lot qui répond à la question que ton directeur posera le 20 août à 17 h : « et si ça ne redémarre pas lundi ? »</div>`},
+ {k:'Dictionnaire',h:'Le dictionnaire des lots : fini les « 90 % fini »',b:`
+ <p>Pour chaque lot important, une fiche de cinq lignes. Exemple avec le lot 2.3 :</p>
+ <div class="tbl"><table><tbody>
+ <tr><th>Livrable</th><td>Dossier de schémas Eplan, indice A, environ 45 folios</td></tr>
+ <tr><th>Critère de fin</th><td><b>Visa de l’usine sans réserve bloquante</b></td></tr>
+ <tr><th>Responsable</th><td>Projeteur de l’intégrateur (vérification : toi)</td></tr>
+ <tr><th>Entrées</th><td>Relevé 2.1 et analyse fonctionnelle 2.2 validés</td></tr>
+ <tr><th>Hypothèses</th><td>Borniers terrain existants réutilisés</td></tr>
+ </tbody></table></div>
+ <div class="key"><b>Le critère de fin est la ligne qui compte.</b>Sans lui, un lot reste « fini à 90 % » pendant des semaines. Avec lui, la question devient : le visa est-il signé ? Oui ou non.</div>`},
+ {k:'1 ligne, 3 outils',h:'Une ligne de WBS alimente trois outils',b:`
+ <div class="flow"><div class="src"><span>Lot</span><b>2.3 Schémas électriques</b><span>45 folios × 4,5 h</span></div>
+ <div class="dst"><div><strong>≈ 200 h</strong> → plan de charge du projeteur <span class="note">(module 4)</span></div><div><strong>6 semaines</strong>, après l’AF → planning <span class="note">(module 3)</span></div><div><strong>≈ 17 k€</strong>, code 2.3 → budget CAPEX <span class="note">(module 5)</span></div></div></div>
+ <p>C’est pour ça qu’on ne saute jamais la WBS : sans elle, ces trois outils sont faits chacun de leur côté et ne se recoupent jamais. Avec elle, une modification se répercute partout de la même façon.</p>`},
+ {k:'Fiche récap',h:'Fiche récap du module 1',b:fiche('f1','Module 1 · Découper le projet (WBS)',[
+  'La WBS est la liste structurée et codée de tout ce que le projet doit produire. On la fait <b>avant</b> le planning.',
+  'On découpe par livrable, pas par métier ni par personne.',
+  'Un lot est à la bonne taille quand il est estimable, qu’il a un seul responsable et que sa fin est vérifiable (repère : 1 jour à 2 semaines).',
+  'Chaque code de lot sert de code d’imputation pour le budget.',
+  'Ce qui n’est pas dans la WBS n’est ni planifié, ni budgété, ni confié à quelqu’un.',
+  'Oublis classiques en retrofit : sauvegarde de l’existant, plan de retour arrière, plan de prévention, pièces de rechange, formation, marche avec produit, heures des équipes usine.',
+  'Dictionnaire de lots : livrable, critère de fin, responsable, entrées, hypothèses. Le critère de fin met fin aux « 90 % fini ».',
+  'Une ligne de WBS alimente trois outils : plan de charge (heures), planning (durée, liens), budget (€).'])}
+]},
+{id:'m2',n:2,t:'Estimer',sub:'Heures, ratios, offres',ready:1,steps:[
+ {k:'Le cas',h:'Février 2027 : trois offres sur ton bureau',b:`
+ <p>Les intégrateurs ont répondu. Partie main-d’œuvre seulement (études, atelier, site), le matériel est comparé à part :</p>
+ <div class="facts">${OFF.map(o=>`<div><b>${ke(o[1])}</b><span>${o[0]}</span></div>`).join('')}</div>
+ <p>Laquelle est réaliste ? Sans ta propre estimation, tu ne peux que prendre la moins chère… puis payer les avenants.</p>
+ <div class="key"><b>Côté usine, tu estimes pour deux raisons.</b>Vérifier que le CAPEX accordé (420 k€, estimé il y a un an par quelqu’un d’autre) suffit. Et challenger les offres ligne par ligne.</div>`},
+ {k:'3 méthodes',h:'Trois façons d’estimer, selon ce que tu sais',b:`
+ <ul class="links">
+ <li><b>Analogique</b><span>Tu pars d’un projet comparable : « le retrofit de la L1 a coûté 380 k€ ». Rapide et grossier. Pour une première demande de budget.</span></li>
+ <li><b>Paramétrique</b><span>Quantité × ratio : 350 E/S × 0,8 h = 280 h de programme. Dès que tu connais les quantités (E/S, folios, vues). C’est la méthode de ce module.</span></li>
+ <li><b>Analytique</b><span>Lot par lot, tâche par tâche, avec la personne qui fera le travail. Le plus précis, le plus long. Pour les lots critiques.</span></li>
+ </ul>
+ <div class="key"><b>Une estimation sans hypothèses ne vaut rien.</b>Note toujours d’où viennent les chiffres : quantités, ratios, taux. C’est ce qui permet de la défendre, et de la corriger.</div>`},
+ {k:'Les ratios',h:'Les ratios du métier',b:`
+ <p>Ordres de grandeur pour un retrofit d’automatisme, à recaler sur ton propre historique et sur les offres que tu reçois.</p>
+ <div class="tbl"><table class="stack"><thead><tr><th>Lot</th><th>Ratio courant</th><th class="n">Valeur du cas</th></tr></thead><tbody>
+ ${[['Relevé de l’existant','3 à 5 jours sur site','40 h'],['Sauvegarde, analyse programme','0,05 à 0,15 h par E/S','0,1 h'],['Analyse fonctionnelle','0,15 à 0,3 h par E/S','0,2 h'],['Schémas électriques','3 à 6 h par folio','4,5 h'],['Programme automate','0,6 à 1,2 h par E/S','0,8 h'],['IHM','4 à 8 h par vue','6 h'],['Câblage armoire','0,6 à 1 h par E/S + 6 à 10 h par variateur','0,7 h + 8 h'],['FAT','3 à 5 jours à 2 personnes','64 h'],['Dépose, pose, raccordement','0,3 à 0,5 h par E/S + 4 à 8 h par variateur','0,4 h + 6 h'],['Essais point à point','8 à 12 min par E/S, en binôme','10 min'],['Mise en service + SAT','selon le nombre de sous-ensembles','160 h'],['Gestion de projet intégrateur','8 à 12 % des heures','10 %']].map(r=>`<tr><td data-l="Lot">${r[0]}</td><td data-l="Ratio">${r[1]}</td><td class="n" data-l="Cas">${r[2]}</td></tr>`).join('')}
+ </tbody></table></div>
+ <p class="note">Taux horaires du cas : études 85 €/h, câblage 55 €/h, site 90 €/h. Ce sont des hypothèses d’exemple.</p>`},
+ {k:'Calculateur',h:'Ton estimation, en direct',b:`
+ <p>Modifie les quantités, les ratios ou les taux : tout se recalcule.</p>
+ <div class="two"><div class="panel">
+ <h3>Quantités</h3>${Q2.map(([k,l])=>`<div class="fld"><label for="v-${k}">${l}</label><input type="number" id="v-${k}" data-k="${k}" min="0" step="1"></div>`).join('')}
+ <h3 style="margin-top:14px">Taux horaires</h3>${T2.map(([k,l])=>`<div class="fld"><label for="v-${k}">${l}</label><input type="number" id="v-${k}" data-k="${k}" min="0" step="1"></div>`).join('')}
+ <details><summary>Ratios (modifiables)</summary>${RT2.map(([k,l])=>`<div class="fld"><label for="v-${k}">${l}</label><input type="number" id="v-${k}" data-k="${k}" min="0" step="any"></div>`).join('')}</details>
+ <button class="btn alt" id="c2r">Revenir aux valeurs du cas</button>
+ </div><div>
+ <div class="panel"><span class="note">Main-d’œuvre intégrateur estimée</span><div class="big" id="c2t"></div><div class="note" id="c2h"></div>
+ <h3 style="margin-top:16px">Par phase</h3><div id="c2p"></div>
+ <h3 style="margin-top:16px">Face aux offres</h3><div id="c2o"></div></div>
+ </div></div>
+ <details open><summary>Détail par lot</summary><div class="tbl"><table class="stack"><thead><tr><th>Code</th><th>Lot</th><th>Calcul</th><th class="n">Heures</th><th class="n">€</th></tr></thead><tbody id="c2d"></tbody></table></div></details>`,init:r=>{
+  const draw=()=>{const L=est(V2),tot=L.reduce((a,x)=>a+x.e,0),th=L.reduce((a,x)=>a+x.h,0);
+   $('#c2t',r).textContent='≈ '+ke(tot);$('#c2h',r).textContent=nf(th)+' heures au total';
+   const ph=['Études','Atelier','Site','Pilotage'].map(p=>[p,L.filter(x=>x.ph==p).reduce((a,x)=>a+x.e,0)]);
+   $('#c2p',r).innerHTML=ph.map(([p,v])=>`<div class="hb"><span>${p}</span><span class="t"><i style="width:${tot?v/tot*100:0}%"></i></span><span class="v">${ke(v)}</span></div>`).join('');
+   const all=[...OFF,['Toi',tot]],mx=Math.max(...all.map(x=>x[1]));
+   $('#c2o',r).innerHTML=all.map(([n,v])=>{const d=n=='Toi'?'':` <span class="${Math.abs(v/tot-1)>.15?'ko':''}">${v>=tot?'+':''}${nf((v/tot-1)*100)} %</span>`;return `<div class="hb"><span>${n}</span><span class="t"><i class="${n=='Toi'?'me':''}" style="width:${v/mx*100}%"></i></span><span class="v">${ke(v)}</span></div>${d?`<div class="note" style="margin:-4px 0 6px 8em">écart${d}</div>`:''}`}).join('');
+   $('#c2d',r).innerHTML=L.map(x=>`<tr><td data-l="Code">${x.c}</td><td data-l="Lot">${x.n}</td><td data-l="Calcul">${x.f}</td><td class="n" data-l="Heures">${nf(x.h)}</td><td class="n" data-l="€">${nf(x.e)}</td></tr>`).join('')+`<tr><td></td><td><b>Total</b></td><td></td><td class="n"><b>${nf(th)}</b></td><td class="n"><b>${nf(tot)}</b></td></tr>`};
+  const fill=()=>$$('input[data-k]',r).forEach(i=>i.value=V2[i.dataset.k]);
+  $$('input[data-k]',r).forEach(i=>i.oninput=()=>{const v=parseFloat(i.value);V2[i.dataset.k]=isFinite(v)&&v>=0?v:0;draw()});
+  $('#c2r',r).onclick=()=>{V2=Object.assign({},R2);fill();draw()};
+  fill();draw();
+ }},
+ {k:'Exercice',h:'Décortique l’offre A',b:`
+ <p>L’offre A est 19 % sous ton estimation. Voici son détail en heures face au tien. <b>Clique les lignes qui méritent une question écrite</b> à l’intégrateur.</p>
+ <div class="key"><b>Règle pratique</b>Un écart de plus de 30 % sur une ligne mérite une question. Un zéro mérite toujours une question.</div>
+ <div class="tbl"><table class="pick" id="oa"><thead><tr><th>Lot</th><th class="n">Offre A</th><th class="n">Ton estimation</th></tr></thead><tbody>
+ ${OFFA.map((x,i)=>`<tr data-i="${i}" tabindex="0"><td>${x[0]}</td><td class="n">${x[1]} h</td><td class="n">${x[2]} h</td></tr><tr class="fbr" id="oaf${i}" hidden><td colspan="3"></td></tr>`).join('')}
+ </tbody></table></div>
+ <p class="row"><button class="btn" id="oaB">Corriger</button></p><div class="res" id="oaR"></div>`,init:r=>{
+  const sel=new Set();
+  $$('#oa tbody tr[data-i]',r).forEach(tr=>{const t=()=>{const i=+tr.dataset.i;sel.has(i)?sel.delete(i):sel.add(i);tr.classList.toggle('sel')};tr.onclick=t;tr.onkeydown=e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();t()}}});
+  $('#oaB',r).onclick=()=>{let ok=0,bad=0;OFFA.forEach((x,i)=>{const f=$('#oaf'+i,r),s=sel.has(i);if(x[3]){f.hidden=false;f.firstElementChild.innerHTML=`<p class="fb ${s?'good':'miss'}" style="margin:0"><b>${s?'Bien vu.':'À questionner.'}</b> ${x[4]}</p>`;if(s)ok++}else if(s){bad++;f.hidden=false;f.firstElementChild.innerHTML=`<p class="fb neutral" style="margin:0">Écart faible : pas besoin de s’y attarder.</p>`}else f.hidden=true});
+   $('#oaR',r).innerHTML=`<span class="${ok==5&&!bad?'ok':'ko'}">${ok} sur 5 lignes repérées${bad?`, ${bad} sans enjeu`:''}.</span><div class="key"><b>Conclusion : l’offre A n’est pas moins chère, elle est incomplète.</b>Réintègre les heures manquantes (environ 29 k€) et elle arrive à environ 141 k€, au niveau de l’offre B. La vraie comparaison se fait à périmètre égal.</div>`;P.done.m2=1;save()};
+ }},
+ {k:'3 points',h:'Quand c’est incertain : l’estimation à 3 points',b:`
+ <p>Pour une durée incertaine, demande trois valeurs au lieu d’une : optimiste (O), probable (M), pessimiste (P). Puis :</p>
+ <div class="formula"><span>E = (O + 4M + P) / 6</span><span>σ = (P − O) / 6</span></div>
+ <p><b>Exemple, essais point à point :</b> O = 3 j, M = 4 j, P = 8 j. E = (3 + 16 + 8) / 6 = <b>4,5 j</b>, σ ≈ 0,8 j.</p>
+ <div class="key"><b>Le probable n’est pas la bonne valeur à planifier.</b>Le pessimiste tire la moyenne vers le haut. Sur un lot critique de l’arrêt, planifie E + σ ≈ 5,3 j : tu as alors environ 8 chances sur 10 de tenir.</div>
+ <div class="ex"><h3>À toi</h3><p>Mise en service des variateurs : O = 2 j, M = 3 j, P = 7 j. Calcule E.</p>
+ <div class="row"><label for="pe">E =</label><input type="number" id="pe" step="0.1"><span>jours</span><button class="btn" id="peB">Vérifier</button></div><div class="res" id="peR"></div></div>`,init:r=>{
+  $('#peB',r).onclick=()=>{const v=parseFloat($('#pe',r).value);$('#peR',r).innerHTML=Math.abs(v-3.5)<.06?'<span class="ok">Exact : (2 + 12 + 7) / 6 = 3,5 j.</span> Avec σ = (7 − 2) / 6 ≈ 0,8 j, tu réserves 4,3 j dans le planning d’arrêt.':'<span class="ko">Pas tout à fait.</span> Multiplie le probable par 4 : (2 + 4 × 3 + 7) / 6.'};
+ }},
+ {k:'Pièges',h:'Les 4 pièges qui faussent une estimation',b:`
+ <ul class="links">
+ <li><b>Pas de quantités</b><span>« Environ 3 semaines de programme » ne se vérifie pas. « 350 E/S × 0,8 h » se vérifie et se discute.</span></li>
+ <li><b>L’invisible oublié</b><span>Gestion de projet, relevé, essais, documentation. C’est là que se cachent les écarts entre offres.</span></li>
+ <li><b>Effort ≠ durée</b><span>200 h de schémas, c’est 5 semaines pour un projeteur à plein temps, 10 semaines s’il est à mi-temps sur ton projet.</span></li>
+ <li><b>Prix ≠ périmètre</b><span>Comparer des prix totaux ne dit rien. Exige toujours le détail en heures par lot et les hypothèses.</span></li>
+ </ul>`},
+ {k:'Fiche récap',h:'Fiche récap du module 2',b:fiche('f2','Module 2 · Estimer',[
+  'Trois méthodes : analogique (projet comparable), paramétrique (quantité × ratio), analytique (lot par lot).',
+  'Paramétrique : compter d’abord (E/S, folios, vues, variateurs), puis appliquer des ratios.',
+  'Ratios repères retrofit : schémas 3–6 h/folio ; programme 0,6–1,2 h/E/S ; IHM 4–8 h/vue ; câblage 0,6–1 h/E/S ; essais point à point 8–12 min/E/S en binôme ; gestion de projet 8–12 % des heures.',
+  'Comparer les offres en heures par lot, pas en prix. Un écart de plus de 30 % sur une ligne, ou un zéro, mérite une question écrite.',
+  'Une offre basse est souvent une offre incomplète : relevé, sauvegarde de l’existant, FAT, gestion de projet.',
+  'Estimation à 3 points : E = (O + 4M + P) / 6 ; σ = (P − O) / 6. Sur un lot critique, planifier E + σ.',
+  'Effort (heures) ≠ durée (semaines) : diviser par la disponibilité réelle de la personne.'])}
+]},
+{id:'m3',n:3,t:'Planifier',sub:'Chemin critique, jalons, arrêt',ready:1,steps:[
+ {k:'Le cas',h:'L’arrêt ne bougera pas',b:`
+ <p>Les 3 semaines d’arrêt, du <b>lundi 2 au vendredi 20 août 2027</b>, ont été négociées par la production avec ses clients. Elles ne bougeront pas.</p>
+ <p>Ton planning se construit donc <b>à rebours</b> : tout doit être prêt, testé et livré sur site le <b>vendredi 30 juillet</b>.</p>
+ <div class="key"><b>Sur un projet EIA, le chemin critique passe rarement par les études.</b>Il passe le plus souvent par les délais fournisseurs et par la fenêtre d’arrêt.</div>
+ <p>La question de ce module : <b>quand faut-il commander les variateurs ?</b></p>`},
+ {k:'Les liens',h:'Relier les tâches entre elles',b:`
+ <ul class="links">
+ <li><b>Fin → début</b><span>Le câblage commence quand les schémas sont finis. C’est le lien de 90 % des cas.</span></li>
+ <li><b>Début → début + 2 sem.</b><span>Le programme démarre 2 semaines après le début des schémas, sans attendre leur fin.</span></li>
+ <li><b>Fin → fin</b><span>L’IHM se termine en même temps que le programme, pour les tester ensemble.</span></li>
+ </ul>
+ <div class="key"><b>Un délai fournisseur est une tâche à part entière.</b>« Délai variateurs : 14 semaines », reliée à la commande. Ce sont souvent les tâches les plus longues du planning.</div>`},
+ {k:'Chemin critique',h:'Le chemin critique en 4 gestes',b:`
+ <ul class="links">
+ <li><b>1. Aller</b><span>Chaque tâche commence au plus tôt quand son dernier prédécesseur est fini.</span></li>
+ <li><b>2. Retour</b><span>En partant de la fin, chaque tâche doit finir au plus tard quand son premier successeur doit commencer.</span></li>
+ <li><b>3. Marge</b><span>Début au plus tard − début au plus tôt.</span></li>
+ <li><b>4. Critique</b><span>Marge nulle : une semaine de retard sur cette tâche = une semaine de retard sur le projet.</span></li>
+ </ul>
+ <h3 style="margin-top:18px">Exemple en semaines</h3>
+ <div class="tbl"><table class="stack"><thead><tr><th>Tâche</th><th class="n">Durée</th><th>Après</th><th class="n">Au plus tôt</th><th class="n">Au plus tard</th><th class="n">Marge</th></tr></thead><tbody>
+ <tr><td data-l="Tâche">A · Cadrage</td><td class="n" data-l="Durée">2</td><td data-l="Après">—</td><td class="n" data-l="Au plus tôt">0 → 2</td><td class="n" data-l="Au plus tard">0 → 2</td><td class="n ko" data-l="Marge">0</td></tr>
+ <tr><td data-l="Tâche">B · Schémas</td><td class="n" data-l="Durée">3</td><td data-l="Après">A</td><td class="n" data-l="Au plus tôt">2 → 5</td><td class="n" data-l="Au plus tard">4 → 7</td><td class="n" data-l="Marge">2</td></tr>
+ <tr><td data-l="Tâche">C · Délai matériel</td><td class="n" data-l="Durée">5</td><td data-l="Après">A</td><td class="n" data-l="Au plus tôt">2 → 7</td><td class="n" data-l="Au plus tard">2 → 7</td><td class="n ko" data-l="Marge">0</td></tr>
+ <tr><td data-l="Tâche">D · Câblage</td><td class="n" data-l="Durée">1</td><td data-l="Après">B et C</td><td class="n" data-l="Au plus tôt">7 → 8</td><td class="n" data-l="Au plus tard">7 → 8</td><td class="n ko" data-l="Marge">0</td></tr>
+ </tbody></table></div>
+ <div class="key"><b>Chemin critique : A → C → D.</b>B a 2 semaines de marge : l’accélérer ne sert à rien. C’est sur C, le délai matériel, qu’il faut agir.</div>`},
+ {k:'Simulateur',h:'Le planning du projet : ça passe ?',b:`
+ <p>Voici le planning « naturel » : on commande tout après le gel des spécifications, comme dans les manuels. Regarde où tombe la fin, face à la bande rose de l’arrêt.</p>
+ <div id="ban"></div>
+ <div class="panel"><div class="gantt" id="gt"></div>
+ <div class="legend"><span><i style="background:var(--cr)"></i>critique</span><span><i style="background:var(--em)"></i>avec marge</span><span><i style="background:var(--pk)"></i>arrêt 2–20 août</span></div></div>
+ <div class="ex"><h3>Objectif</h3><p>Tenir l’arrêt avec <b>au moins 1 semaine de marge</b>, sans supprimer la FAT. Active les leviers un par un et regarde ce qui devient critique.</p>
+ <div class="lv">${LEV.map(([id,t,s,trap])=>`<label class="${trap?'trap':''}" for="${id}"><input type="checkbox" id="${id}"><span><b>${t}</b><small>${s}</small></span></label>`).join('')}</div>
+ <div class="res" id="simR"></div></div>
+ <details><summary>Modifier les durées (en semaines)</summary>
+ <p class="note">Pour aller plus loin : le fournisseur annonce 18 semaines au lieu de 14 pour les variateurs. Change la durée I : peux-tu encore tenir l’arrêt, et avec quelle marge ? Indice : parfois la solution est hors du planning (relancer le fournisseur, chercher un stock chez un distributeur, louer des variateurs pour l’arrêt).</p>
+ <div class="tbl"><table><thead><tr><th>Tâche</th><th>Après</th><th class="n">Durée</th></tr></thead><tbody id="dt"></tbody></table></div>
+ <button class="btn alt" id="d3r">Revenir aux durées du cas</button></details>`,init:r=>{
+  const draw=()=>{const {t,end}=cpm(),W=Math.max(36,end+1),m=30-end;
+   $('#ban',r).innerHTML=`<div class="banner ${m<0?'late':'fine'}"><span class="big">${m<0?`${-m} sem. de retard`:`${m} sem. de marge`}</span><span>Prêt sur site le <b>${fd(fri(end),{weekday:'long',day:'numeric',month:'long'})}</b>, l’arrêt commence le lundi 2 août.</span></div>`;
+   $('#gt',r).innerHTML=`<div class="gr gh"><div class="lb"></div><div class="tr">${months(W)}</div></div>`+t.map(x=>{const c=x.fl==0;return `<div class="gr"><div class="lb" title="${x.n}"><b>${x.id}</b>${x.n}</div><div class="tr">${arr(W)}${x.fl>0?`<span class="f" style="left:${x.ef/W*100}%;width:${x.fl/W*100}%"></span>`:''}<span class="b ${c?'c':''} ${x.d==0?'z':''}" style="left:${x.es/W*100}%;width:${x.d?x.d/W*100:1.2}%" title="${x.n} : S${x.es+1} à S${x.ef}, marge ${x.fl} sem."></span></div></div>`}).join('');
+   $('#dt',r).innerHTML=t.map(x=>`<tr><td>${x.id} · ${x.n}</td><td>${x.p.join(', ')||'—'}</td><td class="n"><input class="dur" type="number" min="0" max="40" step="1" data-id="${x.id}" value="${D3[x.id]}" aria-label="Durée ${x.n}"></td></tr>`).join('');
+   $$('.dur',r).forEach(i=>i.onchange=()=>{const v=parseInt(i.value);D3[i.dataset.id]=isFinite(v)&&v>=0?Math.min(v,40):0;draw()});
+   const crit=t.filter(x=>x.fl==0).map(x=>x.id).join(' → ');
+   let msg=`<p>Chemin critique : <b>${crit}</b></p>`;
+   if(L3.l6)msg+=`<p class="ko">Supprimer la FAT est un faux gain : chaque défaut de câblage ou de programme sera découvert pendant l’arrêt, avec la production qui attend.</p>`;
+   else if(m>=1){msg+=`<p class="ok">Objectif atteint : ${m} semaine${m>1?'s':''} de marge.</p><p>Chaque levier choisi a un prix ou un risque : note-le dans le registre de risques (module 7). Retiens surtout que <b>sans commande anticipée des variateurs, aucune combinaison ne passe</b> : c’est la réponse à la question du module.</p>`;P.done.m3=1;save()}
+   else if(m==0)msg+=`<p>Ça passe, mais <b>à zéro marge</b>. Le moindre retard fournisseur te fait rater l’arrêt. Cherche encore une semaine.</p>`;
+   else if(L3.l1&&!L3.l2)msg+=`<p>Les variateurs ne sont plus critiques… mais regarde J : les armoires prennent le relais. Quand on raccourcit le chemin critique, un autre devient critique.</p>`;
+   else msg+=`<p>Toujours en retard. Regarde les barres rouges : quel délai pousse le début du câblage (K) ?</p>`;
+   $('#simR',r).innerHTML=msg};
+  LEV.forEach(([id])=>{const c=$('#'+id,r);c.checked=!!L3[id];c.onchange=()=>{L3[id]=c.checked;draw()}});
+  $('#d3r',r).onclick=()=>{D3=Object.fromEntries(T3.map(t=>[t[0],t[2]]));draw()};
+  draw();
+ }},
+ {k:'Jalons',h:'Les jalons qui décident de tout',b:`
+ <p>Dates du scénario qui tient l’arrêt (commandes anticipées, consultation resserrée).</p>
+ <ul class="tl">
+ ${[['ven. 26 févr.','Variateurs commandés','Sur la base du relevé, sans attendre l’analyse fonctionnelle. Les armoires suivent fin mars, sur nomenclature préliminaire.'],['ven. 2 avr.','Gel des spécifications','Analyse fonctionnelle signée. Toute modification après = fiche de modification chiffrée (module 7).'],['ven. 16 juil.','FAT validée','Armoires testées en atelier, programme compris. Sinon, pas de livraison.'],['ven. 30 juil.','Go / no-go arrêt','On démonte ou pas ? Critères : FAT validée, matériel sur site, équipes et plan de prévention prêts.',1],['mer. 4 août','Point de non-retour','Les câbles terrain sont basculés sur les nouvelles armoires : l’ancien système ne peut plus redémarrer vite.',1],['ven. 20 août','Décision de redémarrage','On produit lundi, avec ou sans réserves.'],['lun. 23 août','Reprise de production','']].map(x=>`<li class="${x[3]?'hot':''}"><span class="d">${x[0]}</span><div><b>${x[1]}</b>${x[2]?`<p>${x[2]}</p>`:''}</div></li>`).join('')}
+ </ul>
+ <div class="key"><b>Le go / no-go du 30 juillet est le jalon le plus important du projet.</b>S’il n’est pas prêt, on ne touche à rien et on garde l’ancien système. Décider de ne pas démarrer coûte moins cher que de rater la remise en route.</div>`},
+ {k:'Planning d’arrêt',h:'Pendant l’arrêt, on planifie au jour',b:`
+ <p>Pendant l’arrêt, la semaine est une unité trop grosse. On planifie au jour, parfois à la demi-journée, avec les noms.</p>
+ <div class="tbl"><table class="stack"><thead><tr><th>Jours</th><th>Activité</th><th>Qui</th></tr></thead><tbody>
+ ${[['lun. 2','Consignations, plan de prévention signé, repérage des câbles terrain','Maintenance usine + intégrateur'],['mar. 3','Pose des nouvelles armoires à côté des anciennes, tirage des câbles neufs','Intégrateur, 2 équipes'],['mer. 4','Basculement des câbles terrain : point de non-retour','Intégrateur'],['jeu. 5 – ven. 6','Fin des raccordements, contrôles d’isolement','Intégrateur'],['lun. 9 – mer. 11','Essais point à point, 350 E/S','2 binômes intégrateur + usine'],['jeu. 12 – ven. 13','Mise en service à vide par sous-ensemble, variateurs','Automaticien intégrateur'],['lun. 16 – mar. 17','Marche à vide complète, réglage des cadences','Intégrateur + régleurs'],['mer. 18 – jeu. 19','Marche avec produit, SAT','Production, qualité'],['ven. 20','Décision de redémarrage, PV de mise à disposition','Toi, production, intégrateur']].map(x=>`<tr><td data-l="Jours"><b style="white-space:nowrap">${x[0]}</b></td><td data-l="Activité">${x[1]}</td><td data-l="Qui">${x[2]}</td></tr>`).join('')}
+ </tbody></table></div>
+ <p class="note">Vérifie toujours les jours fériés : le 15 août 2027 tombe un dimanche, aucun jour perdu cette année.</p>
+ <div class="key"><b>La 3e semaine est la réserve cachée de l’arrêt.</b>Si les essais point à point débordent, c’est elle qui absorbe. Ne la remplis jamais à 100 % au départ.</div>`},
+ {k:'Fiche récap',h:'Fiche récap du module 3',b:fiche('f3','Module 3 · Planifier',[
+  'Sur un projet EIA, planifier à rebours depuis la fenêtre d’arrêt, qui ne bouge pas.',
+  'Les délais fournisseurs sont des tâches à part entière, souvent les plus longues du planning.',
+  'Liens : fin → début (le plus courant), début → début avec décalage, fin → fin.',
+  'Chemin critique : aller (au plus tôt), retour (au plus tard), marge = au plus tard − au plus tôt, marge nulle = critique.',
+  'Accélérer une tâche qui a de la marge ne sert à rien. Quand on raccourcit le chemin critique, un autre peut devenir critique.',
+  'Leviers : commande anticipée des matériels à long délai, nomenclature préliminaire, consultation resserrée, renfort d’équipe. Chaque levier a un prix ou un risque.',
+  'Ne jamais supprimer la FAT pour gagner du temps : les défauts arrivent alors pendant l’arrêt.',
+  'Jalons clés : commandes long délai, gel des spécifications, FAT, go / no-go, point de non-retour, redémarrage.',
+  'L’arrêt se planifie au jour, avec les noms, en gardant de la réserve en fin d’arrêt.'])}
+]},
+{id:'m4',n:4,t:'Ressources',sub:'Plan de charge, qui fait quoi',goal:['Construire un plan de charge par personne et par semaine à partir de la WBS','Repérer et lisser une surcharge sans décaler le chemin critique','Répartir les rôles avec une matrice RACI (qui fait, qui décide, qui est consulté)'],tool:'Histogramme de charge interactif sur le cas'},
+{id:'m5',n:5,t:'Budget CAPEX',sub:'Construire et suivre le budget',goal:['Construire le budget : base estimée, aléas, provision pour risques','Suivre engagé, réceptionné, facturé, payé, par code de lot','Tracer la courbe en S et prévoir les décaissements'],tool:'Tableau de suivi CAPEX du projet L3'},
+{id:'m6',n:6,t:'Suivre le réel',sub:'Reste à faire, valeur acquise',goal:['Mesurer l’avancement physique sans se fier aux « 90 % »','Calculer la valeur acquise : CPI, SPI, écarts de coût et de délai','Prévoir le coût et la date de fin à partir du réel'],tool:'Calculateur de valeur acquise'},
+{id:'m7',n:7,t:'Risques et modifications',sub:'Registre, provisions, avenants',goal:['Tenir un registre de risques chiffré (probabilité × impact)','Dimensionner la provision pour risques du CAPEX','Gérer le gel des specs, les fiches de modification et les avenants'],tool:'Registre de risques du cas'},
+{id:'m8',n:8,t:'Piloter et clôturer',sub:'Reporting, réception',goal:['Animer une réunion de suivi utile en 30 minutes','Faire un rapport de comité de pilotage en une page','Conduire FAT, SAT, réserves, PV de réception et retour d’expérience'],tool:'Modèle de rapport une page'}
+];
+
+/* ---------- VIEWS ---------- */
+const prog=m=>m.ready?Math.round(((P.seen[m.id]||[]).length)/m.steps.length*100):0;
+function nav(cur){$('#nav').innerHTML=`<a href="#accueil" class="${cur=='accueil'?'on':''}">Accueil</a>`+MODS.map(m=>`<a href="#${m.id}" class="${cur==m.id?'on':''} ${m.ready?'':'soon'}">${m.n}. ${m.t}</a>`).join('');const a=$('#nav a.on');if(a)a.scrollIntoView({block:'nearest',inline:'nearest'})}
+function home(){
+ const W=38,ph=[['Études','0',0,23],['Achats','',8,22],['Câblage + FAT','',23,28],['Arrêt','',30,33],['Réception','',33,38]];
+ main.innerHTML=`<div class="hero">
+ <div><h1>Les outils du chef de projet, appliqués à un vrai projet</h1>
+ <p class="lead" style="margin-top:12px">Pas de théorie pour la théorie. Chaque module part d’un cas de terrain, donne une méthode courte, la fait pratiquer sur un outil, corrige ton exercice et finit par une fiche à garder.</p></div>
+ <div class="strip"><h3>Le projet suivi dans tous les modules <span>Retrofit ligne L3 · 420 k€ · arrêt du 2 au 20 août 2027</span></h3>
+ <div class="gantt" style="margin-top:10px"><div class="gr gh"><div class="lb"></div><div class="tr">${months(W)}</div></div>
+ ${ph.map(([n,,a,b])=>`<div class="gr"><div class="lb">${n}</div><div class="tr">${arr(W)}<span class="b ${n=='Arrêt'?'c':''}" style="left:${a/W*100}%;width:${(b-a)/W*100}%"></span></div></div>`).join('')}</div></div>
+ </div>
+ <div class="mods">${MODS.map(m=>`<a class="mc ${m.ready?'':'soon'}" href="#${m.id}"><span class="no">${m.n}</span><h3>${m.t}</h3><p>${m.sub}</p>${m.ready?`<div class="bar"><i style="width:${prog(m)}%"></i></div><p style="margin-top:6px">${prog(m)} % vu${P.done[m.id]?' · exercice fait':''}</p>`:'<span class="tag">Prochaine livraison</span>'}</a>`).join('')}</div>
+ <div class="how">${[['Le cas','une situation réelle'],['La méthode','courte, en étapes'],['L’outil','calculateur ou simulateur'],['L’exercice','corrigé et expliqué'],['La fiche','à copier et garder']].map(x=>`<div><b>${x[0]}</b>${x[1]}</div>`).join('')}</div>`;
+}
+function soon(m){main.innerHTML=`<h1>${m.n}. ${m.t}</h1><p class="lead" style="margin-top:10px">${m.sub}. Ce module arrive dans la prochaine livraison, sur le même projet L3.</p>
+ <div class="panel" style="margin-top:18px;max-width:70ch"><h3>Ce que tu sauras faire</h3><ul>${m.goal.map(g=>`<li>${g}</li>`).join('')}</ul><p style="margin:10px 0 0"><b>Outil prévu :</b> ${m.tool}</p></div>
+ <p style="margin-top:20px"><a class="btn alt" href="#accueil">← Retour à l’accueil</a></p>`}
+function mod(m){
+ const i=Math.min(P.cur[m.id]||0,m.steps.length-1),s=m.steps[i];
+ P.seen[m.id]=P.seen[m.id]||[];if(!P.seen[m.id].includes(i))P.seen[m.id].push(i);save();
+ const nx=MODS[m.n];
+ main.innerHTML=`<div class="mh"><h1>${m.n}. ${m.t}</h1><span class="pos">Étape ${i+1} sur ${m.steps.length}</span></div>
+ <div class="steps" role="tablist">${m.steps.map((x,j)=>`<button class="st ${j==i?'on':''} ${P.seen[m.id].includes(j)?'vu':''}" data-j="${j}" role="tab" aria-selected="${j==i}">${x.k}</button>`).join('')}</div>
+ <article class="step"><h2>${s.h}</h2>${s.b}</article>
+ <div class="pager">${i>0?`<button class="btn alt" data-j="${i-1}">← ${m.steps[i-1].k}</button>`:'<span></span>'}${i<m.steps.length-1?`<button class="btn" data-j="${i+1}">${m.steps[i+1].k} →</button>`:nx?`<a class="btn" href="#${nx.id}">Module ${nx.n} : ${nx.t} →</a>`:''}</div>`;
+ $$('[data-j]',main).forEach(b=>b.onclick=()=>{P.cur[m.id]=+b.dataset.j;save();mod(m);main.scrollIntoView({block:'start'});const on=$('.st.on',main);if(on)on.scrollIntoView({block:'nearest',inline:'center'})});
+ $$('[data-copy]',main).forEach(b=>b.onclick=()=>{const id=b.dataset.copy,el=$('#'+id),out=$('#'+id+'-m');const txt=el.querySelector('h3').textContent+'\n'+$$('li',el).map(l=>'• '+l.textContent).join('\n');try{navigator.clipboard.writeText(txt).then(()=>out.textContent='Fiche copiée : colle-la dans Word ou un mail.',()=>out.textContent='Copie refusée : sélectionne le texte à la main.')}catch(e){out.textContent='Copie refusée : sélectionne le texte à la main.'}});
+ if(s.init)s.init(main);
+ const on=$('.st.on',main);if(on)on.scrollIntoView({block:'nearest',inline:'center'});
+}
+function route(){const h=location.hash.slice(1),m=MODS.find(x=>x.id==h);if(h=='mises-a-jour'){nav('');vpage();window.scrollTo(0,0);return}nav(m?m.id:'accueil');if(!m)home();else if(m.ready)mod(m);else soon(m);window.scrollTo(0,0)}
+addEventListener('hashchange',route);
+
+/* ---------- MISES À JOUR (façon App Store) ---------- */
+const HOSTED=(location.protocol=='https:'&&/\.github\.io$/.test(location.hostname))||['localhost','127.0.0.1'].includes(location.hostname);
+const U={reg:null,remote:null,state:HOSTED?'checking':'preview',last:null,inst:null,applying:false};
+const newer=(a,b)=>{const x=String(a).split('.').map(Number),y=String(b).split('.').map(Number);for(let i=0;i<3;i++){const p=x[i]||0,q=y[i]||0;if(p!=q)return p>q}return false};
+const installed=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+const txt=(el,v)=>{if(el)el.textContent=v};
+function paint(){
+ const chip=$('#chip');chip.textContent='v'+APP.v+(U.state=='available'?' · mise à jour':'');chip.classList.toggle('up',U.state=='available');
+ const st=$('#vst');if(!st)return;
+ const h=U.last?U.last.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'}):'';
+ const M={preview:'Aperçu : les mises à jour fonctionnent dans l’application installée depuis son adresse.',checking:'Recherche de mise à jour…',uptodate:`Ton application est à jour (vérifié à ${h}).`,available:`Version ${U.remote?U.remote.version:''} disponible.`,offline:'Pas de connexion : vérification impossible pour l’instant. L’application fonctionne hors ligne.'};
+ st.textContent=M[U.state]||'';st.className=U.state=='available'?'ko':U.state=='uptodate'?'ok':'';
+ const g=$('#vgo');if(g)g.hidden=U.state!='available';
+ const ins=$('#vins');if(ins)ins.hidden=!U.inst;
+ txt($('#vinst'),installed()?'L’application est installée sur cet appareil.':HOSTED?'Elle n’est pas encore installée sur cet appareil.':'Adresse de l’application : '+URL_APP);
+}
+async function check(){
+ if(!HOSTED){paint();return}
+ U.state='checking';paint();
+ try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;const j=await r.json();U.remote=j;U.last=new Date();
+  if(newer(j.version,APP.v)){U.state='available';if(U.reg)U.reg.update().catch(()=>{});banner(j)}else U.state='uptodate';
+ }catch(e){U.state='offline'}
+ paint();
+}
+function banner(j,force){
+ let skip=null;try{skip=sessionStorage.getItem('gpd-later')}catch(e){}
+ if(skip==j.version&&!force)return;
+ txt($('#updT'),'Mise à jour disponible');txt($('#updS'),'Version '+j.version+(j.date?' · '+j.date:''));
+ $('#updN').innerHTML='';(j.notes||[]).slice(0,4).forEach(n=>{const li=document.createElement('li');li.textContent=n;$('#updN').appendChild(li)});
+ $('#upd').hidden=false;
+}
+function hardReload(){Promise.all([caches.keys().then(k=>Promise.all(k.map(x=>caches.delete(x)))),U.reg?U.reg.unregister():0]).catch(()=>{}).then(()=>location.reload())}
+async function apply(){
+ const b=$('#updG');b.disabled=true;b.textContent='Installation…';U.applying=true;
+ const vg=$('#vgo');if(vg){vg.disabled=true;vg.textContent='Installation…'}
+ const go=w=>w.postMessage('skip');
+ if(!U.reg)return hardReload();
+ if(U.reg.waiting)return go(U.reg.waiting);
+ try{await U.reg.update()}catch(e){}
+ if(U.reg.waiting)return go(U.reg.waiting);
+ const w=U.reg.installing;
+ if(w){w.addEventListener('statechange',()=>{if(w.state=='installed')go(w)});setTimeout(hardReload,20000)}else hardReload();
+}
+$('#updG').onclick=apply;
+$('#updL').onclick=()=>{$('#upd').hidden=true;try{sessionStorage.setItem('gpd-later',U.remote?U.remote.version:'')}catch(e){}};
+$('#wnOk').onclick=()=>{$('#wn').hidden=true};
+function vpage(){
+ main.innerHTML=`<div class="mh"><h1>Mises à jour</h1></div>
+ <div class="two"><div class="panel">
+  <div class="appid"><img src="icons/icon-192.png" alt="" width="64" height="64"><div><b>La gestion de projet démystifiée</b><span class="note">Version ${APP.v} · ${APP.d}</span></div></div>
+  <p id="vst" style="margin:16px 0 12px"></p>
+  <p class="row"><button class="btn alt" id="vchk">Rechercher une mise à jour</button><button class="btn" id="vgo" hidden>Mettre à jour</button></p>
+  <p class="note" style="margin:0">L’application vérifie toute seule à chaque ouverture. Quand une nouvelle version est publiée, un bandeau propose de l’installer, avec la liste des nouveautés. Ta progression est conservée.</p>
+ </div><div class="panel"><h3>Installer l’application</h3><p id="vinst" class="note"></p>
+  <ul class="links"><li><b>iPhone, iPad</b><span>Ouvre l’adresse dans Safari → bouton Partager → « Sur l’écran d’accueil ».</span></li><li><b>PC, Mac</b><span>Edge ou Chrome → icône « Installer » dans la barre d’adresse, ou menu → Applications → Installer.</span></li><li><b>Android</b><span>Chrome → menu → « Installer l’application ».</span></li></ul>
+  <p class="row" style="margin:0"><button class="btn" id="vins" hidden>Installer maintenant</button></p>
+ </div></div>
+ <h2 style="margin-top:30px">Historique des versions</h2>
+ <ul class="tl">${LOG.map(x=>`<li><span class="d">${x.v}</span><div><b>${x.d}</b>${x.n.map(n=>`<p>${n}</p>`).join('')}</div></li>`).join('')}</ul>`;
+ $('#vchk').onclick=()=>{check().then(()=>{if(U.state=='available'&&U.remote)banner(U.remote,true)})};
+ $('#vgo').onclick=apply;
+ $('#vins').onclick=async()=>{if(!U.inst)return;U.inst.prompt();try{await U.inst.userChoice}catch(e){}U.inst=null;paint()};
+ paint();
+}
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();U.inst=e;paint()});
+addEventListener('appinstalled',()=>{U.inst=null;paint()});
+if(HOSTED&&'serviceWorker' in navigator){
+ navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>{U.reg=r}).catch(()=>{}).then(check);
+ navigator.serviceWorker.addEventListener('controllerchange',()=>{if(U.applying){U.applying=false;location.reload()}});
+}else check();
+let lastChk=Date.now();
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState=='visible'&&Date.now()-lastChk>5*60e3){lastChk=Date.now();check()}});
+setInterval(()=>{lastChk=Date.now();check()},30*60e3);
+/* quoi de neuf, une fois après une mise à jour */
+try{const seen=localStorage.getItem('gpd-version');if(seen&&newer(APP.v,seen)){const cur=LOG[0];txt($('#wnV'),'Version '+cur.v+' · '+cur.d);$('#wnN').innerHTML=cur.n.map(n=>`<li>${n}</li>`).join('');$('#wn').hidden=false}localStorage.setItem('gpd-version',APP.v)}catch(e){}
+route();
+}
+</script>
+</body>
+</html>

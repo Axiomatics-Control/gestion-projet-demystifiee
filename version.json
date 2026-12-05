@@ -1,0 +1,9 @@
+{
+  "version": "1.0.0",
+  "date": "5 décembre 2026",
+  "notes": [
+    "Première version : modules 1 à 3 (découper, estimer, planifier).",
+    "Calculateur d’estimation, simulateur de chemin critique, exercices corrigés, fiches récap.",
+    "Application installable, utilisable hors ligne, avec mises à jour comme sur l’App Store."
+  ]
+}
