@@ -1,7 +1,8 @@
 {
-  "version": "1.1.1",
+  "version": "1.1.2",
   "date": "5 décembre 2026",
   "notes": [
-    "Bouton « Installer » corrigé : il installe l’appli quand le navigateur le permet, sinon il affiche la marche à suivre pour ton navigateur."
+    "Installation : bouton « Installer » en haut de l’écran ; il ouvre directement la fenêtre d’installation d’Edge ou de Chrome.",
+    "Depuis le navigateur de l’app Claude : bouton « Ouvrir dans Edge » pour installer en un clic."
   ]
 }
