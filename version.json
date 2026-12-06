@@ -1,9 +1,7 @@
 {
-  "version": "1.2.3",
+  "version": "1.2.4",
   "date": "6 décembre 2026",
   "notes": [
-    "Module 3 : nouvelle étape « Les chaînes ». Le chemin critique expliqué comme une course de relais, avec la méthode en 3 gestes : repérer les chaînes, additionner les durées, prendre la plus grosse somme.",
-    "Exercice : additionne toi-même les chaînes de la FAT, puis vois la course dessinée.",
-    "« Le chemin le plus long » remplacé partout par « la chaîne la plus longue », avec les additions écrites."
+    "Correction d’affichage : les titres longs des listes passent à la ligne au lieu de chevaucher le texte (modules 3, 4 et 6, sur tablette et ordinateur)."
   ]
 }

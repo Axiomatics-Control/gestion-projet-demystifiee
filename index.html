@@ -65,7 +65,7 @@ button,input,select{font:inherit;color:inherit}
 .nav a:focus-visible{outline:3px solid #fff;outline-offset:-3px}
 </style>
 <header class="top">
-  <div class="brand"><b>La gestion de projet démystifiée</b><span>Projet EIA, du CAPEX à la réception</span><span class="acts"><button class="ver get" id="ichip" hidden>Installer</button><a class="ver" href="#mises-a-jour" id="chip">v1.2.3</a></span></div>
+  <div class="brand"><b>La gestion de projet démystifiée</b><span>Projet EIA, du CAPEX à la réception</span><span class="acts"><button class="ver get" id="ichip" hidden>Installer</button><a class="ver" href="#mises-a-jour" id="chip">v1.2.4</a></span></div>
   <nav class="nav" id="nav"></nav>
 </header>
 
@@ -205,7 +205,7 @@ summary{cursor:pointer;font-weight:600;min-height:36px;display:flex;align-items:
 .dur{width:4.5em;min-height:36px;padding:4px 8px;border-radius:8px;border:1.5px solid var(--ln);background:var(--bg);font-size:16px;text-align:right}
 .tl{list-style:none;padding:0;margin:14px 0}
 .tl li{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:14px;padding:12px 0;border-bottom:1px solid var(--ln)}
-.tl .d{font-weight:800;font-size:19px;letter-spacing:-.01em;white-space:nowrap}
+.tl .d{font-weight:800;font-size:19px;letter-spacing:-.01em;line-height:1.25}
 .tl li.hot .d{color:var(--cr)}
 .tl p{margin:2px 0 0;font-size:15px;color:var(--mut)}
 @media(max-width:480px){.tl li{grid-template-columns:minmax(0,1fr);gap:2px}}
@@ -214,8 +214,8 @@ summary{cursor:pointer;font-weight:600;min-height:36px;display:flex;align-items:
 .fiche ul{margin:0;padding-left:20px}
 .fiche li{margin:6px 0}
 .links{list-style:none;padding:0;margin:10px 0}
-.links li{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:12px;padding:10px 0;border-bottom:1px solid var(--ln)}
-.links b{white-space:nowrap}
+.links li{display:grid;grid-template-columns:11em minmax(0,1fr);gap:12px;padding:10px 0;border-bottom:1px solid var(--ln)}
+.links b{white-space:normal;overflow-wrap:break-word}
 @media(max-width:480px){.links li{grid-template-columns:minmax(0,1fr);gap:2px}}
 .ex{border:2px solid var(--em);border-radius:14px;padding:16px;margin:16px 0}
 .ex input[type=number]{width:6em;min-height:42px;padding:6px 10px;border-radius:8px;border:1.5px solid var(--ln);background:var(--bg);font-size:16px;text-align:right}
@@ -333,8 +333,9 @@ let P={seen:{},done:{},cur:{}};
 try{const s=JSON.parse(localStorage.getItem('gpd-v1')||'null');if(s)P=Object.assign(P,s)}catch(e){}
 const save=()=>{try{localStorage.setItem('gpd-v1',JSON.stringify(P))}catch(e){}};
 const main=$('#main');
-const APP={v:'1.2.3',d:'6 décembre 2026'};
+const APP={v:'1.2.4',d:'6 décembre 2026'};
 const LOG=[
+{v:'1.2.4',d:'6 décembre 2026',n:['Correction d’affichage : les titres longs des listes passent à la ligne au lieu de chevaucher le texte (modules 3, 4 et 6, sur tablette et ordinateur).']},
 {v:'1.2.3',d:'6 décembre 2026',n:['Module 3 : nouvelle étape « Les chaînes ». Le chemin critique expliqué comme une course de relais, avec la méthode en 3 gestes : repérer les chaînes, additionner les durées, prendre la plus grosse somme.','Exercice : additionne toi-même les chaînes de la FAT, puis vois la course dessinée.','« Le chemin le plus long » remplacé partout par « la chaîne la plus longue », avec les additions écrites.']},
 {v:'1.2.2',d:'6 décembre 2026',n:['Module 3 « Lire un planning » : les couleurs rouge et vert sont maintenant sur le dessin et expliquées.','« Le plus long » : trois situations commentées pas à pas (normal, retard des schémas, retard des variateurs), puis à toi de jouer.','« La marge » : calcul expliqué tâche par tâche, avec deux questions pour vérifier.','« Les jalons » et « L’arrêt au jour » : pour chaque date, ce que c’est, pourquoi ce jour-là, ce qu’on vérifie et quoi faire si c’est non.']},
 {v:'1.2.1',d:'5 décembre 2026',n:['Module 3 Planifier réécrit pour débutants : on apprend d’abord avec un repas à préparer, puis on passe au projet.','Nouvelles étapes : planifier à rebours, les tâches qui s’attendent, lire un planning en barres, le chemin le plus long, la marge.','Petit simulateur pour voir le chemin critique changer, et un lexique du planning dans la fiche récap.']},
