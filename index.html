@@ -798,7 +798,7 @@ const DOCS=[
  [['planning-arret.xlsx','Planning de l’arrêt au jour','À cocher chaque soir.'],['cahier-recette.xlsx','Cahier de recette (SAT)','Le même modèle, pour les essais sur site.'],['compte-rendu-reunion.docx','Compte rendu du point chantier','Pour le point de 7 h 45 et la liste d’actions.'],['suivi-reserves.xlsx','Suivi des réserves','À ouvrir dès les essais sur site.']],
  [['pv-reception.docx','PV de réception','Décision, liste des réserves, signatures.'],['suivi-reserves.xlsx','Suivi des réserves','Qui corrige, pour quand, retard signalé automatiquement.'],['retour-experience.docx','Retour d’expérience','Chiffres réels, ce qui a marché, ce qu’on change.']]
 ];
-const docList=list=>`<div class="docs">${list.map(([f,t,d])=>{const x=f.endsWith('.xlsx');return `<a class="doc" href="${HOSTED?'':URL_APP}modeles/${f}" download="${f}"${HOSTED?'':' target="_blank" rel="noopener"'}><span class="dk ${x?'dx':'dw'}">${x?'Excel':'Word'}</span><span><b>${t}</b><small>${d}</small></span></a>`}).join('')}</div>`;
+const docList=list=>`<div class="docs">${list.map(([f,t,d])=>{const x=f.endsWith('.xlsx');return `<a class="doc" href="${HOSTED?'':URL_APP}modeles/${f}"${HOSTED?` download="${f}"`:' target="_blank" rel="noopener"'}><span class="dk ${x?'dx':'dw'}">${x?'Excel':'Word'}</span><span><b>${t}</b><small>${d}</small></span></a>`}).join('')}</div>`;
 
 /* ---------- GUIDE DU CHEF DE PROJET ---------- */
 const GP=[
