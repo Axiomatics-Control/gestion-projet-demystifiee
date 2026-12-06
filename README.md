@@ -41,7 +41,7 @@ Le script met à jour `index.html` (version + historique), `sw.js` (cache) et `v
 | 5. Budget CAPEX | disponible |
 | 6. Suivre le réel | disponible |
 | 7. Risques et modifications | disponible |
-| 8. Piloter et clôturer | à venir |
+| 8. Piloter et clôturer | disponible |
 
 Ratios et taux horaires : ordres de grandeur pédagogiques, à recaler sur son propre historique.
 Police Schibsted Grotesk sous licence SIL OFL (`fonts/OFL.txt`).

@@ -65,7 +65,7 @@ button,input,select{font:inherit;color:inherit}
 .nav a:focus-visible{outline:3px solid #fff;outline-offset:-3px}
 </style>
 <header class="top">
-  <div class="brand"><b>La gestion de projet démystifiée</b><span>Projet EIA, du CAPEX à la réception</span><span class="acts"><button class="ver get" id="ichip" hidden>Installer</button><a class="ver" href="#mises-a-jour" id="chip">v1.2.4</a></span></div>
+  <div class="brand"><b>La gestion de projet démystifiée</b><span>Projet EIA, du CAPEX à la réception</span><span class="acts"><button class="ver get" id="ichip" hidden>Installer</button><a class="ver" href="#mises-a-jour" id="chip">v1.3.0</a></span></div>
   <nav class="nav" id="nav"></nav>
 </header>
 
@@ -286,6 +286,25 @@ tr.hotr td{background:var(--pk)}
 .trk .f{position:absolute;top:13px;height:4px;border-radius:2px;background:var(--em);opacity:.3}
 .trk .fin{position:absolute;top:-4px;bottom:-4px;width:3px;background:var(--ink)}
 @media(max-width:600px){.chn .cl{flex-basis:100%}.ln{grid-template-columns:minmax(0,1fr);gap:2px}}
+:root{--or:light-dark(#ffe0a8,#4a3510)}
+.card.mt h3{font-size:20px}
+.card.mV{background:var(--emf)}.card.mO{background:var(--or)}.card.mR{background:color-mix(in srgb,var(--cr) 28%,var(--bg))}
+.rf label{display:block;font-weight:600;font-size:14.5px;margin:10px 0 4px}
+.rf input,.rf select,.rf textarea{width:100%;font-size:16px;padding:8px 10px;border-radius:8px;border:1.5px solid var(--ln);background:var(--bg);font-family:inherit;min-height:42px}
+.rf textarea{min-height:88px;resize:vertical;line-height:1.4}
+.rf .row3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.rp{background:var(--bg);border:1.5px solid var(--ink);border-radius:12px;padding:18px;font-size:15px}
+.rph{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 12px;border-bottom:2px solid var(--ink);padding-bottom:8px;margin-bottom:10px}
+.rpp{font-size:17px;font-weight:700;margin:0 0 10px;line-height:1.35}
+.rpm{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.pill{border-radius:20px;padding:4px 12px;font-size:14px;white-space:nowrap}
+.pV{background:var(--emf)}.pO{background:var(--or)}.pR{background:var(--cr);color:#fff}
+.rpc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(max-width:480px){.rpc{grid-template-columns:minmax(0,1fr)}}
+.rp h4{margin:0 0 4px;font-size:14px;color:var(--mut)}
+.rp ul,.rp ol{margin:0 0 10px;padding-left:20px}
+.rpd{background:var(--pk);border-radius:8px;padding:10px 12px;margin-top:6px}
+.rpd ol{margin:0}
 .chain{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:14px 0}
 .chain span{background:var(--emf);border-radius:10px;padding:8px 14px;font-weight:600}
 .chain i{font-style:normal;color:var(--mut);font-size:20px}
@@ -333,8 +352,9 @@ let P={seen:{},done:{},cur:{}};
 try{const s=JSON.parse(localStorage.getItem('gpd-v1')||'null');if(s)P=Object.assign(P,s)}catch(e){}
 const save=()=>{try{localStorage.setItem('gpd-v1',JSON.stringify(P))}catch(e){}};
 const main=$('#main');
-const APP={v:'1.2.4',d:'6 décembre 2026'};
+const APP={v:'1.3.0',d:'6 décembre 2026'};
 const LOG=[
+{v:'1.3.0',d:'6 décembre 2026',n:['Module 8 Piloter et clôturer : réunion de suivi et liste d’actions, météo du projet (vert, orange, rouge), rapport de comité d’une page à remplir et copier.','Essais FAT et SAT, réception et réserves, check-list de clôture, retour d’expérience.','Le programme est complet : les 8 modules sont disponibles.']},
 {v:'1.2.4',d:'6 décembre 2026',n:['Correction d’affichage : les titres longs des listes passent à la ligne au lieu de chevaucher le texte (modules 3, 4 et 6, sur tablette et ordinateur).']},
 {v:'1.2.3',d:'6 décembre 2026',n:['Module 3 : nouvelle étape « Les chaînes ». Le chemin critique expliqué comme une course de relais, avec la méthode en 3 gestes : repérer les chaînes, additionner les durées, prendre la plus grosse somme.','Exercice : additionne toi-même les chaînes de la FAT, puis vois la course dessinée.','« Le chemin le plus long » remplacé partout par « la chaîne la plus longue », avec les additions écrites.']},
 {v:'1.2.2',d:'6 décembre 2026',n:['Module 3 « Lire un planning » : les couleurs rouge et vert sont maintenant sur le dessin et expliquées.','« Le plus long » : trois situations commentées pas à pas (normal, retard des schémas, retard des variateurs), puis à toi de jouer.','« La marge » : calcul expliqué tâche par tâche, avec deux questions pour vérifier.','« Les jalons » et « L’arrêt au jour » : pour chaque date, ce que c’est, pourquoi ce jour-là, ce qu’on vérifie et quoi faire si c’est non.']},
@@ -570,6 +590,37 @@ const Q7=[
  {q:'En réunion de chantier, la production demande d’ajouter un comptage de bouchons sur l’IHM. L’intégrateur : « pas de souci, c’est rapide ». Que fais-tu ?',o:[['Tu dis oui : c’est rapide et la production sera contente.',0,'Dix demandes « rapides » font 3 semaines et un avenant à la fin. Et personne ne saura plus qui a décidé quoi.'],['Fiche de modification : chiffrage écrit (heures, délai), impact sur la FAT, décision par le responsable du périmètre. Pas de travaux avant l’ordre écrit.',1,'Si c’est vraiment rapide, la fiche le sera aussi. Et elle te protège le jour où l’intégrateur présente sa facture d’avenants.'],['Tu refuses : les spécifications sont gelées.',0,'Le gel ne veut pas dire « tout refuser » : il veut dire « tout décider en connaissant le prix ».']]},
  {q:'Le risque R1 se réalise : les variateurs auront 3 semaines de retard. Sur quel budget payes-tu la location de variateurs de dépannage ?',o:[['Sur les aléas.',0,'Les aléas couvrent l’imprécision des estimations, pas les risques identifiés.'],['Sur la provision pour risques : c’est exactement pour R1 qu’elle a été constituée.',1,'Et tu mets à jour le registre : R1 passe de « risque » à « réalisé », avec son coût réel.'],['Sur un avenant de l’intégrateur.',0,'Le retard vient du fournisseur de variateurs, pas de l’intégrateur : il n’a pas à le payer.']]}
 ];
+
+
+/* ---------- MODULE 8 DATA ---------- */
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const Q8A=[{q:'En réunion, laquelle de ces phrases est une vraie action ?',o:[['« On va regarder le problème des variateurs. »',0,'Qui ? Quand ? Pour obtenir quoi ? Personne ne se sentira chargé de rien, et la semaine prochaine on en reparlera.'],['« Toi : appeler le fournisseur de variateurs et obtenir une date de livraison écrite, avant jeudi 10 juin. »',1,'Un nom, un verbe, un résultat qu’on peut vérifier, une date. La semaine suivante, on saura si c’est fait ou non.'],['« Il faudrait que quelqu’un relance pour les variateurs. »',0,'« Quelqu’un », c’est personne.']]}];
+const Q8B=[
+ {q:'Les schémas ont 2 semaines de retard, mais il leur reste 8 semaines de marge.',o:[['Vert',1,'Le retard tient dans la marge : la date de fin ne bouge pas. Tu surveilles, tu n’as besoin de personne.'],['Orange',0,'Rien n’est menacé : la marge absorbe le retard. Annoncer orange inquiéterait pour rien.'],['Rouge',0,'Rouge veut dire « j’ai besoin d’une décision ». Ici, il n’y a rien à décider.']]},
+ {q:'Les variateurs arriveront avec 2 semaines de retard. Tu as déjà réservé des variateurs de location, payés par la provision pour risques.',o:[['Vert',0,'Il y a un vrai problème, même s’il est sous contrôle : la direction doit le savoir.'],['Orange',1,'Un problème réel, mais tu as la solution et les moyens. Tu informes, tu ne demandes rien.'],['Rouge',0,'Tu n’as pas besoin de la direction : la solution est déjà financée.']]},
+ {q:'Au rythme actuel, le programme finira en semaine 29 : la livraison déborde d’une semaine sur l’arrêt. Il faut payer un renfort ou décaler l’arrêt.',o:[['Vert',0,'L’arrêt est menacé : c’est tout sauf vert.'],['Orange',0,'Tu ne peux pas régler ça seul : il faut de l’argent ou changer la date d’arrêt.'],['Rouge',1,'Rouge = « j’ai besoin de vous pour décider ». Tu viens avec les options chiffrées : renfort à 6 k€, ou arrêt décalé.']]}
+];
+const Q8C=[
+ {q:'Une vue de l’IHM affiche « Etiqueteuse » sans accent.',o:[['Réserve : on réceptionne quand même',1,'Gênant, mais la ligne produit normalement. On le note, avec une date de correction.'],['Bloquant : on ne réceptionne pas',0,'Refuser une ligne qui produit pour un accent ? Une réserve suffit.']]},
+ {q:'L’arrêt d’urgence du convoyeur 2 ne coupe pas son variateur.',o:[['Réserve : on réceptionne quand même',0,'Jamais : c’est la sécurité des opérateurs. La ligne ne produit pas tant que ce n’est pas corrigé et testé.'],['Bloquant : on ne réceptionne pas',1,'Un défaut de sécurité bloque tout, sans discussion.']]},
+ {q:'Le dossier final (schémas à jour, programme sauvegardé, notices) n’est pas encore livré.',o:[['Réserve : on réceptionne quand même',1,'On réceptionne avec la réserve « dossier à remettre sous 30 jours ». Et on garde le dernier paiement tant qu’il n’est pas là.'],['Bloquant : on ne réceptionne pas',0,'La ligne produit en sécurité : une réserve avec une date suffit, à condition de la suivre.']]},
+ {q:'La ligne plafonne à 80 % de la cadence prévue dans l’analyse fonctionnelle.',o:[['Réserve : on réceptionne quand même',0,'Réceptionner, c’est accepter que la ligne fait ce qui a été acheté. Ce n’est pas le cas.'],['Bloquant : on ne réceptionne pas',1,'La performance promise n’est pas atteinte. On ne réceptionne pas tant que la cadence n’est pas démontrée.']]}
+];
+const CL8=[
+ ['PV de réception signé','Le document qui dit « l’usine accepte l’installation ». C’est souvent lui qui fait démarrer la garantie.'],
+ ['Réserves levées','Chaque petit défaut noté à la réception est corrigé, vérifié, et la ligne de la liste est signée.'],
+ ['Dossier final livré','Les schémas « tels que construits », le programme final sauvegardé, les notices. C’est ce que la maintenance ouvrira à 3 h du matin.'],
+ ['Formation faite','Opérateurs et maintenance formés, feuilles de présence signées.'],
+ ['Pièces de rechange en magasin','Reçues, rangées et enregistrées dans la gestion de maintenance.'],
+ ['Ancien matériel traité','Ancienne armoire démontée et recyclée, ou gardée en secours : décision écrite.'],
+ ['Factures payées, commandes soldées','Plus rien ne reste ouvert chez les fournisseurs.'],
+ ['CAPEX clôturé','Le reste du budget est rendu à l’entreprise. On ne garde pas de « cagnotte » pour plus tard.'],
+ ['Retour d’expérience fait','Une heure avec toute l’équipe, et les chiffres réels archivés pour le prochain projet.']
+];
+let CK8=CL8.map(()=>false);
+const RP8={per:'Comité du 30 juin 2027',ph:'Prêts pour l’arrêt du 2 août, à condition de valider aujourd’hui un renfort sur l’IHM.',md:'O',mc:'O',mq:'V',fait:'Schémas validés\nVariateurs et automate livrés\nCâblage des armoires démarré',ven:'FAT : vendredi 16 juillet\nGo / no-go : vendredi 30 juillet\nDébut de l’arrêt : lundi 2 août',dec:'Valider un 2e automaticien pour l’IHM : 6 k€, pris sur la réserve non affectée\nContrôle vision de l’étiqueteuse (18 k€) : le reporter après l’arrêt'};
+let V8=Object.assign({},RP8);
+const MET8={V:['Vert','dans le plan'],O:['Orange','je gère, je vous informe'],R:['Rouge','j’ai besoin d’une décision']};
 
 /* ---------- RENDER HELPERS ---------- */
 const months=W=>{let h='';for(let m=0;m<12;m++){const w=(new Date(2027,m,1)-D0)/864e5/7;if(w>=0&&w<W-1){const d=new Date(2027,m,1);h+=`<span class="ml" style="left:${w/W*100}%"><span class="l">${d.toLocaleDateString('fr-FR',{month:'short'})}</span><span class="s">${d.toLocaleDateString('fr-FR',{month:'narrow'})}</span></span>`}}return h};
@@ -1161,7 +1212,128 @@ const MODS=[
   'Après le gel des spécifications, toute demande passe par une fiche de modification : impact coût, délai, risque, puis décision écrite par le bon A.',
   'Pas de travaux sans ordre écrit : les dépassements naissent surtout des petites modifications acceptées oralement.'])}
 ]},
-{id:'m8',n:8,t:'Piloter et clôturer',sub:'Reporting, réception',goal:['Animer une réunion de suivi utile en 30 minutes','Faire un rapport de comité de pilotage en une page','Conduire FAT, SAT, réserves, PV de réception et retour d’expérience'],tool:'Modèle de rapport une page'}
+{id:'m8',n:8,t:'Piloter et clôturer',sub:'Suivi, comité, réception',ready:1,steps:[
+ {k:'C’est quoi ?',h:'Piloter, c’est conduire avec un GPS',b:`
+ <p>Quand tu conduis avec un GPS, tu fais trois choses : tu regardes la route <b>souvent</b>, tu jettes un œil au tableau de bord, et si tu vas être en retard, tu <b>préviens avant</b> d’arriver. À la fin, tu rends la voiture propre, le plein fait.</p>
+ <p>Piloter un projet, c’est pareil, avec trois rendez-vous :</p>
+ <div class="cards">
+ <div class="card"><h3>Chaque semaine</h3><p>La <b>réunion de suivi</b> : 30 minutes avec l’équipe pour voir où on en est et décider qui fait quoi.</p></div>
+ <div class="card"><h3>Chaque mois</h3><p>Le <b>comité de pilotage</b> : la direction lit un rapport d’une page et prend les décisions que toi seul ne peux pas prendre.</p></div>
+ <div class="card"><h3>À la fin</h3><p>La <b>réception</b> et la <b>clôture</b> : on vérifie, on signe, on range, et on note ce qu’on a appris.</p></div>
+ </div>
+ <div class="key"><b>Le but du pilotage n’est pas de faire des réunions.</b>C’est de voir les problèmes assez tôt pour avoir encore le temps de les corriger.</div>`},
+ {k:'La réunion',h:'La réunion de suivi : 30 minutes, 5 points',b:`
+ <p>Chaque semaine, <b>même jour, même heure</b>, avec l’intégrateur et les personnes de l’usine concernées. Toujours le même déroulé :</p>
+ <ul class="links">
+ <li><b>1. Sécurité</b><span>Un incident, un presque-accident ? On commence toujours par là.</span></li>
+ <li><b>2. Les actions</b><span>On relit la liste de la semaine dernière : fait ou pas fait ? Si non, pourquoi, et nouvelle date.</span></li>
+ <li><b>3. Le planning</b><span>Les jalons des 4 prochaines semaines : on est prêts ou pas ?</span></li>
+ <li><b>4. Les problèmes</b><span>Ce qui bloque. On décide en séance, ou on note qui doit décider.</span></li>
+ <li><b>5. Les nouvelles actions</b><span>Pour chacune : qui, quoi, pour quand.</span></li>
+ </ul>
+ <p>Le seul document qui compte : <b>la liste des actions</b>.</p>
+ <div class="tbl"><table class="stack"><thead><tr><th>N°</th><th>Action</th><th>Qui</th><th>Pour quand</th><th>État</th></tr></thead><tbody>
+ ${[['12','Obtenir la date de livraison écrite des variateurs','Toi','jeu. 10 juin','Fait'],['13','Envoyer les vues IHM 9 à 14 pour validation','Intégrateur','ven. 11 juin','En cours'],['14','Réserver 2 électriciens usine du 2 au 20 août','Resp. maintenance','ven. 11 juin','En retard'],['15','Planifier la formation des opérateurs','Resp. production','ven. 18 juin','À faire']].map(x=>`<tr><td data-l="N°">${x[0]}</td><td data-l="Action">${x[1]}</td><td data-l="Qui">${x[2]}</td><td data-l="Pour quand" style="white-space:nowrap">${x[3]}</td><td data-l="État" class="${x[4]=='En retard'?'ko':x[4]=='Fait'?'ok':''}">${x[4]}</td></tr>`).join('')}
+ </tbody></table></div>
+ <div class="key"><b>Une réunion sans liste d’actions, c’est une discussion.</b>On en sort content, et rien ne bouge.</div>
+ ${quiz('q8a',Q8A)}`,init:r=>quizInit(r,'q8a',Q8A,'m8')},
+ {k:'La météo',h:'La météo du projet : vert, orange, rouge',b:`
+ <p>Ta direction n’a pas le temps de tout lire. Pour chaque grand sujet (délai, coût, qualité), tu donnes une couleur. Elle répond à <b>une seule question</b> : <b>« Est-ce que tu as besoin de nous ? »</b></p>
+ <div class="cards">
+ <div class="card mt mV"><h3>Vert</h3><p>Tout est dans le plan. Même un petit retard, s’il tient dans la marge. Rien à demander.</p></div>
+ <div class="card mt mO"><h3>Orange</h3><p>Un vrai problème, mais j’ai la solution et les moyens. Je vous informe, je ne vous demande rien.</p></div>
+ <div class="card mt mR"><h3>Rouge</h3><p>Je ne peux pas régler ça seul : j’ai besoin d’une décision, d’argent ou d’un arbitrage. Je viens avec des options.</p></div>
+ </div>
+ <div class="key"><b>La couleur ne dit pas « à quel point je suis inquiet ».</b>Elle dit « qu’attendez-vous de la direction ? ». Un chef de projet qui reste au vert jusqu’à la veille de la catastrophe perd la confiance pour toujours.</div>
+ <p>Pour le délai et le coût, tu peux t’appuyer sur les indices du module 6 : au-dessus de 0,95, vert ; de 0,85 à 0,95, orange ; en dessous, rouge.</p>
+ <h3 style="margin-top:16px">À toi : quelle couleur annonces-tu ?</h3>
+ ${quiz('q8b',Q8B)}`,init:r=>quizInit(r,'q8b',Q8B,'m8')},
+ {k:'Le rapport',h:'Le rapport de comité : une seule page',b:`
+ <p>Chaque mois, la direction reçoit <b>une page</b>, pas plus. Elle doit pouvoir la lire en 2 minutes et savoir quoi décider. Cinq blocs, toujours dans le même ordre :</p>
+ <ul class="links"><li><b>1. En une phrase</b><span>Où on en est, et ce qu’on attend.</span></li><li><b>2. La météo</b><span>Délai, coût, qualité.</span></li><li><b>3. Fait / à venir</b><span>Trois lignes de chaque côté, pas plus.</span></li><li><b>4. Le budget</b><span>Engagé, coût final prévu, CAPEX (module 5).</span></li><li><b>5. Les décisions</b><span>Ce que tu demandes, avec le prix. C’est le bloc le plus important.</span></li></ul>
+ <p>Ci-dessous, le rapport de fin juin du projet. <b>Modifie les champs à gauche</b> : la page se met à jour à droite. Tu peux la copier pour t’en servir de modèle.</p>
+ <div class="two"><div class="panel rf">
+ <label for="f8per">Comité</label><input id="f8per" data-f="per">
+ <label for="f8ph">En une phrase</label><textarea id="f8ph" data-f="ph" style="min-height:64px"></textarea>
+ <div class="row3">${[['md','Délai'],['mc','Coût'],['mq','Qualité']].map(([k,l])=>`<div><label for="f8${k}">${l}</label><select id="f8${k}" data-f="${k}">${Object.entries(MET8).map(([c,v])=>`<option value="${c}">${v[0]}</option>`).join('')}</select></div>`).join('')}</div>
+ <label for="f8fait">Fait ce mois-ci (une ligne par point)</label><textarea id="f8fait" data-f="fait"></textarea>
+ <label for="f8ven">À venir</label><textarea id="f8ven" data-f="ven"></textarea>
+ <label for="f8dec">Décisions demandées</label><textarea id="f8dec" data-f="dec"></textarea>
+ <p class="row" style="margin-top:12px"><button class="btn" id="c8">Copier le rapport</button><button class="btn alt" id="x8">Revenir à l’exemple</button><span class="note" id="c8m"></span></p>
+ </div><div id="pv8"></div></div>
+ <div class="key"><b>Le test du rapport :</b>si le lecteur ne lit que la première phrase et les décisions, il doit savoir exactement quoi faire.</div>`,init:r=>{
+  const lines=t=>String(t).split('\n').map(x=>x.trim()).filter(Boolean);
+  const draw=()=>{const ul=t=>lines(t).map(x=>`<li>${esc(x)}</li>`).join('');
+   $('#pv8',r).innerHTML=`<div class="rp"><div class="rph"><b>Retrofit ligne L3 · Rapport de comité</b><span>${esc(V8.per)}</span></div>
+   <p class="rpp">${esc(V8.ph)}</p>
+   <div class="rpm">${[['Délai',V8.md],['Coût',V8.mc],['Qualité',V8.mq]].map(([n,c])=>`<span class="pill p${c}"><b>${n}</b> · ${MET8[c][0]}</span>`).join('')}</div>
+   <div class="rpc"><div><h4>Fait ce mois-ci</h4><ul>${ul(V8.fait)}</ul></div><div><h4>À venir</h4><ul>${ul(V8.ven)}</ul></div></div>
+   <h4>Budget</h4><p style="margin:0 0 10px">CAPEX 420 k€ · engagé 282 k€ · coût final prévu 358 k€, plus 40 k€ de provision pour risques · aléas consommés : 98 %</p>
+   <div class="rpd"><h4>Décisions attendues aujourd’hui</h4><ol>${ul(V8.dec)}</ol></div></div>`};
+  const fill=()=>$$('[data-f]',r).forEach(e=>{e.value=V8[e.dataset.f]});
+  $$('[data-f]',r).forEach(e=>{e.oninput=e.onchange=()=>{V8[e.dataset.f]=e.value;draw()}});
+  $('#x8',r).onclick=()=>{V8=Object.assign({},RP8);fill();draw()};
+  $('#c8',r).onclick=()=>{const T=['RETROFIT LIGNE L3 · RAPPORT DE COMITÉ · '+V8.per,'',V8.ph,'','Météo : délai '+MET8[V8.md][0]+' · coût '+MET8[V8.mc][0]+' · qualité '+MET8[V8.mq][0],'','Fait ce mois-ci :',...lines(V8.fait).map(x=>'• '+x),'','À venir :',...lines(V8.ven).map(x=>'• '+x),'','Budget : CAPEX 420 k€ · engagé 282 k€ · coût final prévu 358 k€ + 40 k€ de provision · aléas consommés 98 %','','Décisions attendues :',...lines(V8.dec).map((x,i)=>(i+1)+'. '+x)].join('\n');
+   const m=$('#c8m',r);try{navigator.clipboard.writeText(T).then(()=>m.textContent='Rapport copié : colle-le dans un mail ou dans Word.',()=>m.textContent='Copie refusée : sélectionne le texte à la main.')}catch(e){m.textContent='Copie refusée : sélectionne le texte à la main.'}};
+  fill();draw();
+ }},
+ {k:'Les essais',h:'Les essais : FAT chez l’intégrateur, SAT chez toi',b:`
+ <p>Quand tu achètes une voiture, tu l’essaies <b>chez le concessionnaire</b> avant de signer, puis tu vérifies tout <b>chez toi</b> une fois livrée. Pour une armoire et un programme, c’est pareil, en deux temps :</p>
+ <div class="cards">
+ <div class="card"><h3>FAT · chez l’intégrateur</h3><p><b>Où :</b> dans son atelier, avant la livraison.<br><b>Quand :</b> mi-juillet, avant l’arrêt.<br><b>Quoi :</b> l’armoire est conforme aux schémas, chaque entrée et sortie est simulée, le programme tourne sur un simulateur de la machine, l’IHM est complète.<br><b>But :</b> trouver les défauts quand ils ne coûtent que des heures.</p></div>
+ <div class="card"><h3>SAT · dans ton usine</h3><p><b>Où :</b> sur la vraie ligne, pendant l’arrêt.<br><b>Quand :</b> semaines 2 et 3 de l’arrêt.<br><b>Quoi :</b> les essais point à point, la marche à vide, puis la marche avec du vrai produit.<br><b>But :</b> prouver que la ligne fait ce qui a été acheté.</p></div>
+ </div>
+ <p>FAT et SAT viennent de l’anglais : essais « en usine » (chez le fabricant) et essais « sur site ».</p>
+ <div class="key"><b>Les essais s’écrivent avant, pas pendant.</b>Pour chaque essai : ce qu’on fait, le résultat attendu, et une case OK ou non OK. On appelle ce document le cahier de recette. Sans lui, chaque essai se discute.</div>
+ <p>À la fin de chaque campagne d’essais, on signe un <b>procès-verbal</b> (PV) : la liste de ce qui a été testé, et de ce qui ne marche pas encore.</p>`},
+ {k:'Les réserves',h:'La réception et les réserves',b:`
+ <p>Quand tu reçois les clés d’une maison neuve, tu fais le tour avec le constructeur. Tu notes les petits défauts : une prise qui ne marche pas, une porte qui frotte. Tu acceptes la maison quand même, mais avec cette liste. Ces défauts s’appellent des <b>réserves</b>, et le constructeur doit les corriger dans un délai fixé.</p>
+ <p>La réception d’une ligne automatisée fonctionne exactement pareil :</p>
+ <ul class="links"><li><b>Réserve</b><span>Un défaut qui n’empêche pas de produire en sécurité. On réceptionne quand même, avec la liste et une date de correction pour chacune.</span></li><li><b>Bloquant</b><span>Un défaut de sécurité, ou une fonction promise qui ne marche pas. On ne réceptionne pas tant que ce n’est pas corrigé.</span></li></ul>
+ <div class="key"><b>Garde un moyen de pression.</b>Le dernier paiement de l’intégrateur (les 10 % prévus à la réception, module 5) n’est versé qu’une fois toutes les réserves levées. Sinon, les petits défauts restent… pour toujours.</div>
+ <h3 style="margin-top:16px">À toi : réserve ou bloquant ?</h3>
+ ${quiz('q8c',Q8C)}`,init:r=>quizInit(r,'q8c',Q8C,'m8')},
+ {k:'Clôturer',h:'Clôturer : la check-list de fin',b:`
+ <p>Un projet n’est pas fini quand la ligne redémarre. Il est fini quand <b>plus rien ne reste ouvert</b>. Coche au fur et à mesure :</p>
+ <div id="k8"></div>
+ <div class="res" id="k8r"></div>
+ <div class="key"><b>Le piège classique :</b>la ligne tourne, tout le monde passe à autre chose, et six mois plus tard la maintenance cherche des schémas à jour qui n’ont jamais été livrés.</div>`,init:r=>{
+  const draw=()=>{const n=CK8.filter(Boolean).length;$('#k8r',r).innerHTML=`<div class="hb"><span>${n} sur ${CL8.length}</span><span class="t"><i style="width:${n/CL8.length*100}%"></i></span><span class="v">${Math.round(n/CL8.length*100)} %</span></div>${n==CL8.length?'<p class="ok">Projet clôturé. Bravo : peu de chefs de projet vont vraiment jusqu’ici.</p>':''}`;if(n==CL8.length){P.done.m8=1;save()}};
+  $('#k8',r).innerHTML=CL8.map((x,i)=>`<label class="chk" for="k8${i}"><input type="checkbox" id="k8${i}"><span><b>${x[0]}</b><br><span class="note">${x[1]}</span></span></label>`).join('');
+  CL8.forEach((x,i)=>{const c=$('#k8'+i,r);c.checked=CK8[i];c.onchange=()=>{CK8[i]=c.checked;draw()}});
+  draw();
+ }},
+ {k:'Le retour d’expérience',h:'Le retour d’expérience : le débrief d’après-match',b:`
+ <p>Après un match, une bonne équipe se réunit pour en parler à froid. Un projet aussi : <b>une heure</b>, deux à quatre semaines après le redémarrage, avec l’intégrateur, la production, la maintenance et la qualité. Trois questions, pas plus :</p>
+ <div class="cards">
+ <div class="card"><h3>Qu’est-ce qui a bien marché ?</h3><p>Exemple : commander les variateurs dès le relevé a sauvé l’arrêt.</p></div>
+ <div class="card"><h3>Qu’est-ce qui a coincé ?</h3><p>Exemple : l’IHM a été sous-estimée de 30 % ; la validation de l’analyse fonctionnelle a pris 2 semaines de trop.</p></div>
+ <div class="card"><h3>Que fait-on autrement ?</h3><p>Exemple : la prochaine fois, une validation de l’analyse fonctionnelle en atelier d’une journée, et 8 h par vue IHM au lieu de 6.</p></div>
+ </div>
+ <div class="key"><b>Garde les chiffres réels.</b>Heures par E/S, heures par folio, heures par vue, délais fournisseurs réels, écart budget. C’est ton historique : au prochain projet, il rendra tes estimations du module 2 bien plus justes. Il vaut de l’or.</div>
+ <p>La règle du retour d’expérience : on cherche <b>ce qui s’est passé</b>, pas <b>qui</b> a fauté. Sinon, la prochaine fois, personne ne dira rien.</p>`},
+ {k:'Fiche récap',h:'Fiche récap du module 8',b:fiche('f8','Module 8 · Piloter et clôturer',[
+  'Piloter = voir les problèmes assez tôt pour avoir le temps de les corriger. Trois rendez-vous : réunion hebdo, comité mensuel, réception finale.',
+  'Réunion de suivi : 30 minutes, même jour, même heure, 5 points : sécurité, actions, planning, problèmes, nouvelles actions.',
+  'Une action = qui, quoi, pour quand. « On va regarder » n’est pas une action.',
+  'Météo : vert = dans le plan ; orange = un problème que je gère ; rouge = j’ai besoin d’une décision. La couleur répond à « avez-vous besoin de nous ? ».',
+  'Rapport de comité : une page, cinq blocs. En une phrase, météo, fait / à venir, budget, décisions. Les décisions sont le bloc le plus important.',
+  'FAT chez l’intégrateur avant livraison, SAT sur site pendant l’arrêt. Les essais s’écrivent avant (cahier de recette) et se signent après (PV).',
+  'Réserve = défaut qui n’empêche pas de produire en sécurité : on réceptionne avec une liste datée. Bloquant = sécurité ou fonction promise absente : on ne réceptionne pas.',
+  'Garder le dernier paiement jusqu’à la levée des réserves.',
+  'Clôturer = plus rien d’ouvert : PV, réserves, dossier final, formation, pièces de rechange, factures, CAPEX rendu, retour d’expérience.',
+  'Retour d’expérience : ce qui a marché, ce qui a coincé, ce qu’on change. Garder les chiffres réels pour les prochaines estimations.'])+`<div style="margin-top:22px"></div>`+fiche('f8l','Petit lexique du pilotage',[
+  '<b>Comité de pilotage</b> : la réunion mensuelle où la direction prend les décisions du projet.',
+  '<b>Météo</b> : une couleur par sujet (délai, coût, qualité) qui dit si la direction doit intervenir.',
+  '<b>Liste des actions</b> : qui fait quoi pour quand ; on la relit à chaque réunion.',
+  '<b>FAT</b> : essais chez l’intégrateur, avant livraison.',
+  '<b>SAT</b> : essais sur site, sur la vraie machine.',
+  '<b>Cahier de recette</b> : la liste des essais écrite à l’avance, avec le résultat attendu de chacun.',
+  '<b>PV</b> : procès-verbal ; le document signé qui acte un résultat.',
+  '<b>Réserve</b> : un défaut noté à la réception, à corriger dans un délai fixé.',
+  '<b>Dossier final</b> (ou DOE) : schémas tels que construits, programme sauvegardé, notices.',
+  '<b>Retour d’expérience</b> : le débrief de fin de projet, pour faire mieux la prochaine fois.'])}
+]}
 ];
 
 /* ---------- VIEWS ---------- */

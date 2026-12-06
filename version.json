@@ -1,7 +1,9 @@
 {
-  "version": "1.2.4",
+  "version": "1.3.0",
   "date": "6 décembre 2026",
   "notes": [
-    "Correction d’affichage : les titres longs des listes passent à la ligne au lieu de chevaucher le texte (modules 3, 4 et 6, sur tablette et ordinateur)."
+    "Module 8 Piloter et clôturer : réunion de suivi et liste d’actions, météo du projet (vert, orange, rouge), rapport de comité d’une page à remplir et copier.",
+    "Essais FAT et SAT, réception et réserves, check-list de clôture, retour d’expérience.",
+    "Le programme est complet : les 8 modules sont disponibles."
   ]
 }
