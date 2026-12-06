@@ -1,9 +1,9 @@
 {
-  "version": "1.3.0",
+  "version": "1.4.0",
   "date": "6 décembre 2026",
   "notes": [
-    "Module 8 Piloter et clôturer : réunion de suivi et liste d’actions, météo du projet (vert, orange, rouge), rapport de comité d’une page à remplir et copier.",
-    "Essais FAT et SAT, réception et réserves, check-list de clôture, retour d’expérience.",
-    "Le programme est complet : les 8 modules sont disponibles."
+    "Nouveau : « Mon guide ». Donne la date de ton arrêt, et le guide te dit à chaque semaine dans quelle phase tu es, quoi faire, et quel est le prochain jalon.",
+    "Le parcours complet en 9 phases, du lancement à la clôture, avec les tâches à cocher et un lien vers le module qui explique chacune.",
+    "L’emploi du temps type du chef de projet : la semaine normale, le début de mois, et la journée type pendant l’arrêt."
   ]
 }

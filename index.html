@@ -65,7 +65,7 @@ button,input,select{font:inherit;color:inherit}
 .nav a:focus-visible{outline:3px solid #fff;outline-offset:-3px}
 </style>
 <header class="top">
-  <div class="brand"><b>La gestion de projet démystifiée</b><span>Projet EIA, du CAPEX à la réception</span><span class="acts"><button class="ver get" id="ichip" hidden>Installer</button><a class="ver" href="#mises-a-jour" id="chip">v1.3.0</a></span></div>
+  <div class="brand"><b>La gestion de projet démystifiée</b><span>Projet EIA, du CAPEX à la réception</span><span class="acts"><button class="ver get" id="ichip" hidden>Installer</button><a class="ver" href="#mises-a-jour" id="chip">v1.4.0</a></span></div>
   <nav class="nav" id="nav"></nav>
 </header>
 
@@ -305,6 +305,37 @@ tr.hotr td{background:var(--pk)}
 .rp ul,.rp ol{margin:0 0 10px;padding-left:20px}
 .rpd{background:var(--pk);border-radius:8px;padding:10px 12px;margin-top:6px}
 .rpd ol{margin:0}
+.gcard{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 20px;margin-top:22px;padding:18px 20px;border-radius:14px;background:var(--ink);color:var(--bg);text-decoration:none}
+.gcard b{display:block;font-size:20px;font-weight:800;margin-bottom:2px}
+.gcard em{font-style:normal;font-weight:700;white-space:nowrap;background:var(--em);color:#fff;padding:10px 16px;border-radius:10px}
+.gctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(13em,1fr));gap:10px 14px;align-items:end;margin-top:18px}
+.gctl label{display:block;font-weight:600;font-size:14.5px;margin-bottom:4px}
+.gctl input{width:100%;min-height:44px;font-size:16px;padding:6px 10px;border-radius:8px;border:1.5px solid var(--ln);background:var(--bg);font-family:inherit}
+.gnav{gap:6px;grid-column:1/-1}
+.gnav .btn{min-height:40px;padding:8px 12px}
+.now{background:var(--emf);border-radius:16px;padding:18px 20px;margin-top:14px}
+.now .chk{background:var(--bg)}
+.big2{font-weight:800;font-size:clamp(24px,3.6vw,32px);letter-spacing:-.02em;line-height:1.15;margin:4px 0 8px}
+.nj{font-size:16.5px}
+.strip9{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:6px;margin-top:8px}
+@media(max-width:900px){.strip9{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.ph9{position:relative;text-align:left;border:1.5px solid var(--ln);background:var(--bg);border-radius:10px;padding:8px 8px 12px;cursor:pointer;min-height:44px;overflow:hidden}
+.ph9 b{display:block;font-size:20px;color:var(--mut)}
+.ph9 span{display:block;font-weight:600;font-size:13.5px;line-height:1.25}
+.ph9 small{display:block;color:var(--mut);font-size:12.5px;margin-top:4px}
+.ph9 i{position:absolute;left:0;bottom:0;height:5px;width:var(--w);background:var(--em)}
+.ph9.cur{background:var(--emf);border-color:var(--em)}
+.ph9.cur b{color:var(--em)}
+.ph9.sel{outline:2.5px solid var(--ink);outline-offset:1px}
+.gph{margin-top:12px}
+.ml8{font-size:14px;font-weight:600;color:var(--em);white-space:nowrap}
+.tt{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+@media(max-width:760px){.tt{grid-template-columns:minmax(0,1fr)}}
+.tt>div{border:1.5px solid var(--ln);border-radius:10px;padding:10px 12px}
+.tt>div.today{border-color:var(--em);background:var(--emf)}
+.tt h4{margin:0 0 6px;font-size:16px}
+.tt ul{margin:0;padding-left:18px;font-size:14.5px}
+.tt li{margin:4px 0}
 .chain{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:14px 0}
 .chain span{background:var(--emf);border-radius:10px;padding:8px 14px;font-weight:600}
 .chain i{font-style:normal;color:var(--mut);font-size:20px}
@@ -352,8 +383,9 @@ let P={seen:{},done:{},cur:{}};
 try{const s=JSON.parse(localStorage.getItem('gpd-v1')||'null');if(s)P=Object.assign(P,s)}catch(e){}
 const save=()=>{try{localStorage.setItem('gpd-v1',JSON.stringify(P))}catch(e){}};
 const main=$('#main');
-const APP={v:'1.3.0',d:'6 décembre 2026'};
+const APP={v:'1.4.0',d:'6 décembre 2026'};
 const LOG=[
+{v:'1.4.0',d:'6 décembre 2026',n:['Nouveau : « Mon guide ». Donne la date de ton arrêt, et le guide te dit à chaque semaine dans quelle phase tu es, quoi faire, et quel est le prochain jalon.','Le parcours complet en 9 phases, du lancement à la clôture, avec les tâches à cocher et un lien vers le module qui explique chacune.','L’emploi du temps type du chef de projet : la semaine normale, le début de mois, et la journée type pendant l’arrêt.']},
 {v:'1.3.0',d:'6 décembre 2026',n:['Module 8 Piloter et clôturer : réunion de suivi et liste d’actions, météo du projet (vert, orange, rouge), rapport de comité d’une page à remplir et copier.','Essais FAT et SAT, réception et réserves, check-list de clôture, retour d’expérience.','Le programme est complet : les 8 modules sont disponibles.']},
 {v:'1.2.4',d:'6 décembre 2026',n:['Correction d’affichage : les titres longs des listes passent à la ligne au lieu de chevaucher le texte (modules 3, 4 et 6, sur tablette et ordinateur).']},
 {v:'1.2.3',d:'6 décembre 2026',n:['Module 3 : nouvelle étape « Les chaînes ». Le chemin critique expliqué comme une course de relais, avec la méthode en 3 gestes : repérer les chaînes, additionner les durées, prendre la plus grosse somme.','Exercice : additionne toi-même les chaînes de la FAT, puis vois la course dessinée.','« Le chemin le plus long » remplacé partout par « la chaîne la plus longue », avec les additions écrites.']},
@@ -621,6 +653,132 @@ let CK8=CL8.map(()=>false);
 const RP8={per:'Comité du 30 juin 2027',ph:'Prêts pour l’arrêt du 2 août, à condition de valider aujourd’hui un renfort sur l’IHM.',md:'O',mc:'O',mq:'V',fait:'Schémas validés\nVariateurs et automate livrés\nCâblage des armoires démarré',ven:'FAT : vendredi 16 juillet\nGo / no-go : vendredi 30 juillet\nDébut de l’arrêt : lundi 2 août',dec:'Valider un 2e automaticien pour l’IHM : 6 k€, pris sur la réserve non affectée\nContrôle vision de l’étiqueteuse (18 k€) : le reporter après l’arrêt'};
 let V8=Object.assign({},RP8);
 const MET8={V:['Vert','dans le plan'],O:['Orange','je gère, je vous informe'],R:['Rouge','j’ai besoin d’une décision']};
+
+
+/* ---------- GUIDE DU CHEF DE PROJET ---------- */
+const GP=[
+ {t:'Lancer le projet',f:()=>-30,e:()=>-28,obj:'Savoir précisément ce qu’on doit livrer, pour quand, avec quel budget.',jal:'Fiche projet validée par la direction',pg:'Consulter les intégrateurs avant d’avoir écrit ce qu’on veut.',k:[
+  ['Écrire la fiche projet d’une page','Objectif, ce qui est dans le projet et ce qui n’y est pas, date d’arrêt, budget accordé, qui décide.',1],
+  ['Faire la liste de tout ce qu’il faut produire (WBS)','Sans oublier les 7 classiques : sauvegarde de l’existant, retour arrière, plan de prévention, pièces de rechange, formation, marche avec produit, heures de l’usine.',1],
+  ['Vérifier que le budget accordé suffit','Refais une estimation avec les ratios (E/S, folios, vues) et compare-la au CAPEX.',2],
+  ['Dire qui fait quoi (RACI)','Un seul « A » par décision. Fais-la valider par la direction.',4],
+  ['Faire le planning à rebours depuis l’arrêt','Repère les commandes longues (variateurs, automate) : ce sont elles qui fixent les dates.',3]]},
+ {t:'Choisir l’intégrateur',f:()=>-28,e:()=>-24,obj:'Choisir sur des heures et des hypothèses, pas sur un prix.',jal:'Commande de l’intégrateur signée',pg:'Prendre l’offre la moins chère sans vérifier ce qui lui manque.',k:[
+  ['Écrire le cahier des charges de consultation','Ce que tu attends, les quantités (E/S, variateurs), les dates, les essais demandés (FAT, SAT).',1],
+  ['Consulter 3 intégrateurs','Exige le détail en heures par lot et les hypothèses.',2],
+  ['Comparer les offres ligne par ligne','Un écart de plus de 30 % ou un zéro sur une ligne = une question écrite.',2],
+  ['Négocier les clauses qui te protègent','Personnel clé, paiement aux jalons (FAT, mise en service, réception), pénalités de retard, astreinte après redémarrage.',4],
+  ['Passer la commande','Avec les codes de lots de la WBS, pour pouvoir suivre le budget.',5]]},
+ {t:'Sécuriser les délais',f:()=>-24,e:()=>-22,obj:'Lancer tout de suite ce qui est long.',jal:'Variateurs commandés, date de livraison confirmée par écrit',pg:'Attendre que tout soit parfaitement spécifié pour commander.',k:[
+  ['Faire le relevé de l’existant sur site','Vérifie les plans sur le terrain : moteurs, câbles, borniers.',1],
+  ['Sauvegarder et analyser l’ancien programme','Pour ne pas oublier les fonctions jamais documentées.',1],
+  ['Commander les variateurs et l’automate','Sans attendre la fin de l’analyse fonctionnelle : ils sont sur le chemin critique.',3],
+  ['Ouvrir le registre des risques','8 à 10 risques chiffrés, chacun avec un propriétaire et une action.',7],
+  ['Réserver par écrit les équipes usine pour l’arrêt','Électriciens, régleurs, qualité : en été, ils partent en congés.',4]]},
+ {t:'Écrire et geler le besoin',f:()=>-22,e:()=>-17,obj:'Une analyse fonctionnelle signée. Ensuite, on ne change plus rien sans fiche.',jal:'Spécifications gelées',pg:'Accepter des « petites » modifications à l’oral.',k:[
+  ['Relire l’analyse fonctionnelle chaque semaine','Une relecture par semaine, pas tout à la fin.',1],
+  ['Organiser la validation avec la production','Un atelier d’une journée vaut mieux que trois semaines de mails.',7],
+  ['Faire signer l’analyse fonctionnelle','Par la production et par toi. C’est le gel des spécifications.',3],
+  ['Mettre en place les fiches de modification','À partir de maintenant : toute demande = une fiche chiffrée et une décision écrite.',7]]},
+ {t:'Suivre les études et les achats',f:()=>-17,e:()=>-7,obj:'Voir les retards tôt, tant qu’il reste de la marge.',jal:'Programme et IHM testés en simulation',pg:'Croire le « on est à 80 % » sans le mesurer.',k:[
+  ['Viser les schémas au fur et à mesure','Relire et signer chaque lot de folios : le visa est le critère de fin.',1],
+  ['Mesurer l’avancement réel chaque mois','Folios visés, fonctions testées, vues validées. Jamais à l’œil.',6],
+  ['Calculer le SPI et le CPI','En dessous de 0,95 : vigilance. En dessous de 0,85 : alerte.',6],
+  ['Faire reconfirmer les livraisons chaque semaine','Date écrite des fournisseurs de variateurs, d’automate, d’armoires.',3],
+  ['Vérifier le plan de charge de l’intégrateur','Aucune semaine au-dessus de 100 % pour les personnes clés.',4],
+  ['Suivre le CAPEX','Engagé, facturé, coût final prévu, aléas consommés.',5]]},
+ {t:'Fabriquer et tester en atelier',f:()=>-7,e:()=>-2,obj:'Trouver les défauts en atelier, là où ils ne coûtent que des heures.',jal:'FAT validée',pg:'Écourter la FAT pour rattraper un retard.',k:[
+  ['Valider le cahier de recette de la FAT','La liste des essais, écrite avant, avec le résultat attendu de chacun.',8],
+  ['Suivre le câblage des armoires','Avancement = E/S câblées et contrôlées.',6],
+  ['Assister à la FAT','Toi, et si possible un électricien et un régleur de l’usine.',8],
+  ['Signer le PV de FAT','Seulement quand les défauts bloquants sont corrigés.',8]]},
+ {t:'Préparer l’arrêt',f:()=>-2,e:()=>0,obj:'Que chacun sache quoi faire, chaque jour de l’arrêt.',jal:'Go / no-go : on démonte ou pas',pg:'Démarrer l’arrêt « parce que c’est prévu », sans FAT validée.',k:[
+  ['Faire le planning de l’arrêt au jour, avec les noms','Semaine 1 brancher, semaine 2 vérifier, semaine 3 produire.',3],
+  ['Faire signer le plan de prévention','Inspection commune avec l’intégrateur, consignations prévues.',1],
+  ['Écrire le plan de retour arrière','Ce qu’on fait si ça ne redémarre pas, et jusqu’à quand c’est encore possible.',1],
+  ['Réceptionner les armoires sur site','Déchargement, emplacement, protection contre la poussière.',8],
+  ['Tenir le go / no-go avec la direction','Le dernier jour de travail avant l’arrêt.',3]]},
+ {t:'Réaliser l’arrêt',f:()=>0,e:d=>d,obj:'Redémarrer la ligne à la date prévue, en sécurité.',jal:'Décision de redémarrage',pg:'Remplir la dernière semaine à 100 % dès le départ : c’est ta réserve.',k:[
+  ['Tenir un point de 15 minutes chaque matin','Sur le chantier, debout : hier, aujourd’hui, problèmes.',8],
+  ['Suivre le planning au jour','Le soir, cocher ce qui est fait et replanifier le lendemain.',3],
+  ['Décider le point de non-retour','Pas de basculement des câbles tant que les nouvelles armoires ne sont pas prêtes.',3],
+  ['Suivre les essais sur site (SAT)','Cahier de recette, cases OK ou non OK, réserves notées au fur et à mesure.',8],
+  ['Prendre la décision de redémarrage','Le dernier jour, avec la production et la qualité.',8]]},
+ {t:'Réceptionner et clôturer',f:d=>d,e:d=>d+8,obj:'Plus rien d’ouvert.',jal:'Projet clôturé',pg:'Passer à autre chose dès que la ligne tourne.',k:[
+  ['Signer le PV de réception avec les réserves','Pour chaque réserve : qui corrige, et pour quand.',8],
+  ['Faire lever les réserves','Garde le dernier paiement jusqu’à la levée.',8],
+  ['Récupérer le dossier final','Schémas tels que construits, programme sauvegardé, notices.',8],
+  ['Clôturer le CAPEX','Dernières factures payées, commandes soldées, reste du budget rendu.',5],
+  ['Faire le retour d’expérience','Ce qui a marché, ce qui a coincé, ce qu’on change. Garde les chiffres réels.',8]]}
+];
+const WK=[['Lundi',['Mettre à jour la liste d’actions et le planning (30 min)','Regarder les jalons des 4 prochaines semaines']],['Mardi',['Réunion de suivi avec l’intégrateur : 30 min, 5 points']],['Mercredi',['Aller sur le terrain voir l’avancement réel : atelier, site','Ne pas se contenter des comptes rendus']],['Jeudi',['Relancer les fournisseurs critiques et obtenir des dates écrites','Traiter les fiches de modification']],['Vendredi',['Envoyer un point d’une page à l’équipe','Préparer la semaine suivante']]];
+const MO=['Mesurer l’avancement réel, calculer SPI et CPI (module 6)','Mettre à jour le suivi du CAPEX : engagé, coût final prévu (module 5)','Relire le registre des risques (module 7)','Envoyer le rapport de comité d’une page (module 8)'];
+const AR=[['7 h 45','Point chantier de 15 minutes, debout : hier, aujourd’hui, problèmes'],['Matin','Sur le terrain avec les équipes ; débloquer ce qui coince'],['13 h 00','Point sécurité et avancement avec l’intégrateur'],['17 h 00','Bilan de la journée, planning du lendemain ajusté'],['18 h 00','Message de 5 lignes à la direction : fait, prévu, problèmes']];
+const pd=s=>{const a=String(s).split('-').map(Number);return new Date(a[0],a[1]-1,a[2])};
+const ds=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const addD=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);
+const monday=d=>addD(d,-((d.getDay()+6)%7));
+const dayN=(a,b)=>Math.round((b-a)/864e5);
+const fdl=d=>d.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+const fds=d=>d.toLocaleDateString('fr-FR',{day:'numeric',month:'short'});
+function gstate(){P.gd=P.gd||{};const g=P.gd;g.T=g.T||'2027-08-02';g.dur=g.dur||3;g.done=g.done||{};
+ const T=pd(g.T),st=addD(T,-210),td=new Date();if(!g.D){const t0=new Date(td.getFullYear(),td.getMonth(),td.getDate());g.D=ds(t0<st?st:t0)}return g}
+function gphases(g){const T=pd(g.T);return GP.map((p,i)=>{const f=p.f(g.dur),e=p.e(g.dur);return Object.assign({},p,{i,from:addD(T,7*f),to:addD(T,7*e),jd:addD(T,7*e-3),f,e})})}
+function guide(){
+ const g=gstate();
+ main.innerHTML=`<h1>Ton guide de chef de projet</h1>
+ <p class="lead" style="margin-top:10px">Donne la date de ton arrêt (ou de ta mise en service). Le guide remonte le temps et te dit, à chaque semaine, où tu en es et quoi faire.</p>
+ <div class="panel gctl"><div><label for="gT">Début de l’arrêt</label><input type="date" id="gT"></div><div><label for="gDur">Durée de l’arrêt (semaines)</label><input type="number" id="gDur" min="1" max="8" step="1"></div><div><label for="gD">On est le</label><input type="date" id="gD"></div><div class="row gnav"><button class="btn alt" id="gP">← Semaine</button><button class="btn alt" id="gN">Semaine →</button><button class="btn alt" id="gH">Aujourd’hui</button></div></div>
+ <p class="note">Exemple chargé : la ligne L3, arrêt le 2 août 2027. Mets tes propres dates pour ton projet ; tes cases cochées sont gardées sur cet appareil.</p>
+ <div id="gNow"></div>
+ <h2 style="margin-top:28px">Le parcours complet, en 9 phases</h2>
+ <p class="note">Touche une phase pour voir ce qu’il faut y faire.</p>
+ <div class="strip9" id="gStrip"></div>
+ <div id="gPh"></div>
+ <h2 style="margin-top:28px">Ton emploi du temps type</h2>
+ <div id="gWk"></div>`;
+ let sel=null;
+ const draw=()=>{const P9=gphases(g),D=pd(g.D),cur=P9.find(p=>D>=p.from&&D<p.to),wk=monday(D),T=pd(g.T);
+  if(sel==null)sel=cur?cur.i:(D<P9[0].from?0:8);
+  const cnt=p=>p.k.filter((x,j)=>g.done[p.i+'-'+j]).length;
+  let now='';
+  if(!cur){now=D<P9[0].from?`<div class="now"><p class="note">Semaine du ${fdl(wk)}</p><div class="big2">Le projet n’a pas encore commencé.</div><p>Pour être prêt le ${fdl(T)}, le guide conseille de démarrer le <b>${fdl(P9[0].from)}</b>, soit 30 semaines avant. ${dayN(D,P9[0].from)} jours d’ici là.</p></div>`:`<div class="now"><div class="big2">Projet terminé.</div><p>Vérifie que la dernière phase est bien cochée en entier.</p></div>`}
+  else{const left=cur.k.map((x,j)=>[x,j]).filter(([x,j])=>!g.done[cur.i+'-'+j]),dl=dayN(D,cur.jd),fw=D.getDate()<=7;
+   const ar=cur.i==7;
+   now=`<div class="now"><p class="note">Semaine du ${fdl(wk)}</p>
+   <div class="big2">Phase ${cur.i+1} sur 9 · ${cur.t}</div>
+   <p>${cur.obj}</p>
+   <p class="nj"><b>Prochain jalon :</b> ${cur.jal}, ${cur.jd.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'})} <span class="${dl<=7?'ko':''}">(${dl>0?`dans ${dl} jour${dl>1?'s':''}`:dl==0?'aujourd’hui':'c’était il y a '+(-dl)+' jours'})</span></p>
+   <h3 style="margin-top:14px">Ta liste de la semaine</h3>
+   ${left.length?`<p class="note">Les tâches de la phase qui ne sont pas encore faites :</p>${left.map(([x,j])=>`<label class="chk" for="gk${cur.i}-${j}"><input type="checkbox" id="gk${cur.i}-${j}" data-k="${cur.i}-${j}"><span><b>${x[0]}</b><br><span class="note">${x[1]}</span></span></label>`).join('')}`:`<p class="ok">Toutes les tâches de cette phase sont faites. Prépare le jalon, puis passe à la phase suivante.</p>`}
+   <p style="margin:12px 0 4px"><b>Et comme chaque semaine :</b> ${ar?'pendant l’arrêt, la routine devient quotidienne (voir l’emploi du temps plus bas).':'la réunion de suivi le mardi, le terrain le mercredi, les relances le jeudi.'}</p>
+   ${fw&&!ar?`<p style="margin:4px 0"><b>Début de mois :</b> ${MO.map(x=>x.replace(/ \(module \d\)/,'')).join(' ; ')}.</p>`:''}
+   <div class="key" style="margin-bottom:0"><b>Le piège de cette phase</b>${cur.pg}</div></div>`}
+  $('#gNow').innerHTML=now;
+  $('#gStrip').innerHTML=P9.map(p=>{const c=cnt(p);return `<button class="ph9 ${cur&&cur.i==p.i?'cur':''} ${sel==p.i?'sel':''}" data-p="${p.i}"><b>${p.i+1}</b><span>${p.t}</span><small>${fds(p.from)} → ${fds(addD(p.to,-3))}</small><i style="--w:${c/p.k.length*100}%"></i></button>`}).join('');
+  const p=P9[sel];
+  $('#gPh').innerHTML=`<div class="panel gph"><div class="mh" style="margin-bottom:6px"><h3 style="font-size:22px">Phase ${p.i+1} · ${p.t}</h3><span class="pos">du ${fds(p.from)} au ${fds(addD(p.to,-3))}</span></div>
+   <p><b>Objectif :</b> ${p.obj}</p>
+   ${p.k.map((x,j)=>`<label class="chk" for="gs${p.i}-${j}"><input type="checkbox" id="gs${p.i}-${j}" data-k="${p.i}-${j}"><span><b>${x[0]}</b><br><span class="note">${x[1]}</span> <a href="#m${x[2]}" class="ml8">Revoir le module ${x[2]}</a></span></label>`).join('')}
+   <p style="margin:12px 0 4px"><b>Jalon de sortie :</b> ${p.jal}, le ${p.jd.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'})}.</p>
+   <p class="note" style="margin:0"><b>Piège :</b> ${p.pg}</p></div>`;
+  const ar=cur&&cur.i==7,wd=(D.getDay()+6)%7;
+  $('#gWk').innerHTML=ar?`<p>Pendant l’arrêt, chaque jour se ressemble :</p><ul class="tl">${AR.map(x=>`<li><span class="d">${x[0]}</span><div><p style="color:var(--ink);font-size:16px">${x[1]}</p></div></li>`).join('')}</ul>`:
+   `<p>Une semaine normale, hors arrêt. Le jour en couleur, c’est ${wd<5?'aujourd’hui':'lundi prochain'}.</p><div class="tt">${WK.map((d,i)=>`<div class="${i==(wd<5?wd:0)?'today':''}"><h4>${d[0]}</h4><ul>${d[1].map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('')}</div>
+   <div class="panel" style="margin-top:12px"><h3>En plus, la première semaine de chaque mois</h3><ul style="margin:6px 0 0;padding-left:20px">${MO.map(x=>`<li>${x}</li>`).join('')}</ul></div>
+   <p class="note">Pendant l’arrêt, la routine devient quotidienne : place-toi pendant l’arrêt pour la voir.</p>`;
+  $$('input[data-k]',main).forEach(c=>{c.checked=!!g.done[c.dataset.k];c.onchange=()=>{g.done[c.dataset.k]=c.checked;save();setTimeout(draw,150)}});
+  $$('.ph9',main).forEach(b=>b.onclick=()=>{sel=+b.dataset.p;draw();$('#gPh').scrollIntoView({block:'nearest'})});
+ };
+ const iT=$('#gT'),iDur=$('#gDur'),iD=$('#gD');iT.value=g.T;iDur.value=g.dur;iD.value=g.D;
+ iT.onchange=()=>{if(iT.value){g.T=iT.value;g.D=null;gstate();iD.value=g.D;sel=null;save();draw()}};
+ iDur.onchange=()=>{const v=parseInt(iDur.value);g.dur=isFinite(v)?Math.min(8,Math.max(1,v)):3;iDur.value=g.dur;save();draw()};
+ iD.onchange=()=>{if(iD.value){g.D=iD.value;sel=null;save();draw()}};
+ const mv=n=>{g.D=ds(addD(pd(g.D),n));iD.value=g.D;sel=null;save();draw()};
+ $('#gP').onclick=()=>mv(-7);$('#gN').onclick=()=>mv(7);
+ $('#gH').onclick=()=>{const t=new Date();g.D=ds(new Date(t.getFullYear(),t.getMonth(),t.getDate()));iD.value=g.D;sel=null;save();draw()};
+ save();draw();
+}
 
 /* ---------- RENDER HELPERS ---------- */
 const months=W=>{let h='';for(let m=0;m<12;m++){const w=(new Date(2027,m,1)-D0)/864e5/7;if(w>=0&&w<W-1){const d=new Date(2027,m,1);h+=`<span class="ml" style="left:${w/W*100}%"><span class="l">${d.toLocaleDateString('fr-FR',{month:'short'})}</span><span class="s">${d.toLocaleDateString('fr-FR',{month:'narrow'})}</span></span>`}}return h};
@@ -1338,7 +1496,7 @@ const MODS=[
 
 /* ---------- VIEWS ---------- */
 const prog=m=>m.ready?Math.round(((P.seen[m.id]||[]).length)/m.steps.length*100):0;
-function nav(cur){$('#nav').innerHTML=`<a href="#accueil" class="${cur=='accueil'?'on':''}">Accueil</a>`+MODS.map(m=>`<a href="#${m.id}" class="${cur==m.id?'on':''} ${m.ready?'':'soon'}">${m.n}. ${m.t}</a>`).join('');const a=$('#nav a.on');if(a)a.scrollIntoView({block:'nearest',inline:'nearest'})}
+function nav(cur){$('#nav').innerHTML=`<a href="#accueil" class="${cur=='accueil'?'on':''}">Accueil</a><a href="#guide" class="${cur=='guide'?'on':''}">Mon guide</a>`+MODS.map(m=>`<a href="#${m.id}" class="${cur==m.id?'on':''} ${m.ready?'':'soon'}">${m.n}. ${m.t}</a>`).join('');const a=$('#nav a.on');if(a)a.scrollIntoView({block:'nearest',inline:'nearest'})}
 function home(){
  const W=38,ph=[['Études','0',0,23],['Achats','',8,22],['Câblage + FAT','',23,28],['Arrêt','',30,33],['Réception','',33,38]];
  main.innerHTML=`<div class="hero">
@@ -1348,6 +1506,7 @@ function home(){
  <div class="gantt" style="margin-top:10px"><div class="gr gh"><div class="lb"></div><div class="tr">${months(W)}</div></div>
  ${ph.map(([n,,a,b])=>`<div class="gr"><div class="lb">${n}</div><div class="tr">${arr(W)}<span class="b ${n=='Arrêt'?'c':''}" style="left:${a/W*100}%;width:${(b-a)/W*100}%"></span></div></div>`).join('')}</div></div>
  </div>
+ <a class="gcard" href="#guide"><span><b>Ton guide de chef de projet</b>Donne la date de ton arrêt : il te dit où tu en es et quoi faire, semaine par semaine.</span><em>Ouvrir le guide →</em></a>
  <div class="mods">${MODS.map(m=>`<a class="mc ${m.ready?'':'soon'}" href="#${m.id}"><span class="no">${m.n}</span><h3>${m.t}</h3><p>${m.sub}</p>${m.ready?`<div class="bar"><i style="width:${prog(m)}%"></i></div><p style="margin-top:6px">${prog(m)} % vu${P.done[m.id]?' · exercice fait':''}</p>`:'<span class="tag">Prochaine livraison</span>'}</a>`).join('')}</div>
  <div class="how">${[['Le cas','une situation réelle'],['La méthode','courte, en étapes'],['L’outil','calculateur ou simulateur'],['L’exercice','corrigé et expliqué'],['La fiche','à copier et garder']].map(x=>`<div><b>${x[0]}</b>${x[1]}</div>`).join('')}</div>`;
 }
@@ -1367,7 +1526,7 @@ function mod(m){
  if(s.init)s.init(main);
  const on=$('.st.on',main);if(on)on.scrollIntoView({block:'nearest',inline:'center'});
 }
-function route(){const h=location.hash.slice(1),m=MODS.find(x=>x.id==h);if(h=='mises-a-jour'){nav('');vpage();window.scrollTo(0,0);return}nav(m?m.id:'accueil');if(!m)home();else if(m.ready)mod(m);else soon(m);window.scrollTo(0,0)}
+function route(){const h=location.hash.slice(1),m=MODS.find(x=>x.id==h);if(h=='mises-a-jour'){nav('');vpage();window.scrollTo(0,0);return}if(h=='guide'){nav('guide');guide();window.scrollTo(0,0);return}nav(m?m.id:'accueil');if(!m)home();else if(m.ready)mod(m);else soon(m);window.scrollTo(0,0)}
 addEventListener('hashchange',route);
 
 /* ---------- MISES À JOUR (façon App Store) ---------- */
