@@ -2,10 +2,17 @@
 // - Hors ligne : tous les fichiers de la version sont gardés sur l'appareil.
 // - Mises à jour façon App Store : la nouvelle version se télécharge en arrière-plan,
 //   puis s'installe quand on appuie sur « Mettre à jour » dans l'application.
-const VERSION = 'gpd-1.5.0';
+const VERSION = 'gpd-1.6.0';
 const FILES = ['./', 'index.html', 'manifest.webmanifest',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png', 'icons/apple-touch-icon.png', 'icons/favicon-32.png',
-  'fonts/schibsted-400.woff2', 'fonts/schibsted-500.woff2', 'fonts/schibsted-600.woff2', 'fonts/schibsted-800.woff2'];
+  'fonts/schibsted-400.woff2', 'fonts/schibsted-500.woff2', 'fonts/schibsted-600.woff2', 'fonts/schibsted-800.woff2',
+  // Documents types (Word et Excel), disponibles hors ligne
+  'modeles/analyse-fonctionnelle.docx', 'modeles/cahier-des-charges-consultation.docx', 'modeles/cahier-recette.xlsx', 'modeles/comparaison-offres.xlsx',
+  'modeles/compte-rendu-reunion.docx', 'modeles/fiche-modification.docx', 'modeles/fiche-projet.docx', 'modeles/go-no-go.docx',
+  'modeles/plan-retour-arriere.docx', 'modeles/planning-arret.xlsx', 'modeles/pv-fat.docx', 'modeles/pv-reception.docx',
+  'modeles/raci.xlsx', 'modeles/rapport-comite.docx', 'modeles/registre-risques.xlsx', 'modeles/retour-experience.docx',
+  'modeles/suivi-capex.xlsx', 'modeles/suivi-commandes.xlsx', 'modeles/suivi-reserves.xlsx', 'modeles/valeur-acquise.xlsx',
+  'modeles/wbs-lots.xlsx'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(VERSION)

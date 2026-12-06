@@ -65,7 +65,7 @@ button,input,select{font:inherit;color:inherit}
 .nav a:focus-visible{outline:3px solid #fff;outline-offset:-3px}
 </style>
 <header class="top">
-  <div class="brand"><b>La gestion de projet démystifiée</b><span>Projet EIA, du CAPEX à la réception</span><span class="acts"><button class="ver get" id="ichip" hidden>Installer</button><a class="ver" href="#mises-a-jour" id="chip">v1.5.0</a></span></div>
+  <div class="brand"><b>La gestion de projet démystifiée</b><span>Projet EIA, du CAPEX à la réception</span><span class="acts"><button class="ver get" id="ichip" hidden>Installer</button><a class="ver" href="#mises-a-jour" id="chip">v1.6.0</a></span></div>
   <nav class="nav" id="nav"></nav>
 </header>
 
@@ -342,6 +342,60 @@ tr.hotr td{background:var(--pk)}
 .tl.hr .d small{display:block;font-size:13px;font-weight:500;color:var(--mut);letter-spacing:0}
 .tl.hr li.fw b{color:var(--mut);font-weight:600}
 .once{display:inline-block;font-size:12.5px;font-weight:700;background:var(--pk);border-radius:12px;padding:1px 8px;vertical-align:2px}
+.wkv{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:10px 0 4px}
+.wday{display:flex;flex-direction:column;gap:4px;align-items:stretch;text-align:left;border:1.5px solid var(--ln);background:var(--bg);border-radius:10px;padding:8px;cursor:pointer;min-height:44px}
+.wday.on{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+.wday.td .wdn::after{content:' •';color:var(--em)}
+.wdn{font-weight:700;font-size:14.5px}
+.wdt{font-size:12.5px;color:var(--mut)}
+.wbar{display:flex;flex-direction:column;gap:2px;height:84px;margin-top:2px}
+.wbar i{display:block;border-radius:3px;background:var(--ln);min-height:3px}
+.wbar i.fw{opacity:.55}
+.wbar i.sok{background:var(--em);opacity:1}
+.wbar i.sko{background:var(--cr);opacity:1}
+.wdc{font-size:13px;font-weight:600}
+@media(max-width:520px){.wkv{gap:3px}.wday{padding:6px 4px}.wdn{font-size:13px}.wdt{display:none}.wbar{height:64px}}
+.dayh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 18px;margin:16px 0 8px}
+.dayh h3{margin:0;font-size:20px}
+.dprog{display:flex;align-items:center;gap:10px;font-size:14.5px;flex-wrap:wrap}
+.dprog .t{display:flex;width:160px;height:10px;border-radius:5px;background:var(--emf);overflow:hidden}
+.dprog .t i{display:block;height:100%}
+.dprog i.sok{background:var(--em)}.dprog i.sko{background:var(--cr)}
+.tline{position:relative;border-left:3px solid var(--ln);margin-left:6px;padding-left:14px;display:grid;gap:8px}
+.blk{position:relative;display:grid;grid-template-columns:5.2em minmax(0,1fr) auto;gap:10px;align-items:start;border:1.5px solid var(--ln);border-radius:12px;padding:10px 12px;background:var(--bg)}
+.blk::before{content:'';position:absolute;left:-23px;top:14px;width:13px;height:13px;border-radius:50%;background:var(--bg);border:3px solid var(--ln)}
+.blk.sok{background:var(--emf);border-color:var(--em)}.blk.sok::before{background:var(--em);border-color:var(--em)}
+.blk.sko{background:color-mix(in srgb,var(--cr) 12%,var(--bg));border-color:var(--cr)}.blk.sko::before{background:var(--cr);border-color:var(--cr)}
+.blk.fw .bkc b{color:var(--mut);font-weight:600}
+.blk.sok .bkc b{text-decoration:line-through;text-decoration-color:var(--em)}
+.bkt b{display:block;font-size:17px;font-weight:800;white-space:nowrap}
+.bkt small{display:block;margin-top:1px;font-size:13px;color:var(--mut);white-space:nowrap}
+.bkc p{margin:2px 0 0;font-size:14.5px;color:var(--mut)}
+.bks{display:flex;flex-direction:column;gap:6px}
+.bsb{min-height:40px;padding:6px 12px;border-radius:20px;border:1.5px solid var(--ln);background:var(--bg);font-weight:600;font-size:14px;cursor:pointer;white-space:nowrap}
+.bsb.on{background:var(--em);border-color:var(--em);color:#fff}
+.bsb.x.on{background:var(--cr);border-color:var(--cr)}
+@media(max-width:600px){.blk{grid-template-columns:4.3em minmax(0,1fr)}.bks{grid-column:1/-1;flex-direction:row}.bsb{flex:1}}
+.tgap{font-size:13px;color:var(--mut);border-top:1.5px dashed var(--ln);padding-top:2px;margin:2px 0}
+.nowl{border-top:2.5px solid var(--cr);font-size:13px;font-weight:700;color:var(--cr);padding-top:2px}
+.docs{display:grid;grid-template-columns:repeat(auto-fit,minmax(17em,1fr));gap:8px;margin:6px 0}
+.doc{display:flex;gap:10px;align-items:flex-start;text-decoration:none;color:inherit;border:1.5px solid var(--ln);border-radius:10px;padding:10px 12px;background:var(--bg);min-height:44px}
+.doc:hover{border-color:var(--em)}
+.doc b{display:block;font-size:15px}
+.doc small{display:block;color:var(--mut);font-size:13.5px;margin-top:2px}
+.dk{flex:none;font-size:12.5px;font-weight:800;color:#fff;border-radius:6px;padding:4px 7px;margin-top:2px}
+.dk.dw{background:#2b579a}.dk.dx{background:#217346}
+.alldocs{margin-top:24px;border:1.5px solid var(--ln);border-radius:12px;padding:4px 16px 12px}
+.alldocs summary{font-weight:800;font-size:18px}
+.alldocs h4{margin:14px 0 4px;font-size:15px}
+.wknav{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:6px 0}
+.wknav button{min-height:40px;padding:6px 14px;border-radius:20px;border:1.5px solid var(--ln);background:var(--bg);font-weight:600;font-size:14px;cursor:pointer}
+.wknav button:disabled{opacity:.35;cursor:default}
+.wknav b{font-size:15px}
+.lunch{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;border-radius:12px;padding:8px 12px;background:var(--emf);font-size:14.5px;color:var(--mut)}
+.lunch b{color:var(--ink)}
+.wkleg{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--mut);margin:2px 0 6px}
+.wkleg i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:4px}
 .chain{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:14px 0}
 .chain span{background:var(--emf);border-radius:10px;padding:8px 14px;font-weight:600}
 .chain i{font-style:normal;color:var(--mut);font-size:20px}
@@ -389,8 +443,9 @@ let P={seen:{},done:{},cur:{}};
 try{const s=JSON.parse(localStorage.getItem('gpd-v1')||'null');if(s)P=Object.assign(P,s)}catch(e){}
 const save=()=>{try{localStorage.setItem('gpd-v1',JSON.stringify(P))}catch(e){}};
 const main=$('#main');
-const APP={v:'1.5.0',d:'6 décembre 2026'};
+const APP={v:'1.6.0',d:'6 décembre 2026'};
 const LOG=[
+{v:'1.6.0',d:'6 décembre 2026',n:['Mon guide : ton emploi du temps devient une frise à cocher. Chaque activité : fait ou pas fait, gardé date par date.','Vue de la semaine en un coup d’œil, avec ce qui est fait, pas fait ou à faire, et navigation de semaine en semaine.','21 documents types à télécharger, phase par phase : cahier des charges, RACI, registre des risques, suivi du CAPEX, PV de réception…']},
 {v:'1.5.0',d:'6 décembre 2026',n:['Mon guide : l’emploi du temps suit maintenant la phase. Pour chacune des 9 phases, une semaine type du lundi au vendredi, heure par heure, avec ce qu’il faut faire et pourquoi.','Les actions qui ne se font qu’une fois dans la phase sont repérées « une fois ».','Pendant l’arrêt : choisis la semaine et le jour, tu vois le programme réel de la journée et ta journée heure par heure, de 7 h 30 à 18 h.']},
 {v:'1.4.0',d:'6 décembre 2026',n:['Nouveau : « Mon guide ». Donne la date de ton arrêt, et le guide te dit à chaque semaine dans quelle phase tu es, quoi faire, et quel est le prochain jalon.','Le parcours complet en 9 phases, du lancement à la clôture, avec les tâches à cocher et un lien vers le module qui explique chacune.','L’emploi du temps type du chef de projet : la semaine normale, le début de mois, et la journée type pendant l’arrêt.']},
 {v:'1.3.0',d:'6 décembre 2026',n:['Module 8 Piloter et clôturer : réunion de suivi et liste d’actions, météo du projet (vert, orange, rouge), rapport de comité d’une page à remplir et copier.','Essais FAT et SAT, réception et réserves, check-list de clôture, retour d’expérience.','Le programme est complet : les 8 modules sont disponibles.']},
@@ -731,6 +786,20 @@ function dayPlan(items,fw){let L=items.map(x=>({t:x[0],a:x[1],b:x[2],o:x[3],fw:0
  if(li>=0){const nx=L[li+1],prev=[...L.slice(0,li)].reverse().find(x=>!x.fw);if(!nx||mn(nx.t)>13*60+60)L.splice(li+1,0,{t:'13 h 30',a:prev?'Suite : '+(/^[A-Z]{2}/.test(prev.a)?prev.a:prev.a.charAt(0).toLowerCase()+prev.a.slice(1)):'Avancer la liste d’actions',b:prev?'L’après-midi continue sur le même sujet.':'Les actions de la semaine qui ne sont pas encore faites.',fw:0})}
  L.forEach((x,i)=>{let e=x.fw&&x.t=='12 h 00'?13*60+30:x.fw&&x.t=='8 h 00'?8*60+20:i<L.length-1?mn(L[i+1].t):Math.max(mn(x.t)+15,17*60+30);const m=x.a.match(/(\d+) min/),h=x.a.match(/\((\d+) h\)/),d=m?+m[1]:h?60*h[1]:0;if(d)e=Math.min(e,mn(x.t)+d);x.end=e});return L}
 
+
+const DOCS=[
+ [['fiche-projet.docx','Fiche projet','Une page : objectif, périmètre, dates, budget, qui décide.'],['wbs-lots.xlsx','Liste des lots (WBS)','Les 22 lots du projet type, heures et coûts calculés.'],['raci.xlsx','Matrice RACI','Qui réalise, qui tranche ; contrôle automatique « un seul A ».']],
+ [['cahier-des-charges-consultation.docx','Cahier des charges de consultation','Ce que tu envoies aux intégrateurs pour obtenir des offres comparables.'],['comparaison-offres.xlsx','Comparaison des offres','Heures par lot, écarts calculés, lots à questionner signalés.']],
+ [['registre-risques.xlsx','Registre des risques','Exposition, action, gain : la décision se calcule.'],['suivi-commandes.xlsx','Suivi des commandes','Date prévue, date confirmée, marge face au planning, alerte de retard.']],
+ [['analyse-fonctionnelle.docx','Trame d’analyse fonctionnelle','Modes de marche, fonctions, défauts, IHM, signatures du gel.'],['fiche-modification.docx','Fiche de modification','Après le gel : impacts, décision, visa.']],
+ [['compte-rendu-reunion.docx','Compte rendu de réunion','Les 5 points et la liste des actions.'],['rapport-comite.docx','Rapport de comité','Une page : météo, fait / à venir, budget, décisions.'],['suivi-capex.xlsx','Suivi du CAPEX','Engagé, facturé, coût final prévu, aléas consommés.'],['valeur-acquise.xlsx','Valeur acquise','VP, VA, CR, SPI, CPI et coût final prévu, calculés.']],
+ [['cahier-recette.xlsx','Cahier de recette (FAT)','Essais, résultat attendu, OK / non OK, bilan automatique.'],['pv-fat.docx','PV de FAT','Participants, défauts constatés, conclusion, signatures.']],
+ [['planning-arret.xlsx','Planning de l’arrêt au jour','Chaque jour, chaque tâche, chaque nom, case « fait ».'],['go-no-go.docx','Check-list go / no-go','12 critères avec preuve, décision signée.'],['plan-retour-arriere.docx','Plan de retour arrière','Point de non-retour, déclencheurs, étapes, plan B.']],
+ [['planning-arret.xlsx','Planning de l’arrêt au jour','À cocher chaque soir.'],['cahier-recette.xlsx','Cahier de recette (SAT)','Le même modèle, pour les essais sur site.'],['compte-rendu-reunion.docx','Compte rendu du point chantier','Pour le point de 7 h 45 et la liste d’actions.'],['suivi-reserves.xlsx','Suivi des réserves','À ouvrir dès les essais sur site.']],
+ [['pv-reception.docx','PV de réception','Décision, liste des réserves, signatures.'],['suivi-reserves.xlsx','Suivi des réserves','Qui corrige, pour quand, retard signalé automatiquement.'],['retour-experience.docx','Retour d’expérience','Chiffres réels, ce qui a marché, ce qu’on change.']]
+];
+const docList=list=>`<div class="docs">${list.map(([f,t,d])=>{const x=f.endsWith('.xlsx');return `<a class="doc" href="${HOSTED?'':URL_APP}modeles/${f}" download="${f}"${HOSTED?'':' target="_blank" rel="noopener"'}><span class="dk ${x?'dx':'dw'}">${x?'Excel':'Word'}</span><span><b>${t}</b><small>${d}</small></span></a>`}).join('')}</div>`;
+
 /* ---------- GUIDE DU CHEF DE PROJET ---------- */
 const GP=[
  {t:'Lancer le projet',f:()=>-30,e:()=>-28,obj:'Savoir précisément ce qu’on doit livrer, pour quand, avec quel budget.',jal:'Fiche projet validée par la direction',pg:'Consulter les intégrateurs avant d’avoir écrit ce qu’on veut.',k:[
@@ -811,8 +880,9 @@ function guide(){
  <p class="note">Touche une phase pour voir ce qu’il faut y faire.</p>
  <div class="strip9" id="gStrip"></div>
  <div id="gPh"></div>
- <div id="gWk"></div>`;
- let sel=null,dsel=null,wsel=null;
+ <div id="gWk"></div>
+ <details class="alldocs"><summary>Tous les documents types (21 modèles)</summary>${GP.map((p,i)=>`<h4>Phase ${i+1} · ${p.t}</h4>${docList(DOCS[i])}`).join('')}</details>`;
+ let sel=null,dsel=null,wsel=null,woff=null,wph=null;
  const draw=()=>{const P9=gphases(g),D=pd(g.D),cur=P9.find(p=>D>=p.from&&D<p.to),wk=monday(D),T=pd(g.T);
   if(sel==null)sel=cur?cur.i:(D<P9[0].from?0:8);
   const cnt=p=>p.k.filter((x,j)=>g.done[p.i+'-'+j]).length;
@@ -836,24 +906,48 @@ function guide(){
    <p><b>Objectif :</b> ${p.obj}</p>
    ${p.k.map((x,j)=>`<label class="chk" for="gs${p.i}-${j}"><input type="checkbox" id="gs${p.i}-${j}" data-k="${p.i}-${j}"><span><b>${x[0]}</b><br><span class="note">${x[1]}</span> <a href="#m${x[2]}" class="ml8">Revoir le module ${x[2]}</a></span></label>`).join('')}
    <p style="margin:12px 0 4px"><b>Jalon de sortie :</b> ${p.jal}, le ${p.jd.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'})}.</p>
-   <p class="note" style="margin:0"><b>Piège :</b> ${p.pg}</p></div>`;
+   <p class="note" style="margin:0 0 12px"><b>Piège :</b> ${p.pg}</p><h3>Documents types de cette phase</h3><p class="note" style="margin:0 0 6px">Des modèles Word et Excel prêts à remplir, avec un exemple du projet L3.</p>${docList(DOCS[p.i])}</div>`;
   const wd=(D.getDay()+6)%7,isCur=cur&&cur.i==sel,ph=P9[sel];
   if(dsel==null)dsel=isCur&&wd<5?wd:0;
   const arW=cur&&cur.i==7?Math.floor(dayN(T,D)/7):0;if(wsel==null)wsel=Math.min(arW,Math.max(0,g.dur-1));
+  g.st=g.st||{};
+  const nW=Math.max(1,ph.e-ph.f),w0=isCur?Math.min(nW-1,Math.max(0,Math.floor(dayN(ph.from,D)/7))):0;
+  if(woff==null||wph!=sel){woff=w0;wph=sel}
+  const wk0=sel==7?addD(T,7*wsel):addD(monday(ph.from),7*woff);
+  const isL=x=>/^(Déjeuner|Repas)/.test(x.a);
+  const plan=di=>sel==7?dayPlan(AR8,0):dayPlan(TT[sel][di],1);
+  const chk=di=>plan(di).filter(x=>!isL(x));
+  const key=(di,x)=>ds(addD(wk0,di))+'|'+x.t+'|'+x.a;
+  const stat=(di,x)=>g.st[key(di,x)]||0;
   const tab=(arr,on,attr,mark)=>`<div class="steps tabs" role="tablist">${arr.map((x,i)=>`<button class="st ${i==on?'on':''}" ${attr}="${i}" role="tab" aria-selected="${i==on}">${x}${mark===i?' •':''}</button>`).join('')}</div>`;
-  const item=x=>`<li class="${x.fw?'fw':''}"><span class="d">${x.t}<small>jusqu’à ${hm(x.end)}</small></span><div><b>${x.a}</b>${x.o?' <span class="once">une fois</span>':''}<p>${x.b}</p></div></li>`;
-  let h=`<h2 style="margin-top:28px">Ta semaine type · Phase ${sel+1} : ${ph.t}</h2>`;
+  let h=`<h2 style="margin-top:28px">Ton emploi du temps · Phase ${sel+1} : ${ph.t}</h2>`;
   if(sel==7){const wks=Array.from({length:g.dur},(_,i)=>i<3?['Semaine 1 · Brancher','Semaine 2 · Vérifier','Semaine 3 · Produire'][i]:'Semaine '+(i+1));
-   const prog=wsel<3&&g.dur>=3?ARD[wsel][dsel].map(i=>ARR3[i]):null,day=addD(T,7*wsel+dsel);
-   h+=`<p class="note">Pendant l’arrêt, on planifie au jour. Choisis la semaine, puis le jour.</p>${tab(wks,wsel,'data-w',cur&&cur.i==7?arW:-1)}${tab(JRS,dsel,'data-dd',isCur&&dayN(T,D)>=7*wsel&&dayN(T,D)<7*wsel+7&&wd<5?wd:-1)}
-   <div class="now" style="margin-top:6px"><p class="note">${day.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'})}</p><h3>Le programme du jour</h3>${prog?prog.map(x=>`<p style="margin:6px 0"><b>${x[1]}</b> : ${x[2]} <span class="note">(${x[3]})</span></p>`).join(''):'<p>Selon ton planning d’arrêt au jour (module 3).</p>'}</div>
-   <h3 style="margin-top:16px">Ta journée, heure par heure</h3><ul class="tl hr">${dayPlan(AR8,0).map(item).join('')}</ul>`}
-  else{h+=`<p class="note">Ta journée heure par heure pour cette phase. Elle se répète chaque semaine ; les actions marquées « une fois » ne se font qu’une seule fois dans la phase. En gris, les rendez-vous de chaque jour.</p>${tab(JRS,dsel,'data-dd',isCur&&wd<5?wd:-1)}
-   <ul class="tl hr">${dayPlan(TT[sel][dsel],1).map(item).join('')}</ul>
-   ${[0,4,7].includes(sel)?'':`<div class="panel" style="margin-top:12px"><h3>En plus, la première semaine de chaque mois</h3><ul style="margin:6px 0 0;padding-left:20px">${MO.map(x=>`<li>${x}</li>`).join('')}</ul></div>`}`}
+   h+=`<p class="note">Pendant l’arrêt, on planifie au jour. Choisis la semaine, puis le jour.</p>${tab(wks,wsel,'data-w',cur&&cur.i==7?arW:-1)}`}
+  else h+=`<p class="note">Coche chaque activité : <b>fait</b> ou <b>pas fait</b>. C’est gardé, date par date, sur cet appareil.</p><div class="wknav"><button data-wo="-1" ${woff<=0?'disabled':''}>◀ Semaine d’avant</button><b>Semaine ${woff+1} sur ${nW} · du ${fds(wk0)} au ${fds(addD(wk0,4))}</b><button data-wo="1" ${woff>=nW-1?'disabled':''}>Semaine d’après ▶</button>${isCur&&woff!=w0?'<button data-wo="0">Cette semaine</button>':''}</div>`;
+  h+=`<div class="wkleg"><span>Une barre = une activité, plus elle est haute, plus elle dure.</span><span><i style="background:var(--em)"></i>fait</span><span><i style="background:var(--cr)"></i>pas fait</span><span><i style="background:var(--ln)"></i>à faire</span></div>`;
+  /* la semaine en un coup d'œil */
+  h+=`<div class="wkv">${JRS.map((j,di)=>{const L=chk(di),f=L.filter(x=>stat(di,x)==1).length,n=L.filter(x=>stat(di,x)==2).length,day=addD(wk0,di),today=ds(day)==ds(D);
+   return `<button class="wday ${di==dsel?'on':''} ${today?'td':''}" data-dd="${di}"><span class="wdn">${j}</span><span class="wdt">${fds(day)}</span><span class="wbar">${L.map(x=>{const s=stat(di,x);return `<i class="${s==1?'sok':s==2?'sko':''} ${x.fw?'fw':''}" style="flex:${Math.max(10,x.end-mn(x.t))}"></i>`}).join('')}</span><span class="wdc">${f}/${L.length}${n?` · ${n} ✗`:''}</span></button>`}).join('')}</div>`;
+  /* la journée */
+  const day=addD(wk0,dsel),L=plan(dsel),LC=L.filter(x=>!isL(x)),f=LC.filter(x=>stat(dsel,x)==1).length,n=LC.filter(x=>stat(dsel,x)==2).length,NL=LC.length||1;
+  if(sel==7){const prog=wsel<3&&g.dur>=3?ARD[wsel][dsel].map(i=>ARR3[i]):null;
+   h+=`<div class="now" style="margin-top:12px"><h3>Le programme du ${day.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'})}</h3>${prog?prog.map(x=>`<p style="margin:6px 0"><b>${x[1]}</b> : ${x[2]} <span class="note">(${x[3]})</span></p>`).join(''):'<p>Selon ton planning d’arrêt au jour (module 3).</p>'}</div>`}
+  h+=`<div class="dayh"><h3>${day.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}</h3><div class="dprog"><span class="t"><i class="sok" style="width:${f/NL*100}%"></i><i class="sko" style="width:${n/NL*100}%"></i></span><span>Fait : <b>${f}</b> · Pas fait : <b>${n}</b> · À faire : <b>${LC.length-f-n}</b></span></div></div>`;
+  const nw=new Date(),nowM=ds(nw)==ds(day)?nw.getHours()*60+nw.getMinutes():-1;
+  let tl='',prevEnd=null;
+  L.forEach((x,i)=>{const st=mn(x.t),s=stat(dsel,x),dur=x.end-st;
+   if(prevEnd!=null&&st-prevEnd>=25)tl+=`<div class="tgap">${st-prevEnd} min libres</div>`;
+   if(nowM>=st&&nowM<x.end)tl+=`<div class="nowl"><span>Maintenant · ${hm(nowM)}</span></div>`;
+   if(isL(x)){tl+=`<div class="lunch"><b>${x.t} – ${hm(x.end)} · Déjeuner</b><span>${x.b}</span></div>`;prevEnd=x.end;return}
+   tl+=`<div class="blk ${s==1?'sok':s==2?'sko':''} ${x.fw?'fw':''}" style="min-height:${Math.min(220,Math.max(64,dur*1.15))}px"><div class="bkt"><b>${x.t}</b><small>→ ${hm(x.end)}</small></div><div class="bkc"><b>${x.a}</b>${x.o?' <span class="once">une fois</span>':''}<p>${x.b}</p></div><div class="bks"><button class="bsb ${s==1?'on':''}" data-s="${i}" data-v="1" aria-pressed="${s==1}">✓ Fait</button><button class="bsb x ${s==2?'on':''}" data-s="${i}" data-v="2" aria-pressed="${s==2}">✗ Pas fait</button></div></div>`;
+   prevEnd=x.end});
+  h+=`<div class="tline">${tl}</div>`;
+  if(![0,4,7].includes(sel))h+=`<div class="panel" style="margin-top:12px"><h3>En plus, la première semaine de chaque mois</h3><ul style="margin:6px 0 0;padding-left:20px">${MO.map(x=>`<li>${x}</li>`).join('')}</ul></div>`;
   $('#gWk').innerHTML=h;
   $$('[data-dd]',main).forEach(b=>b.onclick=()=>{dsel=+b.dataset.dd;draw()});
   $$('[data-w]',main).forEach(b=>b.onclick=()=>{wsel=+b.dataset.w;draw()});
+  $$('[data-wo]',main).forEach(b=>b.onclick=()=>{const v=+b.dataset.wo;woff=v?Math.min(nW-1,Math.max(0,woff+v)):w0;draw()});
+  $$('#gWk .bsb',main).forEach(b=>b.onclick=()=>{const x=L[+b.dataset.s],k=key(dsel,x),v=+b.dataset.v;g.st[k]=g.st[k]==v?0:v;if(!g.st[k])delete g.st[k];save();draw()});
   $$('input[data-k]',main).forEach(c=>{c.checked=!!g.done[c.dataset.k];c.onchange=()=>{g.done[c.dataset.k]=c.checked;save();setTimeout(draw,150)}});
   $$('.ph9',main).forEach(b=>b.onclick=()=>{sel=+b.dataset.p;dsel=null;wsel=null;draw();$('#gPh').scrollIntoView({block:'nearest'})});
  };

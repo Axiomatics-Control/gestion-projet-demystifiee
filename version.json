@@ -1,9 +1,9 @@
 {
-  "version": "1.5.0",
+  "version": "1.6.0",
   "date": "6 décembre 2026",
   "notes": [
-    "Mon guide : l’emploi du temps suit maintenant la phase. Pour chacune des 9 phases, une semaine type du lundi au vendredi, heure par heure, avec ce qu’il faut faire et pourquoi.",
-    "Les actions qui ne se font qu’une fois dans la phase sont repérées « une fois ».",
-    "Pendant l’arrêt : choisis la semaine et le jour, tu vois le programme réel de la journée et ta journée heure par heure, de 7 h 30 à 18 h."
+    "Mon guide : ton emploi du temps devient une frise à cocher. Chaque activité : fait ou pas fait, gardé date par date.",
+    "Vue de la semaine en un coup d’œil, avec ce qui est fait, pas fait ou à faire, et navigation de semaine en semaine.",
+    "21 documents types à télécharger, phase par phase : cahier des charges, RACI, registre des risques, suivi du CAPEX, PV de réception…"
   ]
 }

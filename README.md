@@ -44,5 +44,16 @@ Le script met à jour `index.html` (version + historique), `sw.js` (cache) et `v
 | 8. Piloter et clôturer | disponible |
 | Mon guide (le pas-à-pas du chef de projet) | disponible |
 
+### Documents types
+
+Le dossier `modeles/` contient 21 modèles prêts à remplir (11 Word, 10 Excel), chacun avec un exemple tiré du projet L3 :
+fiche projet, liste des lots (WBS), RACI, cahier des charges de consultation, comparaison des offres, registre des risques,
+suivi des commandes, analyse fonctionnelle, fiche de modification, compte rendu, rapport de comité, suivi du CAPEX,
+valeur acquise, cahier de recette, PV de FAT, planning d’arrêt, go / no-go, plan de retour arrière, suivi des réserves,
+PV de réception, retour d’expérience. Ils sont proposés phase par phase dans « Mon guide ».
+
+Pour les régénérer : `node outils/modeles/docs.js modeles` (Word, paquet npm `docx`) et
+`python3 outils/modeles/sheets.py modeles` (Excel, `openpyxl`), puis recalculer les classeurs dans Excel ou LibreOffice.
+
 Ratios et taux horaires : ordres de grandeur pédagogiques, à recaler sur son propre historique.
 Police Schibsted Grotesk sous licence SIL OFL (`fonts/OFL.txt`).
