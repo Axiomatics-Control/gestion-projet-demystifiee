@@ -2,7 +2,7 @@
 // - Hors ligne : tous les fichiers de la version sont gardés sur l'appareil.
 // - Mises à jour façon App Store : la nouvelle version se télécharge en arrière-plan,
 //   puis s'installe quand on appuie sur « Mettre à jour » dans l'application.
-const VERSION = 'gpd-1.4.0';
+const VERSION = 'gpd-1.5.0';
 const FILES = ['./', 'index.html', 'manifest.webmanifest',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png', 'icons/apple-touch-icon.png', 'icons/favicon-32.png',
   'fonts/schibsted-400.woff2', 'fonts/schibsted-500.woff2', 'fonts/schibsted-600.woff2', 'fonts/schibsted-800.woff2'];

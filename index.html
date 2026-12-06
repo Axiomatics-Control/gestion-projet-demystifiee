@@ -65,7 +65,7 @@ button,input,select{font:inherit;color:inherit}
 .nav a:focus-visible{outline:3px solid #fff;outline-offset:-3px}
 </style>
 <header class="top">
-  <div class="brand"><b>La gestion de projet démystifiée</b><span>Projet EIA, du CAPEX à la réception</span><span class="acts"><button class="ver get" id="ichip" hidden>Installer</button><a class="ver" href="#mises-a-jour" id="chip">v1.4.0</a></span></div>
+  <div class="brand"><b>La gestion de projet démystifiée</b><span>Projet EIA, du CAPEX à la réception</span><span class="acts"><button class="ver get" id="ichip" hidden>Installer</button><a class="ver" href="#mises-a-jour" id="chip">v1.5.0</a></span></div>
   <nav class="nav" id="nav"></nav>
 </header>
 
@@ -336,6 +336,12 @@ tr.hotr td{background:var(--pk)}
 .tt h4{margin:0 0 6px;font-size:16px}
 .tt ul{margin:0;padding-left:18px;font-size:14.5px}
 .tt li{margin:4px 0}
+.tabs{margin-bottom:10px}
+.tl.hr .d{font-size:17px}
+.tl.hr b{font-size:16.5px}
+.tl.hr .d small{display:block;font-size:13px;font-weight:500;color:var(--mut);letter-spacing:0}
+.tl.hr li.fw b{color:var(--mut);font-weight:600}
+.once{display:inline-block;font-size:12.5px;font-weight:700;background:var(--pk);border-radius:12px;padding:1px 8px;vertical-align:2px}
 .chain{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:14px 0}
 .chain span{background:var(--emf);border-radius:10px;padding:8px 14px;font-weight:600}
 .chain i{font-style:normal;color:var(--mut);font-size:20px}
@@ -383,8 +389,9 @@ let P={seen:{},done:{},cur:{}};
 try{const s=JSON.parse(localStorage.getItem('gpd-v1')||'null');if(s)P=Object.assign(P,s)}catch(e){}
 const save=()=>{try{localStorage.setItem('gpd-v1',JSON.stringify(P))}catch(e){}};
 const main=$('#main');
-const APP={v:'1.4.0',d:'6 décembre 2026'};
+const APP={v:'1.5.0',d:'6 décembre 2026'};
 const LOG=[
+{v:'1.5.0',d:'6 décembre 2026',n:['Mon guide : l’emploi du temps suit maintenant la phase. Pour chacune des 9 phases, une semaine type du lundi au vendredi, heure par heure, avec ce qu’il faut faire et pourquoi.','Les actions qui ne se font qu’une fois dans la phase sont repérées « une fois ».','Pendant l’arrêt : choisis la semaine et le jour, tu vois le programme réel de la journée et ta journée heure par heure, de 7 h 30 à 18 h.']},
 {v:'1.4.0',d:'6 décembre 2026',n:['Nouveau : « Mon guide ». Donne la date de ton arrêt, et le guide te dit à chaque semaine dans quelle phase tu es, quoi faire, et quel est le prochain jalon.','Le parcours complet en 9 phases, du lancement à la clôture, avec les tâches à cocher et un lien vers le module qui explique chacune.','L’emploi du temps type du chef de projet : la semaine normale, le début de mois, et la journée type pendant l’arrêt.']},
 {v:'1.3.0',d:'6 décembre 2026',n:['Module 8 Piloter et clôturer : réunion de suivi et liste d’actions, météo du projet (vert, orange, rouge), rapport de comité d’une page à remplir et copier.','Essais FAT et SAT, réception et réserves, check-list de clôture, retour d’expérience.','Le programme est complet : les 8 modules sont disponibles.']},
 {v:'1.2.4',d:'6 décembre 2026',n:['Correction d’affichage : les titres longs des listes passent à la ligne au lieu de chevaucher le texte (modules 3, 4 et 6, sur tablette et ordinateur).']},
@@ -655,6 +662,75 @@ let V8=Object.assign({},RP8);
 const MET8={V:['Vert','dans le plan'],O:['Orange','je gère, je vous informe'],R:['Rouge','j’ai besoin d’une décision']};
 
 
+
+/* ---------- EMPLOI DU TEMPS HEURE PAR HEURE, PAR PHASE ---------- */
+const TT=[
+ /* 1 Lancer le projet */
+ [[['8 h 30','Lire le dossier d’investissement','Ce qui a été promis, à quel prix, pour quand. Note toutes tes questions.',1],['10 h 00','Rendez-vous avec le directeur technique','Valider l’objectif, la date d’arrêt, le budget et qui décide.',1],['14 h 00','Visite de la ligne avec la maintenance','Voir la machine, l’armoire actuelle, les pannes connues.',1],['16 h 30','Ouvrir le dossier projet','Un dossier partagé, une liste d’actions, un planning vierge.',1]],
+  [['9 h 00','Rencontrer le responsable production','Ses contraintes : cadences, formats, période d’arrêt, qui valide chez lui.',1],['11 h 00','Rencontrer la qualité et la sécurité','Les essais exigés au redémarrage, les règles pour les entreprises extérieures.',1],['14 h 00','Écrire la fiche projet d’une page','Objectif, ce qui est dedans et dehors, date, budget, décideurs.',1],['16 h 30','Récupérer plans et programme existants','Schémas, sauvegarde de l’automate, notices : tout ce qui existe.',1]],
+  [['9 h 00','Construire la WBS','La liste de tout ce qu’il faut produire, rangée par lots. Vérifier les 7 oublis classiques.',1],['14 h 00','Estimer par ratios','Compter les E/S et les variateurs, estimer les heures, comparer au CAPEX.',1],['16 h 30','Mettre à jour la liste d’actions','Ce qui est fait, ce qui reste, qui attend quoi.']],
+  [['9 h 00','Faire le planning à rebours','Partir de la date d’arrêt et remonter. Repérer les commandes longues.',1],['14 h 00','Préparer la RACI','Pour chaque grande décision : qui réalise, qui tranche, qui est consulté.',1],['16 h 00','Demander les délais aux fournisseurs','Variateurs, automate : délais actuels, sans engagement.',1]],
+  [['10 h 00','Réunion de lancement interne (1 h)','Présenter fiche projet, planning et RACI à la production, la maintenance, la qualité et la sécurité.',1],['14 h 00','Faire valider la fiche projet','Par la direction : signature, ou liste de corrections.',1],['16 h 00','Point de fin de semaine','Liste d’actions à jour, priorités de lundi.']]],
+ /* 2 Choisir l'intégrateur */
+ [[['8 h 30','Mettre à jour la liste d’actions et le planning','30 minutes, toujours en début de semaine.'],['9 h 30','Rédiger le cahier des charges de consultation','Le besoin, les quantités (E/S, variateurs), les dates, les essais FAT et SAT.',1],['14 h 00','Faire relire par la maintenance et la production','Pour ne rien oublier avant d’envoyer.',1]],
+  [['9 h 00','Envoyer la consultation à 3 intégrateurs','Avec une date limite de réponse et une visite de ligne obligatoire.',1],['10 h 30','Point d’équipe interne (30 min)','Où en est-on, qu’est-ce qui bloque.'],['14 h 00','Répondre aux questions des intégrateurs','Par écrit, et la même réponse aux trois.']],
+  [['9 h 00','Visite de la ligne avec chaque intégrateur','1 h 30 chacun. Ils voient l’existant, tu notes leurs questions.',1],['14 h 00','Préparer la grille de comparaison','Heures par lot, hypothèses, clauses, références.',1],['16 h 00','Relancer les intégrateurs qui n’ont pas confirmé','Une consultation à deux offres, ce n’est plus une comparaison.',1]],
+  [['9 h 00','Analyser les offres ligne par ligne','Un écart de plus de 30 % ou un zéro sur une ligne = une question écrite.',1],['14 h 00','Réunion de clarification avec chaque intégrateur','1 heure chacun, sur tes questions écrites.',1],['16 h 30','Relancer les fournisseurs pour les délais','Variateurs et automate : les délais bougent.']],
+  [['10 h 00','Négocier les clauses','Personnel clé, paiement aux jalons, pénalités de retard, astreinte après redémarrage.',1],['14 h 00','Proposer le choix à la direction','Une page : la comparaison à périmètre égal, ta recommandation.',1],['16 h 00','Point de fin de semaine','Liste d’actions à jour, priorités de lundi.']]],
+ /* 3 Sécuriser les délais */
+ [[['8 h 30','Mettre à jour la liste d’actions et le planning','30 minutes.'],['9 h 30','Réunion de démarrage avec l’intégrateur','Présenter l’équipe, le planning et les règles : réunion du mardi, fiches de modification, comptes rendus.',1],['14 h 00','Préparer le relevé de l’existant','Qui vient, quand, accès à la ligne, consignations nécessaires.',1]],
+  [['8 h 00','Relevé sur site, toute la journée','Accompagner l’intégrateur : comparer plans et réalité, photos, plaques des moteurs.',1],['16 h 30','Réunion de suivi (30 min, 5 points)','Sécurité, actions, planning, problèmes, nouvelles actions.']],
+  [['9 h 00','Faire sauvegarder l’ancien programme','Sauvegarde complète, copiée sur le serveur de l’usine.',1],['11 h 00','Lister les puissances des moteurs relevées','C’est ce qu’il faut pour commander les variateurs.',1],['14 h 00','Commander variateurs et automate','Exiger une confirmation écrite de la date de livraison.',1]],
+  [['9 h 00','Ouvrir le registre des risques (2 h)','Avec l’intégrateur et la maintenance : 8 à 10 risques chiffrés.',1],['14 h 00','Réserver les équipes usine pour l’arrêt','Par mail, avec les dates : électriciens, régleurs, qualité.',1],['16 h 00','Relancer les fournisseurs','Accusés de réception de commande avec dates.']],
+  [['10 h 00','Vérifier les dates de livraison confirmées','Elles tiennent le planning ? Sinon, alerte tout de suite.'],['14 h 00','Mettre à jour le registre des risques','Nouveaux risques, actions lancées.'],['16 h 00','Point de fin de semaine','Liste d’actions à jour, priorités de lundi.']]],
+ /* 4 Écrire et geler le besoin */
+ [[['8 h 30','Mettre à jour la liste d’actions et le planning','30 minutes.'],['9 h 30','Lire la nouvelle version de l’analyse fonctionnelle','Note tes questions dans le document, pas dans des mails éparpillés.'],['14 h 00','Faire préciser les points flous à la production','Un point précis, une réponse écrite.']],
+  [['10 h 00','Réunion de suivi intégrateur (30 min)','Sécurité, actions, planning, problèmes, nouvelles actions.'],['11 h 00','Revue de l’analyse fonctionnelle (1 h)','Passer tes questions une par une avec l’intégrateur.'],['14 h 00','Vérifier la cohérence avec la liste des E/S','Chaque fonction a ses capteurs et ses actionneurs.']],
+  [['9 h 00','Atelier de validation avec la production','La journée : dérouler chaque fonction, démarrage, arrêt, défauts, formats.',1],['16 h 00','Compte rendu de l’atelier','Décisions prises, points ouverts, qui répond et quand.',1]],
+  [['9 h 00','Mettre en place la fiche de modification','Modèle, numérotation, qui signe quoi.',1],['14 h 00','Relancer les fournisseurs','Dates de livraison reconfirmées par écrit.'],['15 h 30','Mettre à jour le registre des risques','Les risques bougent, les probabilités aussi.']],
+  [['10 h 00','Faire signer l’analyse fonctionnelle','Par la production et par toi : c’est le gel des spécifications.',1],['14 h 00','Annoncer le gel par écrit à tous','À partir de maintenant, toute demande passe par une fiche.',1],['16 h 00','Point de fin de semaine','Liste d’actions à jour, priorités de lundi.']]],
+ /* 5 Suivre les études et les achats */
+ [[['8 h 30','Mettre à jour la liste d’actions et le planning','30 minutes.'],['9 h 30','Relire les folios de schémas reçus','Les viser, ou les renvoyer annotés.'],['14 h 00','Mettre à jour le suivi des commandes','Pour chaque commande : date promise, date confirmée, écart.']],
+  [['10 h 00','Réunion de suivi intégrateur (30 min)','Sécurité, actions, planning, problèmes, nouvelles actions.'],['11 h 00','Démonstration du programme en simulation','30 minutes : le voir tourner, pas le croire sur parole.'],['14 h 00','Faire valider les vues IHM par un opérateur','C’est lui qui s’en servira à 3 h du matin.']],
+  [['9 h 00','Passer chez l’intégrateur','Une semaine sur deux : bureau d’études, atelier. Voir l’avancement réel.'],['11 h 00','Point avec le projeteur','Les folios en cours : ce qui bloque, ce qu’il attend de l’usine.'],['14 h 00','Préparer le cahier de recette de la FAT','Avec l’intégrateur : chaque essai et son résultat attendu.'],['16 h 00','Mettre à jour le registre des risques','Un risque qui se rapproche ? Une action à lancer ?']],
+  [['9 h 00','Relancer les fournisseurs critiques','Date de livraison écrite, à chaque fois.'],['11 h 00','Traiter les fiches de modification','Chiffrer, faire décider, répondre par écrit.'],['14 h 00','Vérifier le plan de charge de l’intégrateur','Les 4 prochaines semaines : personne au-dessus de 100 %.']],
+  [['9 h 00','Début de mois : mesurer l’avancement réel','Folios visés, fonctions testées, vues validées. Calculer SPI et CPI.'],['11 h 00','Début de mois : mettre à jour le suivi CAPEX','Engagé, facturé, coût final prévu, aléas consommés.'],['14 h 00','Début de mois : rapport de comité d’une page','Météo, fait, à venir, budget, décisions.'],['16 h 00','Point de fin de semaine','Liste d’actions à jour, priorités de lundi.']]],
+ /* 6 Fabriquer et tester en atelier */
+ [[['8 h 30','Mettre à jour la liste d’actions et le planning','30 minutes.'],['9 h 30','Vérifier que tout le matériel est chez l’intégrateur','Rien ne manque pour câbler ?'],['14 h 00','Relire le cahier de recette final de la FAT','Chaque essai a un résultat attendu clair.',1]],
+  [['10 h 00','Réunion de suivi intégrateur (30 min)','Avancement du câblage en E/S câblées et contrôlées.'],['14 h 00','Visite d’atelier','Contrôler le câblage : repérage, serrages, propreté.'],['16 h 00','Relancer les livraisons manquantes','Il ne doit rien manquer pour finir le câblage.']],
+  [['9 h 00','Préparer la FAT','Qui vient de l’usine, simulateur de la machine, outillage.',1],['11 h 00','Bloquer les participants de l’usine','Électricien et régleur : dates de FAT réservées dans leur agenda.',1],['14 h 00','Préparer la livraison sur site','Transport, manutention, emplacement, date.',1]],
+  [['8 h 30','FAT : essais en atelier','Suivre le cahier de recette ligne par ligne : OK ou non OK.',1],['17 h 00','Bilan de la journée de FAT','Liste des défauts, qui corrige, pour quand.',1]],
+  [['8 h 30','FAT : nouveaux essais des défauts corrigés','On ne retient que ce qui est vraiment re-testé.',1],['15 h 00','Signer le PV de FAT','Seulement si les défauts bloquants sont corrigés.',1],['16 h 00','Point de fin de semaine','Liste d’actions à jour, priorités de lundi.']]],
+ /* 7 Préparer l'arrêt */
+ [[['8 h 30','Mettre à jour la liste d’actions et le planning','30 minutes.'],['9 h 30','Faire le planning de l’arrêt au jour','2 heures : chaque jour, chaque tâche, chaque nom.',1],['14 h 00','Faire valider ce planning','Par la production et la maintenance.',1]],
+  [['9 h 00','Inspection commune pour le plan de prévention','Tour des zones avec l’intégrateur : risques, consignations.',1],['10 h 30','Réunion de suivi intégrateur (30 min)','Sécurité, actions, planning, problèmes, nouvelles actions.'],['14 h 00','Écrire le plan de retour arrière','Jusqu’à quand on peut revenir en arrière, et qui décide.',1]],
+  [['9 h 00','Livraison des armoires sur site','Déchargement, emplacement, protection contre la poussière.',1],['11 h 00','Point avec le responsable production','Dernière production, vidange de la ligne, stocks avant l’arrêt.',1],['14 h 00','Tout vérifier pour l’arrêt','Outillage, pièces, accès, badges, repas, horaires étendus.',1]],
+  [['9 h 00','Briefing de toutes les équipes (1 h)','Planning, règles de sécurité, qui appeler en cas de problème.',1],['14 h 00','Vérifier les critères du go / no-go','Un par un, preuve à l’appui.',1],['16 h 00','Préparer le dossier du go / no-go','Une page : chaque critère, sa preuve, son état.',1]],
+  [['10 h 00','Go / no-go avec le directeur d’usine','Tu présentes les critères, il décide.',1],['14 h 00','Message à tous','Go confirmé, rendez-vous lundi 7 h 30 sur site.',1],['16 h 00','Dernière vérification des consignations prévues','Qui consigne quoi, lundi à quelle heure.',1]]],
+ /* 8 Réaliser l'arrêt : journée type, voir AR8 */
+ null,
+ /* 9 Réceptionner et clôturer */
+ [[['8 h 30','Mettre à jour la liste des réserves','Pour chacune : qui corrige, pour quand, levée ou non.'],['9 h 00','Tour de ligne avec la production','La ligne tourne-t-elle bien ? Un nouveau défaut = une nouvelle réserve.'],['14 h 00','Relancer les corrections en retard','Par écrit, avec la date promise.']],
+  [['10 h 00','Réunion de suivi intégrateur (30 min)','Réserves, dossier final, formation.'],['11 h 00','Point avec la maintenance','Pannes depuis le redémarrage ? Documentation utilisable ?'],['14 h 00','Vérifier le dossier final reçu','Schémas tels que construits, programme sauvegardé, notices.']],
+  [['9 h 00','Sessions de formation','Opérateurs le matin, maintenance l’après-midi, feuilles de présence signées.',1],['14 h 00','Pièces de rechange en magasin','Les ranger et les enregistrer dans la gestion de maintenance.',1]],
+  [['9 h 00','Factures et commandes','Payer ce qui est dû, solder les commandes terminées.'],['11 h 00','Préparer le retour d’expérience','Rassembler les chiffres réels : heures, délais, budget.',1],['14 h 00','Décider du sort de l’ancien matériel','Recyclé ou gardé en secours : décision écrite.',1]],
+  [['10 h 00','Signer le PV de réception','Avec la liste des réserves restantes et leurs dates.',1],['14 h 00','Retour d’expérience (1 h)','Avec toute l’équipe, 2 à 4 semaines après le redémarrage.',1],['16 h 00','Clôturer le CAPEX','Dernières factures, reste du budget rendu.',1]]]
+];
+const AR8=[['7 h 30','Arrivée, tour de chantier','Sécurité, accès, présence des équipes.'],['7 h 45','Point chantier, 15 minutes debout','Hier, aujourd’hui, problèmes. Avec l’intégrateur et l’usine.'],['8 h 00','Lancer les travaux du jour','Voir le programme du jour ci-dessus.'],['10 h 00','Tour de terrain','Débloquer ce qui coince : pièce manquante, câble introuvable, accès.'],['12 h 30','Repas avec les équipes','C’est souvent là qu’on apprend ce qui ne va pas.'],['13 h 00','Point avec le chef de chantier de l’intégrateur','Avancement réel face au planning du jour.'],['15 h 00','Tour de terrain','Qualité : repérage, serrages, rangement, sécurité.'],['17 h 00','Bilan du jour','Cocher le planning, ajuster le lendemain.'],['18 h 00','Message à la direction','5 lignes : fait, prévu demain, problèmes.']];
+const ARD=[[[0,1],[2],[3],[4],[4]],[[5],[5],[5],[6],[6]],[[7],[7],[8],[8],[9]]];
+const JRS=['Lundi','Mardi','Mercredi','Jeudi','Vendredi'];
+
+
+const FW=[['8 h 00','Mails et messages, 20 minutes','Repérer l’urgent ; le reste attendra son créneau.'],['12 h 00','Déjeuner','Souvent avec la production ou la maintenance : c’est là qu’on apprend ce qui ne va pas.'],['17 h 15','Fin de journée, 15 minutes','Cocher ce qui est fait, écrire les 3 priorités de demain.']];
+const mn=t=>{const m=String(t).match(/(\d+) h (\d+)/);return m?(+m[1])*60+(+m[2]):0};
+const hm=v=>`${Math.floor(v/60)} h ${String(v%60).padStart(2,'0')}`;
+function dayPlan(items,fw){let L=items.map(x=>({t:x[0],a:x[1],b:x[2],o:x[3],fw:0}));
+ if(fw){const has=L.map(x=>mn(x.t));FW.forEach(f=>{if(!has.some(v=>Math.abs(v-mn(f[0]))<20))L.push({t:f[0],a:f[1],b:f[2],fw:1})})}
+ L.sort((x,y)=>mn(x.t)-mn(y.t));
+ const li=L.findIndex(x=>x.fw&&x.t=='12 h 00');
+ if(li>=0){const nx=L[li+1],prev=[...L.slice(0,li)].reverse().find(x=>!x.fw);if(!nx||mn(nx.t)>13*60+60)L.splice(li+1,0,{t:'13 h 30',a:prev?'Suite : '+(/^[A-Z]{2}/.test(prev.a)?prev.a:prev.a.charAt(0).toLowerCase()+prev.a.slice(1)):'Avancer la liste d’actions',b:prev?'L’après-midi continue sur le même sujet.':'Les actions de la semaine qui ne sont pas encore faites.',fw:0})}
+ L.forEach((x,i)=>{let e=x.fw&&x.t=='12 h 00'?13*60+30:x.fw&&x.t=='8 h 00'?8*60+20:i<L.length-1?mn(L[i+1].t):Math.max(mn(x.t)+15,17*60+30);const m=x.a.match(/(\d+) min/),h=x.a.match(/\((\d+) h\)/),d=m?+m[1]:h?60*h[1]:0;if(d)e=Math.min(e,mn(x.t)+d);x.end=e});return L}
+
 /* ---------- GUIDE DU CHEF DE PROJET ---------- */
 const GP=[
  {t:'Lancer le projet',f:()=>-30,e:()=>-28,obj:'Savoir précisément ce qu’on doit livrer, pour quand, avec quel budget.',jal:'Fiche projet validée par la direction',pg:'Consulter les intégrateurs avant d’avoir écrit ce qu’on veut.',k:[
@@ -735,9 +811,8 @@ function guide(){
  <p class="note">Touche une phase pour voir ce qu’il faut y faire.</p>
  <div class="strip9" id="gStrip"></div>
  <div id="gPh"></div>
- <h2 style="margin-top:28px">Ton emploi du temps type</h2>
  <div id="gWk"></div>`;
- let sel=null;
+ let sel=null,dsel=null,wsel=null;
  const draw=()=>{const P9=gphases(g),D=pd(g.D),cur=P9.find(p=>D>=p.from&&D<p.to),wk=monday(D),T=pd(g.T);
   if(sel==null)sel=cur?cur.i:(D<P9[0].from?0:8);
   const cnt=p=>p.k.filter((x,j)=>g.done[p.i+'-'+j]).length;
@@ -751,7 +826,7 @@ function guide(){
    <p class="nj"><b>Prochain jalon :</b> ${cur.jal}, ${cur.jd.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'})} <span class="${dl<=7?'ko':''}">(${dl>0?`dans ${dl} jour${dl>1?'s':''}`:dl==0?'aujourd’hui':'c’était il y a '+(-dl)+' jours'})</span></p>
    <h3 style="margin-top:14px">Ta liste de la semaine</h3>
    ${left.length?`<p class="note">Les tâches de la phase qui ne sont pas encore faites :</p>${left.map(([x,j])=>`<label class="chk" for="gk${cur.i}-${j}"><input type="checkbox" id="gk${cur.i}-${j}" data-k="${cur.i}-${j}"><span><b>${x[0]}</b><br><span class="note">${x[1]}</span></span></label>`).join('')}`:`<p class="ok">Toutes les tâches de cette phase sont faites. Prépare le jalon, puis passe à la phase suivante.</p>`}
-   <p style="margin:12px 0 4px"><b>Et comme chaque semaine :</b> ${ar?'pendant l’arrêt, la routine devient quotidienne (voir l’emploi du temps plus bas).':'la réunion de suivi le mardi, le terrain le mercredi, les relances le jeudi.'}</p>
+   <p style="margin:12px 0 4px"><b>Ta semaine heure par heure :</b> voir « Ta semaine type » plus bas.</p>
    ${fw&&!ar?`<p style="margin:4px 0"><b>Début de mois :</b> ${MO.map(x=>x.replace(/ \(module \d\)/,'')).join(' ; ')}.</p>`:''}
    <div class="key" style="margin-bottom:0"><b>Le piège de cette phase</b>${cur.pg}</div></div>`}
   $('#gNow').innerHTML=now;
@@ -762,21 +837,33 @@ function guide(){
    ${p.k.map((x,j)=>`<label class="chk" for="gs${p.i}-${j}"><input type="checkbox" id="gs${p.i}-${j}" data-k="${p.i}-${j}"><span><b>${x[0]}</b><br><span class="note">${x[1]}</span> <a href="#m${x[2]}" class="ml8">Revoir le module ${x[2]}</a></span></label>`).join('')}
    <p style="margin:12px 0 4px"><b>Jalon de sortie :</b> ${p.jal}, le ${p.jd.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'})}.</p>
    <p class="note" style="margin:0"><b>Piège :</b> ${p.pg}</p></div>`;
-  const ar=cur&&cur.i==7,wd=(D.getDay()+6)%7;
-  $('#gWk').innerHTML=ar?`<p>Pendant l’arrêt, chaque jour se ressemble :</p><ul class="tl">${AR.map(x=>`<li><span class="d">${x[0]}</span><div><p style="color:var(--ink);font-size:16px">${x[1]}</p></div></li>`).join('')}</ul>`:
-   `<p>Une semaine normale, hors arrêt. Le jour en couleur, c’est ${wd<5?'aujourd’hui':'lundi prochain'}.</p><div class="tt">${WK.map((d,i)=>`<div class="${i==(wd<5?wd:0)?'today':''}"><h4>${d[0]}</h4><ul>${d[1].map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('')}</div>
-   <div class="panel" style="margin-top:12px"><h3>En plus, la première semaine de chaque mois</h3><ul style="margin:6px 0 0;padding-left:20px">${MO.map(x=>`<li>${x}</li>`).join('')}</ul></div>
-   <p class="note">Pendant l’arrêt, la routine devient quotidienne : place-toi pendant l’arrêt pour la voir.</p>`;
+  const wd=(D.getDay()+6)%7,isCur=cur&&cur.i==sel,ph=P9[sel];
+  if(dsel==null)dsel=isCur&&wd<5?wd:0;
+  const arW=cur&&cur.i==7?Math.floor(dayN(T,D)/7):0;if(wsel==null)wsel=Math.min(arW,Math.max(0,g.dur-1));
+  const tab=(arr,on,attr,mark)=>`<div class="steps tabs" role="tablist">${arr.map((x,i)=>`<button class="st ${i==on?'on':''}" ${attr}="${i}" role="tab" aria-selected="${i==on}">${x}${mark===i?' •':''}</button>`).join('')}</div>`;
+  const item=x=>`<li class="${x.fw?'fw':''}"><span class="d">${x.t}<small>jusqu’à ${hm(x.end)}</small></span><div><b>${x.a}</b>${x.o?' <span class="once">une fois</span>':''}<p>${x.b}</p></div></li>`;
+  let h=`<h2 style="margin-top:28px">Ta semaine type · Phase ${sel+1} : ${ph.t}</h2>`;
+  if(sel==7){const wks=Array.from({length:g.dur},(_,i)=>i<3?['Semaine 1 · Brancher','Semaine 2 · Vérifier','Semaine 3 · Produire'][i]:'Semaine '+(i+1));
+   const prog=wsel<3&&g.dur>=3?ARD[wsel][dsel].map(i=>ARR3[i]):null,day=addD(T,7*wsel+dsel);
+   h+=`<p class="note">Pendant l’arrêt, on planifie au jour. Choisis la semaine, puis le jour.</p>${tab(wks,wsel,'data-w',cur&&cur.i==7?arW:-1)}${tab(JRS,dsel,'data-dd',isCur&&dayN(T,D)>=7*wsel&&dayN(T,D)<7*wsel+7&&wd<5?wd:-1)}
+   <div class="now" style="margin-top:6px"><p class="note">${day.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'})}</p><h3>Le programme du jour</h3>${prog?prog.map(x=>`<p style="margin:6px 0"><b>${x[1]}</b> : ${x[2]} <span class="note">(${x[3]})</span></p>`).join(''):'<p>Selon ton planning d’arrêt au jour (module 3).</p>'}</div>
+   <h3 style="margin-top:16px">Ta journée, heure par heure</h3><ul class="tl hr">${dayPlan(AR8,0).map(item).join('')}</ul>`}
+  else{h+=`<p class="note">Ta journée heure par heure pour cette phase. Elle se répète chaque semaine ; les actions marquées « une fois » ne se font qu’une seule fois dans la phase. En gris, les rendez-vous de chaque jour.</p>${tab(JRS,dsel,'data-dd',isCur&&wd<5?wd:-1)}
+   <ul class="tl hr">${dayPlan(TT[sel][dsel],1).map(item).join('')}</ul>
+   ${[0,4,7].includes(sel)?'':`<div class="panel" style="margin-top:12px"><h3>En plus, la première semaine de chaque mois</h3><ul style="margin:6px 0 0;padding-left:20px">${MO.map(x=>`<li>${x}</li>`).join('')}</ul></div>`}`}
+  $('#gWk').innerHTML=h;
+  $$('[data-dd]',main).forEach(b=>b.onclick=()=>{dsel=+b.dataset.dd;draw()});
+  $$('[data-w]',main).forEach(b=>b.onclick=()=>{wsel=+b.dataset.w;draw()});
   $$('input[data-k]',main).forEach(c=>{c.checked=!!g.done[c.dataset.k];c.onchange=()=>{g.done[c.dataset.k]=c.checked;save();setTimeout(draw,150)}});
-  $$('.ph9',main).forEach(b=>b.onclick=()=>{sel=+b.dataset.p;draw();$('#gPh').scrollIntoView({block:'nearest'})});
+  $$('.ph9',main).forEach(b=>b.onclick=()=>{sel=+b.dataset.p;dsel=null;wsel=null;draw();$('#gPh').scrollIntoView({block:'nearest'})});
  };
  const iT=$('#gT'),iDur=$('#gDur'),iD=$('#gD');iT.value=g.T;iDur.value=g.dur;iD.value=g.D;
- iT.onchange=()=>{if(iT.value){g.T=iT.value;g.D=null;gstate();iD.value=g.D;sel=null;save();draw()}};
- iDur.onchange=()=>{const v=parseInt(iDur.value);g.dur=isFinite(v)?Math.min(8,Math.max(1,v)):3;iDur.value=g.dur;save();draw()};
- iD.onchange=()=>{if(iD.value){g.D=iD.value;sel=null;save();draw()}};
- const mv=n=>{g.D=ds(addD(pd(g.D),n));iD.value=g.D;sel=null;save();draw()};
+ iT.onchange=()=>{if(iT.value){g.T=iT.value;g.D=null;gstate();iD.value=g.D;sel=null;dsel=null;wsel=null;save();draw()}};
+ iDur.onchange=()=>{const v=parseInt(iDur.value);g.dur=isFinite(v)?Math.min(8,Math.max(1,v)):3;iDur.value=g.dur;wsel=null;save();draw()};
+ iD.onchange=()=>{if(iD.value){g.D=iD.value;sel=null;dsel=null;wsel=null;save();draw()}};
+ const mv=n=>{g.D=ds(addD(pd(g.D),n));iD.value=g.D;sel=null;dsel=null;wsel=null;save();draw()};
  $('#gP').onclick=()=>mv(-7);$('#gN').onclick=()=>mv(7);
- $('#gH').onclick=()=>{const t=new Date();g.D=ds(new Date(t.getFullYear(),t.getMonth(),t.getDate()));iD.value=g.D;sel=null;save();draw()};
+ $('#gH').onclick=()=>{const t=new Date();g.D=ds(new Date(t.getFullYear(),t.getMonth(),t.getDate()));iD.value=g.D;sel=null;dsel=null;wsel=null;save();draw()};
  save();draw();
 }
 

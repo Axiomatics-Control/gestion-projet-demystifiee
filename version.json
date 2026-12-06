@@ -1,9 +1,9 @@
 {
-  "version": "1.4.0",
+  "version": "1.5.0",
   "date": "6 décembre 2026",
   "notes": [
-    "Nouveau : « Mon guide ». Donne la date de ton arrêt, et le guide te dit à chaque semaine dans quelle phase tu es, quoi faire, et quel est le prochain jalon.",
-    "Le parcours complet en 9 phases, du lancement à la clôture, avec les tâches à cocher et un lien vers le module qui explique chacune.",
-    "L’emploi du temps type du chef de projet : la semaine normale, le début de mois, et la journée type pendant l’arrêt."
+    "Mon guide : l’emploi du temps suit maintenant la phase. Pour chacune des 9 phases, une semaine type du lundi au vendredi, heure par heure, avec ce qu’il faut faire et pourquoi.",
+    "Les actions qui ne se font qu’une fois dans la phase sont repérées « une fois ».",
+    "Pendant l’arrêt : choisis la semaine et le jour, tu vois le programme réel de la journée et ta journée heure par heure, de 7 h 30 à 18 h."
   ]
 }
