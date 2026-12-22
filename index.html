@@ -16,6 +16,7 @@
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="preload" href="fonts/schibsted-400.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+[hidden]{display:none!important}
 @font-face{font-family:"Schibsted Grotesk";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/schibsted-400.woff2) format("woff2")}
 @font-face{font-family:"Schibsted Grotesk";font-style:normal;font-weight:500;font-display:swap;src:url(fonts/schibsted-500.woff2) format("woff2")}
 @font-face{font-family:"Schibsted Grotesk";font-style:normal;font-weight:600;font-display:swap;src:url(fonts/schibsted-600.woff2) format("woff2")}
@@ -65,7 +66,7 @@ button,input,select{font:inherit;color:inherit}
 .nav a:focus-visible{outline:3px solid #fff;outline-offset:-3px}
 </style>
 <header class="top">
-  <div class="brand"><b>La gestion de projet démystifiée</b><span>Projet EIA, du CAPEX à la réception</span><span class="acts"><button class="ver get" id="ichip" hidden>Installer</button><a class="ver" href="#mises-a-jour" id="chip">v1.6.1</a></span></div>
+  <div class="brand"><b>La gestion de projet démystifiée</b><span>Projet EIA, du CAPEX à la réception</span><span class="acts"><button class="ver get" id="ichip" hidden>Installer</button><a class="ver" href="#mises-a-jour" id="chip">v1.6.2</a></span></div>
   <nav class="nav" id="nav"></nav>
 </header>
 
@@ -443,8 +444,9 @@ let P={seen:{},done:{},cur:{}};
 try{const s=JSON.parse(localStorage.getItem('gpd-v1')||'null');if(s)P=Object.assign(P,s)}catch(e){}
 const save=()=>{try{localStorage.setItem('gpd-v1',JSON.stringify(P))}catch(e){}};
 const main=$('#main');
-const APP={v:'1.6.1',d:'22 décembre 2026'};
+const APP={v:'1.6.2',d:'22 décembre 2026'};
 const LOG=[
+{v:'1.6.2',d:'22 décembre 2026',n:['Correction : le bouton « Mettre à jour » n’apparaît que lorsqu’une nouvelle version existe.']},
 {v:'1.6.1',d:'22 décembre 2026',n:['Correction : une mise à jour ne touche plus aux autres applications installées depuis la même adresse.']},
 {v:'1.6.0',d:'6 décembre 2026',n:['Mon guide : ton emploi du temps devient une frise à cocher. Chaque activité : fait ou pas fait, gardé date par date.','Vue de la semaine en un coup d’œil, avec ce qui est fait, pas fait ou à faire, et navigation de semaine en semaine.','21 documents types à télécharger, phase par phase : cahier des charges, RACI, registre des risques, suivi du CAPEX, PV de réception…']},
 {v:'1.5.0',d:'6 décembre 2026',n:['Mon guide : l’emploi du temps suit maintenant la phase. Pour chacune des 9 phases, une semaine type du lundi au vendredi, heure par heure, avec ce qu’il faut faire et pourquoi.','Les actions qui ne se font qu’une fois dans la phase sont repérées « une fois ».','Pendant l’arrêt : choisis la semaine et le jour, tu vois le programme réel de la journée et ta journée heure par heure, de 7 h 30 à 18 h.']},
