@@ -1,9 +1,7 @@
 {
-  "version": "1.6.0",
-  "date": "6 décembre 2026",
+  "version": "1.6.1",
+  "date": "22 décembre 2026",
   "notes": [
-    "Mon guide : ton emploi du temps devient une frise à cocher. Chaque activité : fait ou pas fait, gardé date par date.",
-    "Vue de la semaine en un coup d’œil, avec ce qui est fait, pas fait ou à faire, et navigation de semaine en semaine.",
-    "21 documents types à télécharger, phase par phase : cahier des charges, RACI, registre des risques, suivi du CAPEX, PV de réception…"
+    "Correction : une mise à jour ne touche plus aux autres applications installées depuis la même adresse."
   ]
 }

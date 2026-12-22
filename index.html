@@ -65,7 +65,7 @@ button,input,select{font:inherit;color:inherit}
 .nav a:focus-visible{outline:3px solid #fff;outline-offset:-3px}
 </style>
 <header class="top">
-  <div class="brand"><b>La gestion de projet démystifiée</b><span>Projet EIA, du CAPEX à la réception</span><span class="acts"><button class="ver get" id="ichip" hidden>Installer</button><a class="ver" href="#mises-a-jour" id="chip">v1.6.0</a></span></div>
+  <div class="brand"><b>La gestion de projet démystifiée</b><span>Projet EIA, du CAPEX à la réception</span><span class="acts"><button class="ver get" id="ichip" hidden>Installer</button><a class="ver" href="#mises-a-jour" id="chip">v1.6.1</a></span></div>
   <nav class="nav" id="nav"></nav>
 </header>
 
@@ -443,8 +443,9 @@ let P={seen:{},done:{},cur:{}};
 try{const s=JSON.parse(localStorage.getItem('gpd-v1')||'null');if(s)P=Object.assign(P,s)}catch(e){}
 const save=()=>{try{localStorage.setItem('gpd-v1',JSON.stringify(P))}catch(e){}};
 const main=$('#main');
-const APP={v:'1.6.0',d:'6 décembre 2026'};
+const APP={v:'1.6.1',d:'22 décembre 2026'};
 const LOG=[
+{v:'1.6.1',d:'22 décembre 2026',n:['Correction : une mise à jour ne touche plus aux autres applications installées depuis la même adresse.']},
 {v:'1.6.0',d:'6 décembre 2026',n:['Mon guide : ton emploi du temps devient une frise à cocher. Chaque activité : fait ou pas fait, gardé date par date.','Vue de la semaine en un coup d’œil, avec ce qui est fait, pas fait ou à faire, et navigation de semaine en semaine.','21 documents types à télécharger, phase par phase : cahier des charges, RACI, registre des risques, suivi du CAPEX, PV de réception…']},
 {v:'1.5.0',d:'6 décembre 2026',n:['Mon guide : l’emploi du temps suit maintenant la phase. Pour chacune des 9 phases, une semaine type du lundi au vendredi, heure par heure, avec ce qu’il faut faire et pourquoi.','Les actions qui ne se font qu’une fois dans la phase sont repérées « une fois ».','Pendant l’arrêt : choisis la semaine et le jour, tu vois le programme réel de la journée et ta journée heure par heure, de 7 h 30 à 18 h.']},
 {v:'1.4.0',d:'6 décembre 2026',n:['Nouveau : « Mon guide ». Donne la date de ton arrêt, et le guide te dit à chaque semaine dans quelle phase tu es, quoi faire, et quel est le prochain jalon.','Le parcours complet en 9 phases, du lancement à la clôture, avec les tâches à cocher et un lien vers le module qui explique chacune.','L’emploi du temps type du chef de projet : la semaine normale, le début de mois, et la journée type pendant l’arrêt.']},
@@ -1743,7 +1744,7 @@ function banner(j,force){
  $('#updN').innerHTML='';(j.notes||[]).slice(0,4).forEach(n=>{const li=document.createElement('li');li.textContent=n;$('#updN').appendChild(li)});
  $('#upd').hidden=false;
 }
-function hardReload(){Promise.all([caches.keys().then(k=>Promise.all(k.map(x=>caches.delete(x)))),U.reg?U.reg.unregister():0]).catch(()=>{}).then(()=>location.reload())}
+function hardReload(){Promise.all([caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('gpd-')).map(x=>caches.delete(x)))),U.reg?U.reg.unregister():0]).catch(()=>{}).then(()=>location.reload())}
 async function apply(){
  const b=$('#updG');b.disabled=true;b.textContent='Installation…';U.applying=true;
  const vg=$('#vgo');if(vg){vg.disabled=true;vg.textContent='Installation…'}
